@@ -1,0 +1,243 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-bold-orange: #EA5B0C;
+  --color-rust: #6B2208;
+  --color-ink: #1A1A1A;
+  --color-cream: #F4EFE5;
+  --color-linen: #ECE5D8;
+  --color-parchment: #E3DAC9;
+  --color-muted: #544B43;
+  --color-warm-white: #F9F9F9;
+
+  --font-serif: "TeX Gyre Schola", "Century Schoolbook", "STIX Two Text", "Menbere", "Noto Sans Ethiopic", Georgia, serif;
+  --font-sans: "Century Gothic", "Jost", "Noto Sans Ethiopic", "Menbere", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --bg-cream: #F4EFE5;
+  --bg-linen: #ECE5D8;
+  --ink: #1A1A1A;
+  --muted: #544B43;
+  --orange: #EA5B0C;
+  --rust: #6B2208;
+  --hairline: rgba(26, 26, 26, 0.14);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-cream: #121110;
+  --bg-linen: #1A1816;
+  --ink: #F4EFE5;
+  --muted: #C5BAA8;
+  --hairline: rgba(244, 239, 229, 0.14);
+}
+
+html {
+  background-color: var(--bg-cream);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  scroll-behavior: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--ink);
+  overflow-x: hidden;
+  min-height: 100svh;
+  transition: background-color 280ms ease, color 280ms ease;
+}
+
+/* Balanced editorial serif headings */
+.font-display {
+  font-family: var(--font-serif);
+  text-wrap: balance;
+}
+
+.font-geo {
+  font-family: var(--font-sans);
+}
+
+/* Harmonized modern luxury typography when Amharic (Ethiopic script) is active */
+html[lang='am'] {
+  font-family: "Noto Sans Ethiopic", "Jost", system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+html[lang='am'] .font-display {
+  font-family: "Menbere", "Noto Sans Ethiopic", Georgia, serif;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: -0.01em !important;
+  line-height: 1.16;
+}
+
+html[lang='am'] h1.font-display,
+html[lang='am'] h1 .hero-line-inner {
+  font-family: "Menbere", "Noto Sans Ethiopic", Georgia, serif;
+  font-weight: 600;
+  line-height: 1.06 !important;
+  letter-spacing: -0.015em !important;
+}
+
+html[lang='am'] .font-geo {
+  font-family: "Noto Sans Ethiopic", "Jost", system-ui, sans-serif;
+  letter-spacing: 0.015em !important;
+}
+
+html[lang='am'] .bold-nav-link {
+  letter-spacing: 0.02em !important;
+  font-size: 13px !important;
+  font-weight: 500;
+}
+
+html[lang='am'] .hero-eyebrow {
+  font-size: 0.9rem !important;
+  font-weight: 500;
+  letter-spacing: 0.06em !important;
+}
+
+html[lang='am'] .hero-body-copy {
+  font-size: 1.06rem;
+  line-height: 1.72;
+}
+
+/* Accessible focus outline */
+:focus-visible {
+  outline: 2px solid #EA5B0C;
+  outline-offset: 3px;
+}
+
+/* Slow drifting diagonal sunlight band across showroom walls */
+@keyframes sunlightDrift {
+  0% {
+    transform: translate3d(-12%, -4%, 0) rotate(-18deg);
+    opacity: 0.24;
+  }
+  50% {
+    transform: translate3d(14%, 3%, 0) rotate(-18deg);
+    opacity: 0.36;
+  }
+  100% {
+    transform: translate3d(-12%, -4%, 0) rotate(-18deg);
+    opacity: 0.24;
+  }
+}
+
+.sunlight-band {
+  animation: sunlightDrift 22s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes sunlightDriftSlow {
+  0% {
+    transform: translate3d(8%, 0%, 0) rotate(-18deg);
+    opacity: 0.14;
+  }
+  50% {
+    transform: translate3d(-10%, 4%, 0) rotate(-18deg);
+    opacity: 0.24;
+  }
+  100% {
+    transform: translate3d(8%, 0%, 0) rotate(-18deg);
+    opacity: 0.14;
+  }
+}
+
+.sunlight-band-secondary {
+  animation: sunlightDriftSlow 29s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform, opacity;
+}
+
+/* Subtle architectural grain texture via pure SVG data URI */
+.showroom-grain {
+  background-image: radial-gradient(rgba(26, 26, 26, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Hide scrollbars cleanly for mobile swipe carousels */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Seamless logo blending against warm cream canvas */
+.logo-multiply-cream {
+  mix-blend-mode: multiply;
+  filter: brightness(1.03) contrast(1.03);
+}
+
+/* ==========================================================================
+   BOLD Furniture — Navigation Bar Utilities
+   ========================================================================== */
+.bold-nav-link {
+  position: relative;
+}
+
+.bold-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  background-color: #EA5B0C;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.bold-nav-link:hover::after,
+.bold-nav-link:focus-visible::after,
+.bold-nav-link[data-active='true']::after {
+  transform: scaleX(1);
+}
+
+.bold-nav-dropdown {
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: opacity 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bold-nav-dropdown[data-open='true'] {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.bold-nav-overlay {
+  background:
+    radial-gradient(ellipse 80% 55% at 88% 12%, rgba(234, 91, 12, 0.34) 0%, rgba(107, 34, 8, 0.22) 38%, transparent 72%),
+    radial-gradient(ellipse 65% 50% at 10% 92%, rgba(234, 91, 12, 0.16) 0%, transparent 65%),
+    #0E0B09;
+}
+
+.bold-nav-focus:focus-visible {
+  outline: 2px solid #EA5B0C;
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion preferences globally */
+@media (prefers-reduced-motion: reduce) {
+  .sunlight-band,
+  .sunlight-band-secondary {
+    animation: none !important;
+    opacity: 0.22 !important;
+    transform: translate3d(0, 0, 0) rotate(-18deg) !important;
+  }
+
+  .bold-nav-link::after,
+  .bold-nav-dropdown {
+    transition: none !important;
+  }
+}
+

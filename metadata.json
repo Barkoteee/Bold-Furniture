@@ -1,0 +1,6 @@
+{
+  "name": "BOLD Furniture",
+  "description": "The Art of Bold Living — architectural furniture for modern homes and workspaces in Ethiopia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

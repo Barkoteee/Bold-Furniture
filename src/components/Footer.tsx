@@ -1,0 +1,397 @@
+import { useEffect, useRef, useState } from 'react';
+import {
+  ArrowUp,
+  ArrowUpRight,
+  ChevronDown,
+  Clock,
+  Mail,
+  MapPin,
+  Phone,
+  X,
+} from 'lucide-react';
+import { BrandMark } from './BrandMark';
+import { PHONE_LINES, useLanguage } from '../i18n/LanguageContext';
+
+const EMAIL_ADDRESS = 'Info@boldfurniture.et';
+const DIRECTIONS_URL =
+  'https://www.google.com/maps/search/?api=1&query=German+Square+St.+Gebriel+Church+Addis+Ababa+Ethiopia';
+
+interface FooterProps {
+  onNavigate: (sectionId: string) => void;
+}
+
+type LegalModal = 'privacy' | 'terms' | null;
+
+export function Footer({ onNavigate }: FooterProps) {
+  const { t } = useLanguage();
+  const [callMenuOpen, setCallMenuOpen] = useState(false);
+  const [legalModal, setLegalModal] = useState<LegalModal>(null);
+  const callWrapperRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!callMenuOpen) return;
+    const onPointerDown = (event: MouseEvent) => {
+      if (
+        callWrapperRef.current &&
+        !callWrapperRef.current.contains(event.target as Node)
+      ) {
+        setCallMenuOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setCallMenuOpen(false);
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [callMenuOpen]);
+
+  useEffect(() => {
+    if (!legalModal) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setLegalModal(null);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [legalModal]);
+
+  const companyLinks = [
+    { label: t.footer.about, target: 'craft' },
+    { label: t.footer.showroom, target: 'showroom' },
+    { label: t.footer.catalogue, target: 'catalogue' },
+    { label: t.footer.contact, target: 'showroom' },
+  ];
+
+  const isEmailPlaceholder = EMAIL_ADDRESS.startsWith('[');
+
+  return (
+    <>
+      {/* Closing CTA Section just above the footer */}
+      <section className="bg-[#EA5B0C] text-[#FFFFFF] transition-colors duration-300">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-20 sm:py-24 lg:py-28">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+            <div className="max-w-2xl">
+              <h2 className="font-display text-[clamp(2.1rem,4.6vw,3.6rem)] font-normal leading-[1.08] text-[#FFFFFF]">
+                {t.footer.ctaTitle}
+              </h2>
+              <p className="mt-4 font-geo text-base sm:text-lg text-[#FFFFFF]/90">
+                {t.footer.ctaSubtitle}
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3.5 shrink-0">
+              {/* Inverted dark Call us button with two real lines */}
+              <div ref={callWrapperRef} className="relative">
+                <button
+                  type="button"
+                  aria-expanded={callMenuOpen}
+                  aria-haspopup="true"
+                  aria-controls="footer-call-menu"
+                  onClick={() => setCallMenuOpen((prev) => !prev)}
+                  className="inline-flex w-full sm:w-auto min-h-[50px] items-center justify-center gap-2.5 bg-[#1A1A1A] px-7 font-geo text-xs font-semibold tracking-[0.2em] uppercase text-[#FFFFFF] transition-colors duration-200 hover:bg-[#0A0908] cursor-pointer whitespace-nowrap"
+                >
+                  <Phone className="w-4 h-4 shrink-0" strokeWidth={2} aria-hidden="true" />
+                  <span>{t.footer.callUsBtn}</span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                      callMenuOpen ? 'rotate-180' : ''
+                    }`}
+                    strokeWidth={2}
+                    aria-hidden="true"
+                  />
+                </button>
+
+                {callMenuOpen && (
+                  <div
+                    id="footer-call-menu"
+                    role="menu"
+                    className="absolute left-0 sm:left-auto sm:right-0 bottom-full mb-2.5 min-w-[240px] w-full sm:w-auto border border-[#F4EFE5]/18 bg-[#121110] shadow-2xl divide-y divide-[#F4EFE5]/12 z-20"
+                  >
+                    {PHONE_LINES.map((line, idx) => (
+                      <a
+                        key={line.id}
+                        href={line.href}
+                        role="menuitem"
+                        onClick={() => setCallMenuOpen(false)}
+                        className="group flex items-center justify-between gap-4 px-4 py-3.5 min-h-[48px] text-[#F4EFE5] hover:bg-[#1E1A17] transition-colors"
+                      >
+                        <span className="flex flex-col">
+                          <span className="font-geo text-[10px] tracking-[0.2em] uppercase text-[#B5ACA0]">
+                            {idx === 0 ? t.footer.line1 : t.footer.line2}
+                          </span>
+                          <span className="mt-0.5 font-geo text-sm font-medium tabular-nums group-hover:text-[#EA5B0C] transition-colors">
+                            {line.display}
+                          </span>
+                        </span>
+                        <Phone
+                          className="w-4 h-4 shrink-0 text-[#EA5B0C]"
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Thin orange line above the footer */}
+      <footer className="bg-[#1A1A1A] dark:bg-[#0A0908] border-t border-[#EA5B0C] text-[#B5ACA0] pb-20 min-[900px]:pb-0 transition-colors duration-300">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 pt-16 sm:pt-20 pb-10">
+          {/* Four-column footer grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-10">
+            {/* Column 1: Brand */}
+            <div className="lg:col-span-4 max-w-sm">
+              <button
+                type="button"
+                onClick={() => onNavigate('hero')}
+                aria-label={t.footer.backToTopAria}
+                className="inline-flex items-center gap-3 cursor-pointer focus-visible:outline-offset-4"
+              >
+                <BrandMark className="w-7 h-7 shrink-0" tone="orange" />
+                <span className="font-geo text-sm font-semibold tracking-[0.28em] text-[#F4EFE5]">
+                  BOLD
+                </span>
+              </button>
+
+              <p className="mt-5 font-display italic text-xl text-[#F4EFE5]">
+                {t.footer.tagline}
+              </p>
+              <p className="mt-3 font-geo text-sm leading-relaxed text-[#B5ACA0]">
+                {t.footer.studioBlurb}
+              </p>
+            </div>
+
+            {/* Column 2: Shop */}
+            <div className="lg:col-span-2">
+              <h3 className="font-geo text-[11px] font-medium tracking-[0.24em] uppercase text-[#F4EFE5] mb-5">
+                {t.footer.shopHeading}
+              </h3>
+              <ul className="flex flex-col gap-3">
+                {t.footer.shopItems.map((item) => (
+                  <li key={item}>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('categories')}
+                      className="font-geo text-sm text-[#B5ACA0] hover:text-[#EA5B0C] transition-colors duration-150 cursor-pointer text-left py-0.5"
+                    >
+                      {item}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Column 3: Company */}
+            <div className="lg:col-span-2">
+              <h3 className="font-geo text-[11px] font-medium tracking-[0.24em] uppercase text-[#F4EFE5] mb-5">
+                {t.footer.companyHeading}
+              </h3>
+              <ul className="flex flex-col gap-3">
+                {companyLinks.map((link) => (
+                  <li key={link.label}>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate(link.target)}
+                      className="font-geo text-sm text-[#B5ACA0] hover:text-[#EA5B0C] transition-colors duration-150 cursor-pointer text-left py-0.5"
+                    >
+                      {link.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Column 4: Visit us */}
+            <div className="lg:col-span-4">
+              <h3 className="font-geo text-[11px] font-medium tracking-[0.24em] uppercase text-[#F4EFE5] mb-5">
+                {t.footer.visitHeading}
+              </h3>
+              <ul className="flex flex-col gap-3.5 font-geo text-sm text-[#B5ACA0]">
+                <li className="flex items-start gap-3">
+                  <MapPin
+                    className="w-4 h-4 mt-0.5 shrink-0 text-[#B5ACA0]"
+                    strokeWidth={1.6}
+                    aria-hidden="true"
+                  />
+                  <div className="flex flex-col gap-2">
+                    <p>
+                      <span className="text-[#F4EFE5] font-medium mr-1.5">
+                        {t.footer.hqLabel}:
+                      </span>
+                      {t.footer.hqAddress}
+                    </p>
+                    <p>
+                      <span className="text-[#F4EFE5] font-medium mr-1.5">
+                        {t.footer.workshopLabel}:
+                      </span>
+                      {t.footer.workshopAddress}
+                    </p>
+                  </div>
+                </li>
+
+                <li className="flex items-start gap-3">
+                  <Phone
+                    className="w-4 h-4 mt-0.5 shrink-0 text-[#B5ACA0]"
+                    strokeWidth={1.6}
+                    aria-hidden="true"
+                  />
+                  <div className="flex flex-col gap-1.5">
+                    {PHONE_LINES.map((phone) => (
+                      <a
+                        key={phone.id}
+                        href={phone.href}
+                        className="tabular-nums text-[#B5ACA0] hover:text-[#EA5B0C] transition-colors duration-150 py-0.5 w-fit"
+                      >
+                        {phone.display}
+                      </a>
+                    ))}
+                  </div>
+                </li>
+
+                <li className="flex items-start gap-3">
+                  <Mail
+                    className="w-4 h-4 mt-0.5 shrink-0 text-[#B5ACA0]"
+                    strokeWidth={1.6}
+                    aria-hidden="true"
+                  />
+                  {isEmailPlaceholder ? (
+                    <span>{EMAIL_ADDRESS}</span>
+                  ) : (
+                    <a
+                      href={`mailto:${EMAIL_ADDRESS}`}
+                      className="text-[#B5ACA0] hover:text-[#EA5B0C] transition-colors duration-150"
+                    >
+                      {EMAIL_ADDRESS}
+                    </a>
+                  )}
+                </li>
+
+                <li className="flex items-start gap-3">
+                  <Clock
+                    className="w-4 h-4 mt-0.5 shrink-0 text-[#B5ACA0]"
+                    strokeWidth={1.6}
+                    aria-hidden="true"
+                  />
+                  <span>{t.footer.hoursValue}</span>
+                </li>
+              </ul>
+
+              <a
+                href={DIRECTIONS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-flex items-center gap-1.5 font-geo text-xs font-medium tracking-[0.18em] uppercase text-[#F4EFE5] hover:text-[#EA5B0C] transition-colors duration-150 py-1"
+              >
+                <span>{t.footer.getDirections}</span>
+                <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          {/* Bottom Strip */}
+          <div className="mt-14 pt-8 border-t border-[#F4EFE5]/12 flex flex-col md:flex-row md:items-center justify-between gap-5 font-geo text-xs tracking-[0.08em] text-[#9E958A]">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+              <p>
+                © {new Date().getFullYear()} BOLD Furniture ·{' '}
+                {t.footer.rightsCountry}
+              </p>
+              <button
+                type="button"
+                onClick={() => setLegalModal('privacy')}
+                className="hover:text-[#EA5B0C] transition-colors duration-150 cursor-pointer"
+              >
+                {t.footer.privacy}
+              </button>
+              <button
+                type="button"
+                onClick={() => setLegalModal('terms')}
+                className="hover:text-[#EA5B0C] transition-colors duration-150 cursor-pointer"
+              >
+                {t.footer.terms}
+              </button>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
+              <button
+                type="button"
+                onClick={() => onNavigate('hero')}
+                aria-label={t.footer.backToTopAria}
+                className="inline-flex items-center gap-1.5 text-[#F4EFE5] hover:text-[#EA5B0C] transition-colors duration-150 cursor-pointer"
+              >
+                <span>{t.footer.backToTop}</span>
+                <ArrowUp className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+              </button>
+
+              <a
+                href="https://barkot-studio-creative-agency.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-1.5 border border-[#F4EFE5]/20 px-3 py-1.5 text-[#F4EFE5]/90 hover:border-[#EA5B0C] hover:text-[#EA5B0C] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EA5B0C]"
+              >
+                <span>{t.footer.designedBy}</span>
+                <ArrowUpRight
+                  className="w-3.5 h-3.5 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      {/* Lightweight Privacy / Terms modal */}
+      {legalModal && (
+        <div
+          className="fixed inset-0 z-[80] flex items-center justify-center p-5"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="footer-legal-title"
+        >
+          <div
+            className="absolute inset-0 bg-[#0A0908]/75 backdrop-blur-[2px]"
+            onClick={() => setLegalModal(null)}
+            aria-hidden="true"
+          />
+          <div className="relative z-10 w-full max-w-md border border-[#F4EFE5]/18 bg-[#1A1A1A] text-[#F4EFE5] p-6 sm:p-8 shadow-2xl">
+            <div className="flex items-center justify-between gap-4 border-b border-[#F4EFE5]/12 pb-4">
+              <h3
+                id="footer-legal-title"
+                className="font-display text-2xl font-normal text-[#F4EFE5]"
+              >
+                {legalModal === 'privacy' ? t.footer.privacy : t.footer.terms}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setLegalModal(null)}
+                aria-label={t.footer.legalNoticeClose}
+                className="inline-flex h-10 w-10 items-center justify-center text-[#B5ACA0] hover:text-[#EA5B0C] transition-colors cursor-pointer"
+              >
+                <X className="w-5 h-5" strokeWidth={1.75} />
+              </button>
+            </div>
+            <p className="mt-5 font-geo text-sm leading-relaxed text-[#B5ACA0]">
+              {legalModal === 'privacy'
+                ? t.footer.privacyBody
+                : t.footer.termsBody}
+            </p>
+            <button
+              type="button"
+              onClick={() => setLegalModal(null)}
+              className="mt-7 w-full min-h-[44px] bg-[#EA5B0C] px-5 font-geo text-xs font-semibold tracking-[0.18em] uppercase text-[#FFFFFF] hover:bg-[#6B2208] transition-colors cursor-pointer"
+            >
+              {t.footer.legalNoticeClose}
+            </button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
