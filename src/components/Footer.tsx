@@ -160,7 +160,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 </span>
               </button>
 
-              <p className="mt-5 font-display italic text-xl text-[#F4EFE5]">
+              <p className="mt-5 font-display text-lg tracking-[-0.02em] text-[#F4EFE5]">
                 {t.footer.tagline}
               </p>
               <p className="mt-3 font-geo text-sm leading-relaxed text-[#B5ACA0]">

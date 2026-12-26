@@ -11,8 +11,9 @@
   --color-muted: #544B43;
   --color-warm-white: #F9F9F9;
 
-  --font-serif: "TeX Gyre Schola", "Century Schoolbook", "STIX Two Text", "Menbere", "Noto Sans Ethiopic", Georgia, serif;
-  --font-sans: "Century Gothic", "Jost", "Noto Sans Ethiopic", "Menbere", system-ui, -apple-system, sans-serif;
+  --font-display: "Arial Heavy", "Arial Black", "Archivo Black", Arial, sans-serif;
+  --font-serif: "Arial Heavy", "Arial Black", "Archivo Black", Arial, sans-serif;
+  --font-sans: "Century Gothic", "Jost", system-ui, -apple-system, sans-serif;
 }
 
 :root {
@@ -52,70 +53,18 @@ body {
   transition: background-color 280ms ease, color 280ms ease;
 }
 
-/* Balanced editorial serif headings */
+/* Consistent bold display headings — Arial Heavy / Arial Black */
 .font-display {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.025em;
   text-wrap: balance;
   overflow-wrap: break-word;
 }
 
+/* Lighter editorial & UI text — Century Gothic */
 .font-geo {
   font-family: var(--font-sans);
-}
-
-/* Harmonized modern luxury typography when Amharic (Ethiopic script) is active */
-html[lang='am'] {
-  font-family: "Noto Sans Ethiopic", "Jost", system-ui, sans-serif;
-  text-rendering: optimizeLegibility;
-}
-
-html[lang='am'] .font-display {
-  font-family: "Menbere", "Noto Sans Ethiopic", Georgia, serif;
-  font-style: normal;
-  font-weight: 500;
-  letter-spacing: -0.01em !important;
-  line-height: 1.18;
-}
-
-html[lang='am'] h1.font-display,
-html[lang='am'] h1 .hero-line-inner {
-  font-family: "Menbere", "Noto Sans Ethiopic", Georgia, serif;
-  font-weight: 600;
-  line-height: 1.08 !important;
-  letter-spacing: -0.015em !important;
-}
-
-html[lang='am'] .font-geo {
-  font-family: "Noto Sans Ethiopic", "Jost", system-ui, sans-serif;
-  letter-spacing: 0.015em !important;
-}
-
-html[lang='am'] .bold-nav-link {
-  letter-spacing: 0.02em !important;
-  font-size: 13px !important;
-  font-weight: 500;
-}
-
-html[lang='am'] .hero-eyebrow {
-  font-size: 0.9rem !important;
-  font-weight: 500;
-  letter-spacing: 0.06em !important;
-}
-
-html[lang='am'] .hero-body-copy {
-  font-size: 1.06rem;
-  line-height: 1.72;
-}
-
-@media (max-width: 640px) {
-  html[lang='am'] .hero-eyebrow {
-    font-size: 0.8rem !important;
-  }
-
-  html[lang='am'] .hero-body-copy {
-    font-size: 0.95rem;
-    line-height: 1.64;
-  }
 }
 
 /* Accessible focus outline */
