@@ -166,11 +166,13 @@ export function HeroChair3D({ controllerRef, ready }: HeroChair3DProps) {
       viewAspect = viewW / viewH;
 
       camera.aspect = viewAspect;
-      // Pull camera cleanly back on tall/narrow mobile viewports so full chair always fits
-      const mobileZoomOut = viewAspect < 1.0 ? 1.55 / Math.max(0.56, viewAspect) : 1.0;
-      const baseZ = viewAspect < 1.0 ? 4.35 * Math.min(mobileZoomOut, 1.55) : 4.55;
+      // Recalibrate FOV and camera distance on narrow portrait phones so the chair sits cleanly above lower copy
+      const isPortrait = viewAspect < 1.0;
+      camera.fov = isPortrait ? 34 : 30;
+      const mobileZoomOut = isPortrait ? 1.08 / Math.max(0.42, viewAspect) : 1.0;
+      const baseZ = isPortrait ? 4.25 * Math.min(mobileZoomOut, 1.95) : 4.55;
       camera.position.z = baseZ;
-      camera.position.y = viewAspect < 1.0 ? 1.24 : 1.05;
+      camera.position.y = isPortrait ? 1.18 : 1.05;
       camera.updateProjectionMatrix();
 
       renderer.setSize(viewW, viewH, false);
@@ -190,7 +192,9 @@ export function HeroChair3D({ controllerRef, ready }: HeroChair3DProps) {
       const fovRad = THREE.MathUtils.degToRad(camera.fov);
       const visibleHeight = 2 * Math.tan(fovRad * 0.5) * camera.position.z;
       const visibleWidth = visibleHeight * viewAspect;
-      const maxX = isDesktop ? Math.min(1.52, visibleWidth * 0.235) : 0;
+      const maxX = isDesktop
+        ? Math.min(1.52, visibleWidth * 0.235)
+        : Math.min(0.32, visibleWidth * 0.085);
 
       // Smooth two-leg horizontal glide (Right -> Center -> Left) with gentle linger at center
       let x = 0;
@@ -198,11 +202,11 @@ export function HeroChair3D({ controllerRef, ready }: HeroChair3DProps) {
       if (p <= 0.5) {
         const leg1 = smoothstep(p * 2);
         x = THREE.MathUtils.lerp(maxX, 0, leg1);
-        z = THREE.MathUtils.lerp(0, isDesktop ? 0.34 : 0.14, leg1);
+        z = THREE.MathUtils.lerp(0, isDesktop ? 0.34 : 0.1, leg1);
       } else {
         const leg2 = smoothstep((p - 0.5) * 2);
         x = THREE.MathUtils.lerp(0, -maxX, leg2);
-        z = THREE.MathUtils.lerp(isDesktop ? 0.34 : 0.14, 0, leg2);
+        z = THREE.MathUtils.lerp(isDesktop ? 0.34 : 0.1, 0, leg2);
       }
 
       // Smooth continuous rotation across all 3 beats (uniform silky angular velocity)
@@ -221,11 +225,12 @@ export function HeroChair3D({ controllerRef, ready }: HeroChair3DProps) {
       const rotX = archBell * 0.065 + currentPtrY * 0.045;
       const rotZ = -Math.sin(p * Math.PI * 2) * 0.028;
 
-      // Vertical placement (lift gently above bottom-third copy on portrait mobile)
-      const baseY = isDesktop ? -0.08 : 0.34;
+      // Lift chair into upper-middle gallery band on mobile so lower-third copy stays completely clear
+      const isNarrowPhone = viewAspect < 0.62;
+      const baseY = isDesktop ? -0.08 : isNarrowPhone ? 0.72 : 0.52;
       const entranceY = (1 - currentReveal) * -0.16;
-      const mobileScale = isDesktop ? 1.18 : 1.02;
-      const centerScale = 1 + archBell * 0.08;
+      const mobileScale = isDesktop ? 1.18 : isNarrowPhone ? 0.94 : 0.98;
+      const centerScale = 1 + archBell * (isDesktop ? 0.08 : 0.05);
       const finalScale = mobileScale * centerScale * (0.94 + currentReveal * 0.06);
 
       chairGroup.position.set(x, baseY + entranceY, z);
@@ -233,7 +238,11 @@ export function HeroChair3D({ controllerRef, ready }: HeroChair3DProps) {
       chairGroup.scale.setScalar(finalScale);
 
       // Subtle camera gaze breathing on desktop
-      lookTarget.set(currentPtrX * 0.08, isDesktop ? 0.50 : 0.42, 0);
+      lookTarget.set(
+        isDesktop ? currentPtrX * 0.08 : 0,
+        isDesktop ? 0.5 : isNarrowPhone ? 0.24 : 0.34,
+        0
+      );
       camera.lookAt(lookTarget);
     };
 
@@ -319,7 +328,7 @@ export function HeroChair3D({ controllerRef, ready }: HeroChair3DProps) {
     };
 
     const onPointerMove = (e: PointerEvent) => {
-      if (viewAspect < 1.0) return;
+      if (viewAspect < 1.08 || e.pointerType === 'touch') return;
       pointerRef.current.x = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
       pointerRef.current.y = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
       requestRender();

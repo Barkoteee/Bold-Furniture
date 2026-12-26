@@ -47,7 +47,7 @@ export function Statement() {
     <section
       id="statement"
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#F4EFE5] dark:bg-[#121110] py-28 sm:py-36 lg:py-48 border-b border-[#1A1A1A]/10 dark:border-[#F4EFE5]/10 transition-colors duration-300"
+      className="relative overflow-x-clip overflow-y-hidden bg-[#F4EFE5] dark:bg-[#121110] py-16 sm:py-32 lg:py-48 border-b border-[#1A1A1A]/10 dark:border-[#F4EFE5]/10 transition-colors duration-300"
     >
       {/* Subtle diagonal morning shadow sweep across wall */}
       <div
@@ -62,15 +62,15 @@ export function Statement() {
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="max-w-5xl">
-          <p className="font-geo text-[11px] font-medium tracking-[0.32em] uppercase text-[#6B2208] dark:text-[#F2813C] mb-8">
+          <p className="font-geo text-[11px] font-medium tracking-[0.28em] sm:tracking-[0.32em] uppercase text-[#6B2208] dark:text-[#F2813C] mb-5 sm:mb-8">
             {t.statement.eyebrow}
           </p>
 
-          <h2 className="font-display text-[clamp(2.5rem,6.4vw,5.4rem)] font-normal leading-[1.08] tracking-[-0.02em] text-[#1A1A1A] dark:text-[#F4EFE5]">
+          <h2 className="font-display text-[clamp(2rem,6.4vw,5.4rem)] font-normal leading-[1.1] sm:leading-[1.08] tracking-[-0.02em] text-[#1A1A1A] dark:text-[#F4EFE5]">
             {t.statement.words.map((word, idx) => (
               <span
                 key={`${lang}-${idx}`}
-                className={`statement-word inline-block mr-[0.26em] transition-colors ${
+                className={`statement-word inline-block mr-[0.24em] sm:mr-[0.26em] transition-colors ${
                   idx >= t.statement.highlightStart
                     ? 'italic text-[#6B2208] dark:text-[#EA5B0C]'
                     : 'text-[#1A1A1A] dark:text-[#F4EFE5]'
@@ -81,7 +81,7 @@ export function Statement() {
             ))}
           </h2>
 
-          <p className="mt-10 max-w-xl font-geo text-base sm:text-lg leading-relaxed text-[#544B43] dark:text-[#C5BAA8]">
+          <p className="mt-6 sm:mt-10 max-w-xl font-geo text-[15px] sm:text-lg leading-relaxed text-[#544B43] dark:text-[#C5BAA8]">
             {t.statement.subtitle}
           </p>
         </div>

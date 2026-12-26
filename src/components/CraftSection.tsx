@@ -39,14 +39,14 @@ export function CraftSection() {
       ref={sectionRef}
       className="relative bg-[#1A1A1A] dark:bg-[#0D0B0A] text-[#F4EFE5] border-b border-[#F4EFE5]/10 transition-colors duration-300"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-24 sm:py-32 lg:py-36">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20 items-start">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-16 sm:py-32 lg:py-36">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-14 lg:gap-20 items-start">
           {/* Left column: Sticky typographic chapter summary (no pictures) */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <p className="font-geo text-[11px] font-medium tracking-[0.32em] uppercase text-[#EA5B0C] mb-5">
+            <p className="font-geo text-[11px] font-medium tracking-[0.28em] sm:tracking-[0.32em] uppercase text-[#EA5B0C] mb-3 sm:mb-5">
               {t.craft.eyebrow}
             </p>
-            <h2 className="font-display text-[clamp(2.3rem,4.5vw,3.6rem)] font-normal leading-[1.06] text-[#F4EFE5]">
+            <h2 className="font-display text-[clamp(1.85rem,4.5vw,3.6rem)] font-normal leading-[1.08] sm:leading-[1.06] text-[#F4EFE5]">
               {t.craft.title}
             </h2>
 
@@ -90,23 +90,23 @@ export function CraftSection() {
               return (
                 <div
                   key={chapter.id}
-                  className="craft-step py-10 sm:py-12 lg:py-16"
+                  className="craft-step py-8 sm:py-12 lg:py-16"
                 >
                   <button
                     type="button"
                     onClick={() => setActiveIdx(idx)}
                     className="text-left group cursor-pointer w-full"
                   >
-                    <div className="flex items-center gap-4 mb-5">
+                    <div className="flex items-center gap-3 sm:gap-4 mb-3 sm:mb-5">
                       <span
-                        className={`font-geo text-xs tracking-[0.26em] tabular-nums transition-colors duration-300 ${
+                        className={`font-geo text-xs tracking-[0.24em] tabular-nums transition-colors duration-300 ${
                           isActive ? 'text-[#EA5B0C]' : 'text-[#F4EFE5]/45'
                         }`}
                       >
                         {chapter.index}
                       </span>
                       <span
-                        className={`font-geo text-[11px] tracking-[0.24em] uppercase transition-colors duration-300 ${
+                        className={`font-geo text-[11px] tracking-[0.2em] sm:tracking-[0.24em] uppercase transition-colors duration-300 ${
                           isActive ? 'text-[#F4EFE5]/82' : 'text-[#F4EFE5]/45'
                         }`}
                       >
@@ -115,7 +115,7 @@ export function CraftSection() {
                     </div>
 
                     <h3
-                      className={`font-display text-3xl sm:text-4xl font-normal transition-colors duration-300 ${
+                      className={`font-display text-2xl sm:text-4xl font-normal leading-tight transition-colors duration-300 ${
                         isActive ? 'text-[#F4EFE5]' : 'text-[#F4EFE5]/58 group-hover:text-[#F4EFE5]/85'
                       }`}
                     >
@@ -123,14 +123,14 @@ export function CraftSection() {
                     </h3>
 
                     <p
-                      className={`mt-5 max-w-xl font-geo text-base sm:text-lg leading-relaxed transition-colors duration-300 ${
+                      className={`mt-3.5 sm:mt-5 max-w-xl font-geo text-[15px] sm:text-lg leading-relaxed transition-colors duration-300 ${
                         isActive ? 'text-[#F4EFE5]/84' : 'text-[#F4EFE5]/52'
                       }`}
                     >
                       {chapter.body}
                     </p>
 
-                    <p className="mt-5 font-geo text-xs tracking-[0.18em] uppercase text-[#EA5B0C]/85 lg:hidden">
+                    <p className="mt-4 font-geo text-[11px] tracking-[0.14em] uppercase text-[#EA5B0C]/85 lg:hidden">
                       {chapter.detail}
                     </p>
                   </button>

@@ -47,7 +47,7 @@ html {
 body {
   background-color: var(--bg-cream);
   color: var(--ink);
-  overflow-x: hidden;
+  overflow-x: clip;
   min-height: 100svh;
   transition: background-color 280ms ease, color 280ms ease;
 }
@@ -56,6 +56,7 @@ body {
 .font-display {
   font-family: var(--font-serif);
   text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 .font-geo {
@@ -73,14 +74,14 @@ html[lang='am'] .font-display {
   font-style: normal;
   font-weight: 500;
   letter-spacing: -0.01em !important;
-  line-height: 1.16;
+  line-height: 1.18;
 }
 
 html[lang='am'] h1.font-display,
 html[lang='am'] h1 .hero-line-inner {
   font-family: "Menbere", "Noto Sans Ethiopic", Georgia, serif;
   font-weight: 600;
-  line-height: 1.06 !important;
+  line-height: 1.08 !important;
   letter-spacing: -0.015em !important;
 }
 
@@ -104,6 +105,17 @@ html[lang='am'] .hero-eyebrow {
 html[lang='am'] .hero-body-copy {
   font-size: 1.06rem;
   line-height: 1.72;
+}
+
+@media (max-width: 640px) {
+  html[lang='am'] .hero-eyebrow {
+    font-size: 0.8rem !important;
+  }
+
+  html[lang='am'] .hero-body-copy {
+    font-size: 0.95rem;
+    line-height: 1.64;
+  }
 }
 
 /* Accessible focus outline */

@@ -9,6 +9,7 @@ export function CatalogueSection() {
   const [tilt, setTilt] = useState({ rx: -4, ry: -10, sheenX: 35, sheenY: 25 });
 
   const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'touch') return;
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
 
@@ -36,7 +37,7 @@ export function CatalogueSection() {
   return (
     <section
       id="catalogue"
-      className="relative overflow-hidden bg-[#ECE5D8] dark:bg-[#1A1816] py-24 sm:py-32 lg:py-40 border-b border-[#1A1A1A]/10 dark:border-[#F4EFE5]/10 transition-colors duration-300"
+      className="relative overflow-x-clip overflow-y-hidden bg-[#ECE5D8] dark:bg-[#1A1816] py-16 sm:py-32 lg:py-40 border-b border-[#1A1A1A]/10 dark:border-[#F4EFE5]/10 transition-colors duration-300"
     >
       {/* Quiet diagonal sunlight wash */}
       <div
@@ -50,19 +51,19 @@ export function CatalogueSection() {
       />
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-14 lg:gap-12 items-center">
           {/* Left: 3D-tilting hardcover catalogue using the real Catalogue 2027 cover */}
           <div className="lg:col-span-6 flex items-center justify-center">
             <div
               ref={bookRef}
               onPointerMove={handlePointerMove}
               onPointerLeave={handlePointerLeave}
-              className="relative py-8 px-4 sm:px-10 cursor-grab active:cursor-grabbing"
+              className="relative py-5 sm:py-8 px-4 sm:px-10 cursor-grab active:cursor-grabbing"
               style={{ perspective: '1300px' }}
             >
               {/* Grounded soft showroom floor shadow */}
               <div
-                className="pointer-events-none mx-auto absolute bottom-3 left-1/2 -translate-x-1/2 w-[78%] h-10 rounded-full blur-2xl"
+                className="pointer-events-none mx-auto absolute bottom-2 sm:bottom-3 left-1/2 -translate-x-1/2 w-[78%] h-10 rounded-full blur-2xl"
                 style={{
                   background: 'rgba(0, 0, 0, 0.34)',
                   transform: `translateX(calc(-50% + ${-tilt.ry * 0.6}px))`,
@@ -73,7 +74,7 @@ export function CatalogueSection() {
 
               {/* 3D Monograph Book */}
               <div
-                className="relative w-[270px] sm:w-[340px] md:w-[370px] aspect-[3/4] will-change-transform"
+                className="relative w-[min(260px,74vw)] sm:w-[340px] md:w-[370px] aspect-[3/4] will-change-transform"
                 style={{
                   transformStyle: 'preserve-3d',
                   transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
@@ -122,23 +123,23 @@ export function CatalogueSection() {
 
           {/* Right: Editorial copy + Real PDF download & view buttons */}
           <div className="lg:col-span-6 lg:pl-8 max-w-xl">
-            <p className="font-geo text-[11px] font-medium tracking-[0.32em] uppercase text-[#6B2208] dark:text-[#F2813C] mb-4">
+            <p className="font-geo text-[11px] font-medium tracking-[0.28em] sm:tracking-[0.32em] uppercase text-[#6B2208] dark:text-[#F2813C] mb-3 sm:mb-4">
               {t.catalogue.eyebrow}
             </p>
-            <h2 className="font-display text-[clamp(2.3rem,4.6vw,3.8rem)] font-normal leading-[1.06] text-[#1A1A1A] dark:text-[#F4EFE5]">
+            <h2 className="font-display text-[clamp(1.85rem,4.6vw,3.8rem)] font-normal leading-[1.08] sm:leading-[1.06] text-[#1A1A1A] dark:text-[#F4EFE5]">
               {t.catalogue.title}
             </h2>
-            <p className="mt-6 font-geo text-base sm:text-lg leading-relaxed text-[#544B43] dark:text-[#C5BAA8]">
+            <p className="mt-4 sm:mt-6 font-geo text-[15px] sm:text-lg leading-relaxed text-[#544B43] dark:text-[#C5BAA8]">
               {t.catalogue.body}
             </p>
 
-            <div className="mt-10 flex flex-wrap items-center gap-4">
+            <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
               <a
                 href={BRAND_ASSETS.cataloguePdf}
                 download="BOLD-Furniture-Catalogue-2027.pdf"
-                className="group inline-flex items-center justify-center gap-3 bg-[#1A1A1A] dark:bg-[#EA5B0C] px-8 py-4 font-geo text-xs font-medium tracking-[0.22em] uppercase text-[#F4EFE5] transition-colors duration-300 ease-out hover:bg-[#EA5B0C] dark:hover:bg-[#6B2208] whitespace-nowrap min-h-[50px]"
+                className="group inline-flex w-full sm:w-auto items-center justify-center gap-3 bg-[#1A1A1A] dark:bg-[#EA5B0C] px-6 sm:px-8 py-4 font-geo text-xs font-medium tracking-[0.2em] sm:tracking-[0.22em] uppercase text-[#F4EFE5] transition-colors duration-300 ease-out hover:bg-[#EA5B0C] dark:hover:bg-[#6B2208] whitespace-nowrap min-h-[50px]"
               >
-                <ArrowDownToLine className="w-4 h-4" strokeWidth={1.75} />
+                <ArrowDownToLine className="w-4 h-4 shrink-0" strokeWidth={1.75} />
                 <span>{t.catalogue.downloadBtn}</span>
               </a>
 
@@ -146,10 +147,10 @@ export function CatalogueSection() {
                 href={BRAND_ASSETS.cataloguePdf}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 border border-[#1A1A1A]/25 dark:border-[#F4EFE5]/25 px-6 py-4 font-geo text-xs font-medium tracking-[0.2em] uppercase text-[#1A1A1A] dark:text-[#F4EFE5] transition-colors duration-200 hover:border-[#EA5B0C] hover:text-[#EA5B0C] whitespace-nowrap min-h-[50px]"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 border border-[#1A1A1A]/25 dark:border-[#F4EFE5]/25 px-6 py-4 font-geo text-xs font-medium tracking-[0.2em] uppercase text-[#1A1A1A] dark:text-[#F4EFE5] transition-colors duration-200 hover:border-[#EA5B0C] hover:text-[#EA5B0C] whitespace-nowrap min-h-[50px]"
               >
                 <span>{t.catalogue.previewBtn}</span>
-                <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.75} />
+                <ExternalLink className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
               </a>
             </div>
           </div>

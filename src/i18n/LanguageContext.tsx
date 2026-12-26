@@ -286,236 +286,236 @@ export const TRANSLATIONS = {
       callMenuAria: 'የስልክ ቁጥሮች',
       line1: 'መስመር 1',
       line2: 'መስመር 2',
-      switchToLight: 'ወደ ብርሃን ገጽታ ቀይር',
-      switchToDark: 'ወደ ጨለማ ገጽታ ቀይር',
+      switchToLight: 'ወደ ብርሃን ገጽታ ይቀይሩ',
+      switchToDark: 'ወደ ጨለማ ገጽታ ይቀይሩ',
       lightThemeTitle: 'ብርሃን ገጽታ',
       darkThemeTitle: 'ጨለማ ገጽታ',
       lightLabel: 'ብርሃን',
       darkLabel: 'ጨለማ',
-      langGroupAria: 'ቋንቋ መቀየሪያ',
-      openMenu: 'ማውጫ ክፈት',
-      closeMenu: 'ማውጫ ዝጋ',
+      langGroupAria: 'የቋንቋ መቀየሪያ',
+      openMenu: 'ማውጫውን ይክፈቱ',
+      closeMenu: 'ማውጫውን ይዝጉ',
       quickContactAria: 'ፈጣን የስልክ መገናኛ',
     },
     hero: {
       verticalTagline: 'የቦልድ አኗኗር ጥበብ',
-      beat1Eyebrow: 'በጥበብ የተሠራ ለ',
-      beat1Line1: 'ዘመናዊ',
-      beat1Line2: 'አኗኗር',
+      beat1Eyebrow: 'ለዘመናዊ አኗኗር',
+      beat1Line1: 'በጥበብ',
+      beat1Line2: 'የተሠራ',
       beat1Desc:
-        'በኢትዮጵያ ውስጥ ለዘመናዊ መኖሪያ ቤቶችና የሥራ ቦታዎች በልዩ ጥበብ የተዘጋጁ የቤትና የቢሮ ዕቃዎች።',
+        'በኢትዮጵያ ለሚገኙ ዘመናዊ መኖሪያ ቤቶችና የሥራ ቦታዎች በልዩ ጥበብ የተዘጋጁ የቤትና የቢሮ ዕቃዎች።',
       exploreBtn: 'ስብስቡን ይመልከቱ',
-      catalogueBtn: 'ካታሎግ 2027',
-      beat2Eyebrow: '02 · ቅርፅ በእንቅስቃሴ',
-      beat2Title: 'በእያንዳንዱ መታጠፊያ ቅለት',
+      catalogueBtn: 'የ2027 ካታሎግ',
+      beat2Eyebrow: '02 · ቅርፅና እንቅስቃሴ',
+      beat2Title: 'በእያንዳንዱ መስመር ውበት',
       beat2Desc:
-        'የተጠማዘዘ ጥቁር ዋልነት እንጨት፣ የጠቆረ ብረት መዋቅርና የነሐስ መገጣጠሚያዎች — ከሁሉም አቅጣጫ በጥራት የተጠናቀቀ።',
-      beat3Eyebrow: '03 · የተመጠነ ምቾት',
+        'በጥበብ የታጠፈ ዋልነት እንጨት፣ ጥቁር ብረት መዋቅርና የነሐስ መገጣጠሚያዎች — በሁሉም አቅጣጫ በጥንቃቄ የተጠናቀቀ።',
+      beat3Eyebrow: '03 · በልክ የተዘጋጀ ምቾት',
       beat3Title: 'ዋልነት፣ ቆዳ እና ብርሃን',
-      beat3Desc: 'በእጅ የተጠናቀቀ የኮኛክ ቀለም ቆዳ በጸጥታና በሚዛናዊ ውበት።',
+      beat3Desc: 'በእጅ የተጠናቀቀ የኮኛክ ቀለም ቆዳ በሚዛናዊ ውበትና በተረጋጋ ምቾት።',
     },
     statement: {
-      eyebrow: 'የእኛ ፍልስፍና',
+      eyebrow: 'ፍልስፍናችን',
       words: ['ለመኖር', 'የተሠራ፣', 'ለዘለቄታ', 'የተገነባ'],
       highlightStart: 2,
       subtitle:
-        'በኢትዮጵያ ውስጥ ለዘመናዊ መኖሪያ ቤቶችና የሥራ ቦታዎች የተቀረፁ የቤትና የቢሮ ዕቃዎች።',
+        'በኢትዮጵያ ለሚገኙ ዘመናዊ መኖሪያ ቤቶችና የሥራ ቦታዎች የተቀረፁ የቤትና የቢሮ ዕቃዎች።',
     },
     categoriesSection: {
       eyebrow: 'ስብስባችን',
-      title: 'አምስት የቅርፅ ክፍሎች',
-      scrollHint: 'ለመመልከት ወደ ታች ያሽከርክሩ',
-      prevAria: 'ቀዳሚ ምድብ',
-      nextAria: 'ቀጣይ ምድብ',
-      viewAriaPrefix: 'ተመልከት',
+      title: 'አምስቱ ዋና ዋና ክፍሎች',
+      scrollHint: 'ለመመልከት ወደ ታች ይሸብልሉ',
+      prevAria: 'ቀዳሚው ምድብ',
+      nextAria: 'ቀጣዩ ምድብ',
+      viewAriaPrefix: 'ይመልከቱ',
       items: {
         'executive-desks': {
           title: 'የሥራ አስፈጻሚ ጠረጴዛዎች',
-          note: 'ለጸጥታና ለተኮረ አመራር የሚመጥን ግርማ ያለው መጠን።',
-          alt: 'ጥቁር የሥራ አስፈጻሚ ጠረጴዛ ከኮኛክ ቆዳ ወንበር እና የግድግዳ ካቢኔ ጋር',
+          note: 'ለተረጋጋና ትኩረት ለሚጠይቅ አመራር የሚመጥን ግርማ ሞገስ ያለው ጠረጴዛ።',
+          alt: 'ጥቁር የሥራ አስፈጻሚ ጠረጴዛ ከኮኛክ ቆዳ ወንበርና የግድግዳ ካቢኔ ጋር',
         },
         workstations: {
           title: 'የቡድን የሥራ ቦታዎች',
-          note: 'ለዘመናዊ ቡድኖች የተዘጋጀ ሞጁላር ግልጽነት።',
+          note: 'ለዘመናዊ ቡድኖች ምቹና በቀላሉ የሚቀናጁ የሥራ ቦታዎች።',
           alt: 'ጥቁር ክፈፍ ያለው የቡድን ሥራ ጠረጴዛ ከተቀናጁ መደርደሪያዎች ጋር',
         },
         'meeting-tables': {
           title: 'የስብሰባ ጠረጴዛዎች',
-          note: 'ለጋራ ውይይትና ሃሳብ ልውውጥ የተገነቡ ዘመናዊ ጠረጴዛዎች።',
+          note: 'ለጋራ ውይይትና የሐሳብ ልውውጥ የተዘጋጁ ዘመናዊ ጠረጴዛዎች።',
           alt: 'ዘመናዊ የስብሰባ ጠረጴዛ ከቀለበት መብራቶችና ከግድግዳ ካቢኔ ጋር',
         },
         storage: {
           title: 'መደርደሪያዎችና ካቢኔዎች',
-          note: 'ቦታዎችን በሥርዓት የሚያስቀምጡ ጸጥ ያሉ አግዳሚ መስመሮች።',
+          note: 'ክፍሎችን በሥርዓት የሚያደራጁ ንጹሕና ቀላል ዲዛይን ያላቸው ካቢኔዎች።',
           alt: 'ሙሉ ቁመት ያለው የአሽ እንጨትና ጥቁር የግድግዳ ካቢኔ',
         },
         lounge: {
           title: 'የእንግዳ መቀበያና ማረፊያ',
-          note: 'በሞቃት ውበት የተቀረጸ ዘመናዊ ምቾት።',
-          alt: 'ሞቃት የኮኛክ ቆዳ ሶፋ እና መቀመጫ ወንበር በጥቁር ብረት ክፈፍ',
+          note: 'በውብ ቅርፅና በሞቃት ቀለም የተዘጋጀ ልዩ ምቾት።',
+          alt: 'የኮኛክ ቆዳ ሶፋና መቀመጫ ወንበር በጥቁር ብረት ክፈፍ',
         },
       },
     },
     featured: {
       eyebrow: 'የተመረጡ ዕቃዎች',
-      title: 'ተለይተው የቀረቡ ስብስቦች',
+      title: 'ተለይተው የቀረቡ ዕቃዎች',
       subtitle:
-        'አጨራረሶችን ለመመልከትና ዝርዝር መረጃ ለመክፈት ማንኛውንም ዕቃ ይምረጡ።',
+        'የዕቃውን አጨራረስና ዝርዝር መረጃ ለማየት የፈለጉትን ይምረጡ።',
       viewDetails: 'ዝርዝር ይመልከቱ',
-      closeDrawerAria: 'ዝርዝር መግለጫ ዝጋ',
-      finishesHeading: 'አጨራረስ እና ተገኝነት',
+      closeDrawerAria: 'ዝርዝር መግለጫ ይዝጉ',
+      finishesHeading: 'አጨራረስና አቅርቦት',
       finishesBody:
-        'በቦልድ ማሳያ ክፍል በአካል ወይም በ2027 ካታሎግ እትም ላይ ማየት ይችላሉ።',
-      inquireBtn: 'ለመጠየቅ ማሳያ ክፍሉን ይጎብኙ',
+        'በBOLD ማሳያ ክፍል በአካል መመልከት ወይም በ2027 ካታሎግ ውስጥ ማየት ይችላሉ።',
+      inquireBtn: 'ለበለጠ መረጃ ማሳያ ክፍላችንን ይጎብኙ',
       items: {
         'bella-executive-suite': {
           series: 'የሥራ አስፈጻሚ ስብስብ',
           name: 'ልዩ የሥራ አስፈጻሚ ጠረጴዛ ስብስብ',
           category: 'የሥራ አስፈጻሚ ጠረጴዛዎች',
           summary:
-            'ሞቃት የቆዳ የሥራ አስፈጻሚ ወንበር፣ የእንግዳ መቀመጫ ወንበሮችና ሙሉ የግድግዳ ካቢኔ ያለው ዘመናዊ የቢሮ ስብስብ።',
+            'ምቹ የቆዳ የሥራ አስፈጻሚ ወንበር፣ የእንግዳ መቀመጫዎችና ሙሉ የግድግዳ ካቢኔ ያለው ዘመናዊ የቢሮ ስብስብ።',
           alt: 'ብርሃን የገባበት የሥራ አስፈጻሚ ቢሮ ከኮኛክ ቆዳ መቀመጫዎች ጋር',
         },
         'bella-minimal-desk': {
-          series: 'የሥራ አስፈጻሚ ተከታታይ',
-          name: 'ቀጭን ክፈፍ ያለው የሥራ አስፈጻሚ ጠረጴዛ',
+          series: 'የሥራ አስፈጻሚ ምድብ',
+          name: 'ቀላል ክፈፍ ያለው የሥራ አስፈጻሚ ጠረጴዛ',
           category: 'የሥራ አስፈጻሚ ጠረጴዛዎች',
           summary:
-            'ሰፊ ጠረጴዛን የሚደግፍ ንጹህ ጥቁር ብረት ክፈፍ፣ ተንቀሳቃሽ ባለ ሦስት መሳቢያ ሳጥን እና ዘመናዊ የቆዳ ወንበር።',
+            'ሰፊ መሥሪያ ገጽ የሚደግፍ ጥቁር ብረት ክፈፍ፣ ተንቀሳቃሽ ባለ ሦስት መሳቢያና ዘመናዊ የቆዳ ወንበር።',
           alt: 'ቀላል ጥቁር ክፈፍ ያለው የሥራ አስፈጻሚ ጠረጴዛ ከቆዳ ወንበር ጋር',
         },
         'bella-low-credenza': {
-          series: 'የማከማቻ ተከታታይ',
+          series: 'የካቢኔ ስብስብ',
           name: 'ባለ ሁለት ቀለም ዝቅተኛ ካቢኔ',
           category: 'መደርደሪያዎችና ካቢኔዎች',
           summary:
-            'ክፍሎችን በተመጣጠነ ውበት ለማደራጀት በመሃል ክፍት መደርደሪያዎች ያሉት ዝቅተኛ ካቢኔ።',
+            'ክፍሉን በሥርዓትና በውበት ለማደራጀት መሃል ላይ ክፍት መደርደሪያዎች ያሉት ዝቅተኛ ካቢኔ።',
           alt: 'ክፍት መደርደሪያዎች ያሉት ባለ ሁለት ቀለም ዝቅተኛ ካቢኔ',
         },
         'bella-boardroom-table': {
-          series: 'የስብሰባ ክፍል ተከታታይ',
+          series: 'የስብሰባ ክፍል ስብስብ',
           name: 'ሃሎ የስብሰባ ጠረጴዛ',
           category: 'የስብሰባ ጠረጴዛዎች',
           summary:
-            'በጥቁር የብረት እግሮች የተደገፈ ሰፊ የስብሰባ ጠረጴዛ ከተመጠኑ ጥቁር የቆዳ ወንበሮች ጋር።',
+            'በጠንካራ የብረት እግሮች የተደገፈ ሰፊ የስብሰባ ጠረጴዛ፣ ከምቹ ጥቁር የቆዳ ወንበሮች ጋር።',
           alt: 'ዘመናዊ የስብሰባ ጠረጴዛ ከጥቁር የቆዳ ወንበሮች ጋር',
         },
         'bella-team-workstation': {
-          series: 'የሥራ ቦታ ሥርዓት',
-          name: 'ሞጁላር ጥቁር የሥራ ጠረጴዛ',
+          series: 'የሥራ ቦታ ስብስብ',
+          name: 'የቡድን ጥቁር የሥራ ጠረጴዛ',
           category: 'የቡድን የሥራ ቦታዎች',
           summary:
-            'የተደራጀ የጠረጴዛ ማከማቻና ተጓዳኝ ካቢኔ ያለው ለቡድን ሥራ የተዘጋጀ ጠረጴዛ።',
+            'የተደራጀ ማከማቻና አጃቢ ካቢኔ ያለው ለቡድን ሥራ ምቹ ጠረጴዛ።',
           alt: 'ጥቁር ክፈፍ ያለው የቡድን የሥራ ጠረጴዛ ከማከማቻ ሳጥኖች ጋር',
         },
         'bella-club-armchairs': {
-          series: 'የማረፊያ ተከታታይ',
+          series: 'የማረፊያ ስብስብ',
           name: 'ጥንድ የኮኛክ ቆዳ መቀመጫ ወንበሮች',
           category: 'የእንግዳ መቀበያና ማረፊያ',
           summary:
-            'ለእንግዳ መቀበያና ለሥራ አስፈጻሚ ማረፊያ የተዘጋጁ ሞቃት የቆዳ ወንበሮች በጥቁር እግሮች ላይ።',
+            'ለእንግዳ መቀበያና ለሥራ አስፈጻሚ ማረፊያ የሚሆኑ፣ ጥቁር እግር ያላቸው ምቹ የኮኛክ ቆዳ ወንበሮች።',
           alt: 'ጥንድ የኮኛክ ቆዳ መቀመጫ ወንበሮች በመስኮት አጠገብ',
         },
       },
     },
     craft: {
       eyebrow: 'ስለ BOLD ፈርኒቸር',
-      title: 'ለዘመናዊ ቤቶችና የሥራ ቦታዎች የተገነባ',
-      readAriaPrefix: 'አንብብ',
+      title: 'ለዘመናዊ ቤቶችና የሥራ ቦታዎች የተዘጋጀ',
+      readAriaPrefix: 'ያንብቡ',
       chapters: [
         {
           id: 'who' as const,
           index: '01',
           eyebrow: 'እኛ ማን ነን',
-          title: 'ለኢትዮጵያ የተቀረፁ የቤት ዕቃዎች',
-          body: 'BOLD ፈርኒቸር በመላው ኢትዮጵያ ለመኖሪያ ቤቶች፣ ለሥራ አስፈጻሚ ቢሮዎችና ለእያደጉ ላሉ የሥራ ቦታዎች ሞቃት፣ ግልጽና ዘላቂ ዘመናዊ ዕቃዎችን ይነድፋል ያቀርባልም።',
-          detail: 'ዘመናዊ መኖሪያ ቤቶችንና ቢሮዎችን እናገለግላለን።',
+          title: 'ለኢትዮጵያ የተሠሩ ዘመናዊ ዕቃዎች',
+          body: 'BOLD ፈርኒቸር በመላው ኢትዮጵያ ለሚገኙ መኖሪያ ቤቶች፣ የሥራ አስፈጻሚ ቢሮዎችና እያደጉ ላሉ የሥራ ቦታዎች ውብ፣ ምቹና ዘላቂ ዘመናዊ ዕቃዎችን ዲዛይን አድርጎ ያቀርባል።',
+          detail: 'ለዘመናዊ መኖሪያ ቤቶችና ቢሮዎች።',
         },
         {
           id: 'build' as const,
           index: '02',
-          eyebrow: 'ምን እንሠራለን',
-          title: 'ሙሉ የውስጥ ዲዛይን ስብስቦች',
-          body: 'ከሥራ አስፈጻሚ ጠረጴዛዎችና ሞጁላር የሥራ ቦታዎች እስከ ስብሰባ ጠረጴዛዎች፣ ካቢኔዎችና የእንግዳ መቀመጫዎች ድረስ እያንዳንዱ ዕቃ አብሮ ተዋህዶ ይሠራል።',
+          eyebrow: 'የምናመርታቸው ዕቃዎች',
+          title: 'ሙሉ የቤትና የቢሮ ዕቃዎች ስብስብ',
+          body: 'ከሥራ አስፈጻሚ ጠረጴዛዎችና የቡድን የሥራ ቦታዎች እስከ ስብሰባ ጠረጴዛዎች፣ ካቢኔዎችና የእንግዳ መቀመጫዎች ድረስ እያንዳንዱ ዕቃ እርስ በርሱ ተስማምቶ ውብ ክፍል ይፈጥራል።',
           detail: 'ጠረጴዛዎች · የሥራ ቦታዎች · የስብሰባ ጠረጴዛዎች · ካቢኔዎች · ማረፊያ',
         },
         {
           id: 'spaces' as const,
           index: '03',
-          eyebrow: 'ለምን ይጠቅማል',
-          title: 'ለዘለቄታ የተገነቡ ቦታዎች',
-          body: 'በጊዜያዊ ፋሽን የማይለወጡ ትክክለኛ መጠኖች፣ ጠንካራ ግንባታና ውብ አጨራረሶች ላይ እናተኩራለን — ቢሮዎችንና ቤቶችን ለዘለቄታ የሚያገለግሉ ምቹ ቦታዎች እናደርጋለን።',
+          eyebrow: 'የጥራት መለያችን',
+          title: 'ለዘመናት የሚቆዩ ውብ ቦታዎች',
+          body: 'በጊዜያዊ ፋሽን የማይለወጥ ዲዛይን፣ ጠንካራ አሠራርና ጥራት ያለው አጨራረስ ላይ እናተኩራለን፤ ቤቶችንና ቢሮዎችን ለዘመናት የሚያገለግሉ ምቹ ቦታዎች እናደርጋለን።',
           detail: 'የቦልድ አኗኗር ጥበብ',
         },
       ],
     },
     catalogue: {
-      eyebrow: 'የሥራዎች መጽሐፍ',
-      title: 'ካታሎግ 2027',
-      body: 'የሥራ አስፈጻሚ ጠረጴዛዎችን፣ የሥራ ቦታዎችን፣ የስብሰባ ጠረጴዛዎችን፣ ካቢኔዎችንና የእንግዳ መቀመጫዎችን በአንድ የሚወርድ የ2027 ካታሎግ ውስጥ ያስሱ።',
-      downloadBtn: 'ካታሎግ 2027 አውርድ',
-      previewBtn: 'PDF ተመልከት',
-      coverAlt: 'የBOLD ፈርኒቸር ካታሎግ 2027 ሽፋን',
+      eyebrow: 'የ2027 እትም',
+      title: 'የ2027 ካታሎግ',
+      body: 'ሙሉውን የ2027 ስብስባችንን — የሥራ አስፈጻሚ ጠረጴዛዎች፣ የቡድን የሥራ ቦታዎች፣ የስብሰባ ጠረጴዛዎች፣ ካቢኔዎችና የእንግዳ መቀመጫዎች — በአንድ የPDF ካታሎግ ያውርዱና ይመልከቱ።',
+      downloadBtn: 'የ2027 ካታሎግ ያውርዱ',
+      previewBtn: 'PDF ይመልከቱ',
+      coverAlt: 'የBOLD ፈርኒቸር የ2027 ካታሎግ ሽፋን',
     },
     showroom: {
-      eyebrow: 'ጉብኝት እና ግንኙነት',
-      title: 'ማሳያ ክፍሉ',
+      eyebrow: 'አድራሻና ግንኙነት',
+      title: 'ማሳያ ክፍላችን',
       body: 'ስብስቡን በአካል ይመልከቱ፣ በቀጥታ ይደውሉልን ወይም አድራሻውን በካርታ ላይ ያግኙ።',
-      locationLabel: 'አድራሻዎች',
+      locationLabel: 'አድራሻዎቻችን',
       hqLabel: 'ዋና ቢሮ',
       hqAddress: 'ጀርመን አደባባይ፣ ቅዱስ ገብርኤል ቤተክርስቲያን አጠገብ፣ አዲስ አበባ',
       workshopLabel: 'ወርክሾፕ',
       workshopAddress: 'አቃቂ ቃሊቲ፣ ወረዳ 02፣ አባ ሳሙኤል እስር ቤት ፊት ለፊት፣ አዲስ አበባ',
       hoursLabel: 'የሥራ ሰዓት',
-      hoursValue: 'ከጠዋቱ 8:00 AM – ከሰዓቱ 6:00 PM',
+      hoursValue: 'ከጠዋቱ 2:00 – ከምሽቱ 12:00 (8:00 AM – 6:00 PM)',
       phoneLabel: 'ስልክ',
       emailLabel: 'ኢሜይል',
-      searchPlaceholder: 'ሰፈር፣ ምልክት ወይም መንገድ ይፈልጉ...',
-      searchAria: 'በጉግል ካርታ ላይ የማሳያ ክፍሉን አካባቢ ይፈልጉ',
-      locateBtn: 'ፈልግ',
-      openMapBtn: 'ካርታ ክፈት',
-      notFoundStatus: 'ተመሳሳይ ቦታ አልተገኘም። ሌላ መንገድ ወይም ሰፈር ይሞክሩ።',
-      quotaStatus: 'በአሁኑ ጊዜ በAPI ገደብ ምክንያት መፈለግ አልተቻለም።',
+      searchPlaceholder: 'ሰፈር፣ የታወቀ ቦታ ወይም መንገድ ይፈልጉ...',
+      searchAria: 'በጉግል ካርታ ላይ የማሳያ ክፍላችንን አካባቢ ይፈልጉ',
+      locateBtn: 'ይፈልጉ',
+      openMapBtn: 'በካርታ ይክፈቱ',
+      notFoundStatus: 'የፈለጉት ቦታ አልተገኘም። እባክዎ ሌላ መንገድ ወይም ሰፈር ይሞክሩ።',
+      quotaStatus: 'በአሁኑ ጊዜ የካርታ ፍለጋ አገልግሎቱ ገደብ ላይ ስለደረሰ መፈለግ አልተቻለም።',
       errorStatus: 'ቦታውን አሁን ማግኘት አልተቻለም። እባክዎ እንደገና ይሞክሩ።',
-      mapHoursPrefix: 'የሥራ ሰዓት:',
+      mapHoursPrefix: 'የሥራ ሰዓት፦',
       mapsNotConfigured: 'ጉግል ካርታ አልተዋቀረም',
       mapsNotConfiguredBody:
-        'በይነተገናኝ ካርታውን ለማሳየት የMaps JavaScript API ቁልፍዎን ያክሉ።',
+        'ካርታውን ለማሳየት የMaps JavaScript API ቁልፍዎን ያክሉ።',
     },
     footer: {
-      backToTopAria: 'BOLD ፈርኒቸር — ወደ ላይ ተመለስ',
+      backToTopAria: 'BOLD ፈርኒቸር — ወደ ላይ ይመለሱ',
       ctaTitle: 'ቦታዎን ለማስዋብ ዝግጁ ነዎት?',
-      ctaSubtitle: 'ማሳያ ክፍላችንን ይጎብኙ ወይም ዋጋ ይጠይቁ።',
+      ctaSubtitle: 'ማሳያ ክፍላችንን ይጎብኙ ወይም የዋጋ ግምት ይጠይቁ።',
       callUsBtn: 'ይደውሉልን',
       line1: 'መስመር 1',
       line2: 'መስመር 2',
       tagline: 'የቦልድ አኗኗር ጥበብ',
       studioBlurb:
-        'በኢትዮጵያ ውስጥ ለዘመናዊ መኖሪያ ቤቶችና የሥራ ቦታዎች በልዩ ጥበብ የተዘጋጁ የቤትና የቢሮ ዕቃዎች።',
+        'በኢትዮጵያ ለሚገኙ ዘመናዊ መኖሪያ ቤቶችና የሥራ ቦታዎች በልዩ ጥበብ የተዘጋጁ የቤትና የቢሮ ዕቃዎች።',
       shopHeading: 'ምርቶች',
-      shopItems: ['ሶፋዎች', 'መቀመጫ ወንበሮች', 'ጠረጴዛዎች', 'አልጋዎች', 'የሥራ ቦታ'],
-      companyHeading: 'ኩባንያ',
+      shopItems: ['ሶፋዎች', 'መቀመጫ ወንበሮች', 'ጠረጴዛዎች', 'አልጋዎች', 'የሥራ ቦታ ዕቃዎች'],
+      companyHeading: 'ድርጅታችን',
       about: 'ስለ እኛ',
       showroom: 'ማሳያ ክፍል',
-      catalogue: 'ካታሎግ 2027',
+      catalogue: 'የ2027 ካታሎግ',
       contact: 'ያግኙን',
       visitHeading: 'ይጎብኙን',
       hqLabel: 'ዋና ቢሮ',
       hqAddress: 'ጀርመን አደባባይ፣ ቅዱስ ገብርኤል ቤተክርስቲያን አጠገብ፣ አዲስ አበባ',
       workshopLabel: 'ወርክሾፕ',
       workshopAddress: 'አቃቂ ቃሊቲ፣ ወረዳ 02፣ አባ ሳሙኤል እስር ቤት ፊት ለፊት፣ አዲስ አበባ',
-      hoursValue: 'በየቀኑ · 8:00 AM – 6:00 PM',
+      hoursValue: 'በየቀኑ · 2:00 – 12:00 (8:00 AM – 6:00 PM)',
       getDirections: 'አቅጣጫ ያግኙ',
       rightsCountry: 'ኢትዮጵያ',
       privacy: 'ግላዊነት',
       terms: 'ውሎች',
       backToTop: 'ወደ ላይ',
       designedBy: 'በBarkot Studio የተነደፈ',
-      legalNoticeClose: 'ዝጋ',
+      legalNoticeClose: 'ይዝጉ',
       privacyBody:
-        'BOLD ፈርኒቸር ግላዊነትዎን ያከብራል። ይህ ድረ-ገጽ የግል መረጃን በራስ-ሰር አይሰበስብም ወይም ለሦስተኛ ወገን አያጋራም።',
+        'BOLD ፈርኒቸር ግላዊነትዎን ያከብራል። ይህ ድረ-ገጽ የግል መረጃዎን በራስ-ሰር አይሰበስብም፤ ለሦስተኛ ወገንም አያጋራም። ወደ ማሳያ ክፍላችን ሲደውሉ ወይም ሲጎብኙ የሚሰጡን መረጃ ለጥያቄዎ ምላሽ ለመስጠት ብቻ ይውላል።',
       termsBody:
-        'በዚህ ድረ-ገጽ ላይ የቀረቡት ዲዛይኖች፣ ፎቶዎች እና የካታሎግ 2027 መረጃዎች ለማሳያ የቀረቡ ናቸው። ተገኝነትና መጠን በማሳያ ክፍላችን ይረጋገጣል።',
+        'በዚህ ድረ-ገጽ ላይ የቀረቡት ዲዛይኖች፣ ፎቶዎችና የ2027 ካታሎግ መረጃዎች ለማሳያ የቀረቡ ናቸው። የዕቃዎቹ ተገኝነት፣ አጨራረስና ልዩ መጠኖች በቀጥታ ከማሳያ ክፍላችን ቡድን ጋር ይረጋገጣሉ።',
     },
   },
 } as const;
@@ -529,24 +529,20 @@ interface LanguageContextValue {
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Language>(() => {
-    if (typeof window === 'undefined') return 'en';
-    const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
-    return saved === 'am' || saved === 'en' ? saved : 'en';
-  });
+  const [lang] = useState<Language>('en');
 
-  const setLang = useCallback((next: Language) => {
-    setLangState(next);
+  const setLang = useCallback((_next: Language) => {
+    // English-only site
   }, []);
 
   useEffect(() => {
-    document.documentElement.lang = lang;
-    document.title = TRANSLATIONS[lang].pageTitle;
-    window.localStorage.setItem(LANG_STORAGE_KEY, lang);
-  }, [lang]);
+    document.documentElement.lang = 'en';
+    document.title = TRANSLATIONS.en.pageTitle;
+    window.localStorage.removeItem(LANG_STORAGE_KEY);
+  }, []);
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang, t: TRANSLATIONS[lang] }}>
+    <LanguageContext.Provider value={{ lang, setLang, t: TRANSLATIONS.en }}>
       {children}
     </LanguageContext.Provider>
   );

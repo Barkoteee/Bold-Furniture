@@ -119,7 +119,7 @@ export default function App() {
 
   return (
     <LanguageProvider>
-      <div className="min-h-screen bg-[#F4EFE5] dark:bg-[#121110] text-[#1A1A1A] dark:text-[#F4EFE5] selection:bg-[#EA5B0C] selection:text-[#F4EFE5] transition-colors duration-300">
+      <div className="min-h-screen overflow-x-clip bg-[#F4EFE5] dark:bg-[#121110] text-[#1A1A1A] dark:text-[#F4EFE5] selection:bg-[#EA5B0C] selection:text-[#F4EFE5] transition-colors duration-300">
       {gmpQuotaExceeded && (
         <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
           <span>

@@ -87,11 +87,11 @@ export function Loader({ onComplete }: LoaderProps) {
     <div
       ref={containerRef}
       style={{ clipPath: 'inset(0% 0% 0% 0%)' }}
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#F4EFE5] dark:bg-[#121110]"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-8 bg-[#F4EFE5] dark:bg-[#121110]"
       aria-label="Loading"
       role="status"
     >
-      <div className="relative flex h-40 w-40 items-center justify-center">
+      <div className="relative flex h-28 w-28 sm:h-40 sm:w-40 items-center justify-center">
         {/* Subtle circular loading ring around the symbol */}
         <svg
           viewBox="0 0 140 140"
@@ -125,7 +125,7 @@ export function Loader({ onComplete }: LoaderProps) {
           alt=""
           aria-hidden="true"
           decoding="sync"
-          className="absolute h-20 w-20 object-contain opacity-18 select-none pointer-events-none"
+          className="absolute h-14 w-14 sm:h-20 sm:w-20 object-contain opacity-18 select-none pointer-events-none"
         />
 
         {/* Animated orange fill reveal of the exact symbol */}
@@ -133,7 +133,7 @@ export function Loader({ onComplete }: LoaderProps) {
           src="/assets/catalogue/bold-icon-orange.png"
           alt="BOLD symbol"
           decoding="sync"
-          className="preload-symbol-fill relative h-20 w-20 object-contain select-none pointer-events-none"
+          className="preload-symbol-fill relative h-14 w-14 sm:h-20 sm:w-20 object-contain select-none pointer-events-none"
         />
       </div>
     </div>

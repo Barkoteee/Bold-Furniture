@@ -31,12 +31,12 @@ const THUMB_SHAPES = [
 ] as const;
 
 const MOBILE_CARD_SHAPES = [
-  'rounded-[64px_10px_64px_10px]',
-  'rounded-[96px_96px_10px_10px]',
-  'rounded-[10px_68px_10px_68px]',
-  'rounded-[96px_18px_18px_96px]',
-  'rounded-[10px_84px_10px_10px]',
-  'rounded-[72px_72px_72px_12px]',
+  'rounded-[36px_6px_36px_6px]',
+  'rounded-[48px_48px_6px_6px]',
+  'rounded-[6px_38px_6px_38px]',
+  'rounded-[48px_10px_10px_48px]',
+  'rounded-[6px_44px_6px_6px]',
+  'rounded-[38px_38px_38px_8px]',
 ] as const;
 
 export function FeaturedProducts({
@@ -132,31 +132,36 @@ export function FeaturedProducts({
 
   useEffect(() => {
     if (!selected) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setSelected(null);
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
   }, [selected]);
 
   return (
     <section
       id="featured"
       ref={sectionRef}
-      className="relative bg-[#F4EFE5] dark:bg-[#121110] py-20 sm:py-24 lg:py-28 border-b border-[#1A1A1A]/10 dark:border-[#F4EFE5]/10 transition-colors duration-300"
+      className="relative bg-[#F4EFE5] dark:bg-[#121110] py-14 sm:py-24 lg:py-28 border-b border-[#1A1A1A]/10 dark:border-[#F4EFE5]/10 transition-colors duration-300"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Compact editorial header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-12 lg:mb-14">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-5 mb-8 sm:mb-12 lg:mb-14">
           <div className="max-w-xl">
-            <p className="font-geo text-[11px] font-medium tracking-[0.32em] uppercase text-[#6B2208] dark:text-[#F2813C] mb-3">
+            <p className="font-geo text-[11px] font-medium tracking-[0.28em] sm:tracking-[0.32em] uppercase text-[#6B2208] dark:text-[#F2813C] mb-2.5 sm:mb-3">
               {t.featured.eyebrow}
             </p>
-            <h2 className="font-display text-[clamp(2.1rem,4vw,3.4rem)] font-normal leading-[1.06] text-[#1A1A1A] dark:text-[#F4EFE5]">
+            <h2 className="font-display text-[clamp(1.8rem,4vw,3.4rem)] font-normal leading-[1.08] sm:leading-[1.06] text-[#1A1A1A] dark:text-[#F4EFE5]">
               {t.featured.title}
             </h2>
           </div>
-          <p className="font-geo text-sm text-[#544B43] dark:text-[#C5BAA8] max-w-xs md:text-right">
+          <p className="font-geo text-[13.5px] sm:text-sm text-[#544B43] dark:text-[#C5BAA8] max-w-xs md:text-right">
             {t.featured.subtitle}
           </p>
         </div>
@@ -303,7 +308,7 @@ export function FeaturedProducts({
         </div>
 
         {/* Mobile & Tablet: Compact 2-column editorial grid */}
-        <div className="lg:hidden grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-8">
+        <div className="lg:hidden grid grid-cols-2 gap-x-3.5 gap-y-6 sm:gap-x-6 sm:gap-y-8">
           {FEATURED_PRODUCTS.map((product, idx) => {
             const copy =
               t.featured.items[product.id as keyof typeof t.featured.items];
@@ -318,7 +323,7 @@ export function FeaturedProducts({
                 className="group block w-full text-left cursor-pointer"
               >
                 <div
-                  className={`relative w-full aspect-[16/11] overflow-hidden bg-[#E3DAC9] dark:bg-[#221F1C] ${
+                  className={`relative w-full aspect-[4/3] sm:aspect-[16/11] overflow-hidden bg-[#E3DAC9] dark:bg-[#221F1C] ${
                     MOBILE_CARD_SHAPES[idx % MOBILE_CARD_SHAPES.length]
                   }`}
                 >
@@ -331,20 +336,20 @@ export function FeaturedProducts({
                   />
                 </div>
 
-                <div className="mt-3 flex items-start justify-between gap-3 border-t border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 pt-3">
+                <div className="mt-2.5 sm:mt-3 flex items-start justify-between gap-2 sm:gap-3 border-t border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 pt-2.5 sm:pt-3">
                   <div className="min-w-0">
-                    <p className="font-geo text-[10px] tracking-[0.22em] uppercase text-[#6B2208] dark:text-[#F2813C]">
-                      <span className="tabular-nums mr-2 text-[#EA5B0C]">
+                    <p className="font-geo text-[9px] sm:text-[10px] tracking-[0.12em] sm:tracking-[0.22em] uppercase text-[#6B2208] dark:text-[#F2813C] line-clamp-1">
+                      <span className="tabular-nums mr-1.5 sm:mr-2 text-[#EA5B0C]">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                       {copy ? copy.category : product.category}
                     </p>
-                    <h3 className="mt-1 font-display text-lg font-normal text-[#1A1A1A] dark:text-[#F4EFE5] group-hover:text-[#EA5B0C] transition-colors">
+                    <h3 className="mt-1 font-display text-[15px] leading-snug sm:text-lg font-normal text-[#1A1A1A] dark:text-[#F4EFE5] group-hover:text-[#EA5B0C] transition-colors">
                       {copy ? copy.name : product.name}
                     </h3>
                   </div>
                   <ArrowUpRight
-                    className="w-4 h-4 mt-1 shrink-0 text-[#1A1A1A]/40 dark:text-[#F4EFE5]/40 group-hover:text-[#EA5B0C]"
+                    className="w-3.5 h-3.5 sm:w-4 sm:h-4 mt-0.5 sm:mt-1 shrink-0 text-[#1A1A1A]/40 dark:text-[#F4EFE5]/40 group-hover:text-[#EA5B0C]"
                     strokeWidth={1.6}
                   />
                 </div>
@@ -368,22 +373,22 @@ export function FeaturedProducts({
             aria-hidden="true"
           />
 
-          <div className="relative z-10 flex h-full w-full max-w-lg flex-col bg-[#F4EFE5] dark:bg-[#171513] text-[#1A1A1A] dark:text-[#F4EFE5] shadow-2xl overflow-y-auto">
-            <div className="flex items-center justify-between px-6 sm:px-8 h-16 border-b border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 shrink-0">
-              <span className="font-geo text-[11px] tracking-[0.26em] uppercase text-[#6B2208] dark:text-[#F2813C]">
+          <div className="relative z-10 flex h-[100dvh] w-full max-w-lg flex-col bg-[#F4EFE5] dark:bg-[#171513] text-[#1A1A1A] dark:text-[#F4EFE5] shadow-2xl overflow-y-auto overscroll-contain">
+            <div className="sticky top-0 z-10 flex items-center justify-between px-5 sm:px-8 min-h-[56px] pt-[env(safe-area-inset-top)] bg-[#F4EFE5]/95 dark:bg-[#171513]/95 backdrop-blur-sm border-b border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 shrink-0">
+              <span className="font-geo text-[11px] tracking-[0.22em] sm:tracking-[0.26em] uppercase text-[#6B2208] dark:text-[#F2813C] truncate pr-3">
                 {selectedCopy ? selectedCopy.category : selected.category}
               </span>
               <button
                 type="button"
                 onClick={() => setSelected(null)}
                 aria-label={t.featured.closeDrawerAria}
-                className="inline-flex h-10 w-10 items-center justify-center text-[#1A1A1A] dark:text-[#F4EFE5] hover:text-[#EA5B0C] transition-colors cursor-pointer"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center text-[#1A1A1A] dark:text-[#F4EFE5] hover:text-[#EA5B0C] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" strokeWidth={1.6} />
               </button>
             </div>
 
-            <div className="w-full aspect-[4/3] bg-[#E3DAC9] dark:bg-[#221F1C] shrink-0 overflow-hidden rounded-br-[64px]">
+            <div className="w-full aspect-[16/10] sm:aspect-[4/3] bg-[#E3DAC9] dark:bg-[#221F1C] shrink-0 overflow-hidden rounded-br-[44px] sm:rounded-br-[64px]">
               <img
                 src={selected.image}
                 alt={selectedCopy ? selectedCopy.alt : selected.imageAlt}
@@ -391,23 +396,23 @@ export function FeaturedProducts({
               />
             </div>
 
-            <div className="flex-1 flex flex-col justify-between p-6 sm:p-8 gap-8">
+            <div className="flex-1 flex flex-col justify-between px-5 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-8 gap-6 sm:gap-8">
               <div>
-                <p className="font-geo text-[11px] tracking-[0.24em] uppercase text-[#6B2208] dark:text-[#F2813C] mb-2">
+                <p className="font-geo text-[11px] tracking-[0.22em] sm:tracking-[0.24em] uppercase text-[#6B2208] dark:text-[#F2813C] mb-2">
                   {selectedCopy ? selectedCopy.series : selected.series}
                 </p>
                 <h3
                   id="drawer-product-title"
-                  className="font-display text-3xl sm:text-4xl font-normal text-[#1A1A1A] dark:text-[#F4EFE5]"
+                  className="font-display text-2xl sm:text-4xl font-normal leading-tight text-[#1A1A1A] dark:text-[#F4EFE5]"
                 >
                   {selectedCopy ? selectedCopy.name : selected.name}
                 </h3>
-                <p className="mt-5 font-geo text-base leading-relaxed text-[#544B43] dark:text-[#C5BAA8]">
+                <p className="mt-4 sm:mt-5 font-geo text-[15px] sm:text-base leading-relaxed text-[#544B43] dark:text-[#C5BAA8]">
                   {selectedCopy ? selectedCopy.summary : selected.summary}
                 </p>
 
-                <div className="mt-8 border-t border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 pt-5">
-                  <p className="font-geo text-[11px] tracking-[0.24em] uppercase text-[#6B2208] dark:text-[#F2813C]">
+                <div className="mt-6 sm:mt-8 border-t border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 pt-4 sm:pt-5">
+                  <p className="font-geo text-[11px] tracking-[0.22em] sm:tracking-[0.24em] uppercase text-[#6B2208] dark:text-[#F2813C]">
                     {t.featured.finishesHeading}
                   </p>
                   <p className="mt-2 font-geo text-sm text-[#544B43] dark:text-[#C5BAA8]">
@@ -422,7 +427,7 @@ export function FeaturedProducts({
                   setSelected(null);
                   onInquire();
                 }}
-                className="w-full bg-[#1A1A1A] dark:bg-[#EA5B0C] px-6 py-4 font-geo text-xs font-medium tracking-[0.22em] uppercase text-[#F4EFE5] transition-colors duration-200 hover:bg-[#EA5B0C] dark:hover:bg-[#6B2208] cursor-pointer min-h-[48px]"
+                className="w-full bg-[#1A1A1A] dark:bg-[#EA5B0C] px-6 py-4 font-geo text-xs font-medium tracking-[0.2em] uppercase text-[#F4EFE5] transition-colors duration-200 hover:bg-[#EA5B0C] dark:hover:bg-[#6B2208] cursor-pointer min-h-[50px]"
               >
                 {t.featured.inquireBtn}
               </button>

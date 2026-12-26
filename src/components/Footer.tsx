@@ -71,13 +71,13 @@ export function Footer({ onNavigate }: FooterProps) {
     <>
       {/* Closing CTA Section just above the footer */}
       <section className="bg-[#EA5B0C] text-[#FFFFFF] transition-colors duration-300">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-20 sm:py-24 lg:py-28">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-14 sm:py-24 lg:py-28">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-7 sm:gap-10">
             <div className="max-w-2xl">
-              <h2 className="font-display text-[clamp(2.1rem,4.6vw,3.6rem)] font-normal leading-[1.08] text-[#FFFFFF]">
+              <h2 className="font-display text-[clamp(1.8rem,4.6vw,3.6rem)] font-normal leading-[1.1] sm:leading-[1.08] text-[#FFFFFF]">
                 {t.footer.ctaTitle}
               </h2>
-              <p className="mt-4 font-geo text-base sm:text-lg text-[#FFFFFF]/90">
+              <p className="mt-3 sm:mt-4 font-geo text-[15px] sm:text-lg text-[#FFFFFF]/90">
                 {t.footer.ctaSubtitle}
               </p>
             </div>
@@ -142,10 +142,10 @@ export function Footer({ onNavigate }: FooterProps) {
       </section>
 
       {/* Thin orange line above the footer */}
-      <footer className="bg-[#1A1A1A] dark:bg-[#0A0908] border-t border-[#EA5B0C] text-[#B5ACA0] pb-20 min-[900px]:pb-0 transition-colors duration-300">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 pt-16 sm:pt-20 pb-10">
+      <footer className="bg-[#1A1A1A] dark:bg-[#0A0908] border-t border-[#EA5B0C] text-[#B5ACA0] pb-[env(safe-area-inset-bottom)] transition-colors duration-300">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 pt-12 sm:pt-20 pb-8 sm:pb-10">
           {/* Four-column footer grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-9 sm:gap-10 lg:gap-10">
             {/* Column 1: Brand */}
             <div className="lg:col-span-4 max-w-sm">
               <button
@@ -296,7 +296,7 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
 
           {/* Bottom Strip */}
-          <div className="mt-14 pt-8 border-t border-[#F4EFE5]/12 flex flex-col md:flex-row md:items-center justify-between gap-5 font-geo text-xs tracking-[0.08em] text-[#9E958A]">
+          <div className="mt-10 sm:mt-14 pt-6 sm:pt-8 border-t border-[#F4EFE5]/12 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-5 font-geo text-xs tracking-[0.06em] sm:tracking-[0.08em] text-[#9E958A]">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
               <p>
                 © {new Date().getFullYear()} BOLD Furniture ·{' '}

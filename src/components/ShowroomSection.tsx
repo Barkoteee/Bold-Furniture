@@ -226,25 +226,25 @@ export function ShowroomSection({ theme }: ShowroomSectionProps) {
   return (
     <section
       id="showroom"
-      className="relative bg-[#F4EFE5] dark:bg-[#121110] text-[#1A1A1A] dark:text-[#F4EFE5] py-24 sm:py-32 lg:py-40 transition-colors duration-300"
+      className="relative bg-[#F4EFE5] dark:bg-[#121110] text-[#1A1A1A] dark:text-[#F4EFE5] py-16 sm:py-32 lg:py-40 transition-colors duration-300"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-14 lg:gap-16 items-stretch">
           {/* Left: Showroom details & direct contact channels */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-12">
+          <div className="lg:col-span-5 flex flex-col justify-between gap-8 lg:gap-12">
             <div>
-              <p className="font-geo text-[11px] font-medium tracking-[0.32em] uppercase text-[#6B2208] dark:text-[#F2813C] mb-4">
+              <p className="font-geo text-[11px] font-medium tracking-[0.28em] sm:tracking-[0.32em] uppercase text-[#6B2208] dark:text-[#F2813C] mb-3 sm:mb-4">
                 {t.showroom.eyebrow}
               </p>
-              <h2 className="font-display text-[clamp(2.25rem,4.4vw,3.6rem)] font-normal leading-[1.06] text-[#1A1A1A] dark:text-[#F4EFE5]">
+              <h2 className="font-display text-[clamp(1.85rem,4.4vw,3.6rem)] font-normal leading-[1.08] sm:leading-[1.06] text-[#1A1A1A] dark:text-[#F4EFE5]">
                 {t.showroom.title}
               </h2>
-              <p className="mt-5 font-geo text-base leading-relaxed text-[#544B43] dark:text-[#C5BAA8] max-w-md">
+              <p className="mt-4 sm:mt-5 font-geo text-[15px] sm:text-base leading-relaxed text-[#544B43] dark:text-[#C5BAA8] max-w-md">
                 {t.showroom.body}
               </p>
 
               {/* Hairline-separated details */}
-              <dl className="mt-10 divide-y divide-[#1A1A1A]/14 dark:divide-[#F4EFE5]/14 border-y border-[#1A1A1A]/14 dark:border-[#F4EFE5]/14">
+              <dl className="mt-7 sm:mt-10 divide-y divide-[#1A1A1A]/14 dark:divide-[#F4EFE5]/14 border-y border-[#1A1A1A]/14 dark:border-[#F4EFE5]/14">
                 <div className="py-5 flex items-start gap-4">
                   <MapPin
                     className="w-4 h-4 mt-1 text-[#EA5B0C] shrink-0"
@@ -340,7 +340,7 @@ export function ShowroomSection({ theme }: ShowroomSectionProps) {
                 type="button"
                 onClick={() => handleSelectSite('hq')}
                 aria-pressed={selectedSite === 'hq'}
-                className={`h-9 px-4 font-geo text-[11px] font-medium tracking-[0.18em] uppercase border transition-colors cursor-pointer ${
+                className={`min-h-[44px] sm:min-h-0 sm:h-9 px-4 font-geo text-[11px] font-medium tracking-[0.18em] uppercase border transition-colors cursor-pointer ${
                   selectedSite === 'hq'
                     ? 'bg-[#EA5B0C] border-[#EA5B0C] text-[#FFFFFF]'
                     : 'border-[#1A1A1A]/20 dark:border-[#F4EFE5]/22 text-[#1A1A1A] dark:text-[#F4EFE5] hover:border-[#EA5B0C] hover:text-[#EA5B0C]'
@@ -352,7 +352,7 @@ export function ShowroomSection({ theme }: ShowroomSectionProps) {
                 type="button"
                 onClick={() => handleSelectSite('workshop')}
                 aria-pressed={selectedSite === 'workshop'}
-                className={`h-9 px-4 font-geo text-[11px] font-medium tracking-[0.18em] uppercase border transition-colors cursor-pointer ${
+                className={`min-h-[44px] sm:min-h-0 sm:h-9 px-4 font-geo text-[11px] font-medium tracking-[0.18em] uppercase border transition-colors cursor-pointer ${
                   selectedSite === 'workshop'
                     ? 'bg-[#EA5B0C] border-[#EA5B0C] text-[#FFFFFF]'
                     : 'border-[#1A1A1A]/20 dark:border-[#F4EFE5]/22 text-[#1A1A1A] dark:text-[#F4EFE5] hover:border-[#EA5B0C] hover:text-[#EA5B0C]'
@@ -378,26 +378,28 @@ export function ShowroomSection({ theme }: ShowroomSectionProps) {
                   onChange={(e) => setSearchInput(e.target.value)}
                   placeholder={t.showroom.searchPlaceholder}
                   aria-label={t.showroom.searchAria}
-                  className="w-full h-11 pl-10 pr-4 bg-[#ECE5D8] dark:bg-[#1B1816] border border-[#1A1A1A]/16 dark:border-[#F4EFE5]/16 font-geo text-sm text-[#1A1A1A] dark:text-[#F4EFE5] placeholder:text-[#544B43]/75 dark:placeholder:text-[#C5BAA8]/70 focus:outline-none focus:border-[#EA5B0C] transition-colors"
+                  className="w-full h-11 pl-10 pr-4 bg-[#ECE5D8] dark:bg-[#1B1816] border border-[#1A1A1A]/16 dark:border-[#F4EFE5]/16 font-geo text-base sm:text-sm text-[#1A1A1A] dark:text-[#F4EFE5] placeholder:text-[#544B43]/75 dark:placeholder:text-[#C5BAA8]/70 focus:outline-none focus:border-[#EA5B0C] transition-colors"
                 />
               </div>
 
-              <button
-                type="submit"
-                className="h-11 px-5 bg-[#1A1A1A] dark:bg-[#EA5B0C] text-[#F4EFE5] font-geo text-xs font-medium tracking-[0.2em] uppercase hover:bg-[#6B2208] transition-colors cursor-pointer whitespace-nowrap"
-              >
-                {t.showroom.locateBtn}
-              </button>
+              <div className="grid grid-cols-2 sm:contents gap-2.5">
+                <button
+                  type="submit"
+                  className="h-11 px-4 sm:px-5 bg-[#1A1A1A] dark:bg-[#EA5B0C] text-[#F4EFE5] font-geo text-xs font-medium tracking-[0.18em] sm:tracking-[0.2em] uppercase hover:bg-[#6B2208] transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  {t.showroom.locateBtn}
+                </button>
 
-              <a
-                href={mapsExternalUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-11 items-center justify-center gap-2 px-4 border border-[#1A1A1A]/20 dark:border-[#F4EFE5]/22 font-geo text-[11px] font-medium tracking-[0.18em] uppercase text-[#1A1A1A] dark:text-[#F4EFE5] hover:border-[#EA5B0C] hover:text-[#EA5B0C] transition-colors whitespace-nowrap"
-              >
-                <span>{t.showroom.openMapBtn}</span>
-                <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.75} />
-              </a>
+                <a
+                  href={mapsExternalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-11 items-center justify-center gap-2 px-4 border border-[#1A1A1A]/20 dark:border-[#F4EFE5]/22 font-geo text-[11px] font-medium tracking-[0.16em] sm:tracking-[0.18em] uppercase text-[#1A1A1A] dark:text-[#F4EFE5] hover:border-[#EA5B0C] hover:text-[#EA5B0C] transition-colors whitespace-nowrap"
+                >
+                  <span>{t.showroom.openMapBtn}</span>
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
+                </a>
+              </div>
             </form>
 
             {searchStatus && (
@@ -406,7 +408,7 @@ export function ShowroomSection({ theme }: ShowroomSectionProps) {
               </p>
             )}
 
-            <div className="relative w-full h-[420px] sm:h-[460px] lg:h-[520px] overflow-hidden border border-[#1A1A1A]/14 dark:border-[#F4EFE5]/14 bg-[#ECE5D8] dark:bg-[#1B1816]">
+            <div className="relative w-full h-[300px] sm:h-[420px] lg:h-[520px] overflow-hidden border border-[#1A1A1A]/14 dark:border-[#F4EFE5]/14 bg-[#ECE5D8] dark:bg-[#1B1816]">
               {MAPS_API_KEY ? (
                 <APIProvider
                   apiKey={MAPS_API_KEY}

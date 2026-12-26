@@ -26,7 +26,7 @@ export function Header({
   onNavigate,
   onSelectProduct,
 }: HeaderProps) {
-  const { lang, setLang, t } = useLanguage();
+  const { t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [activeNav, setActiveNav] = useState<NavKey | null>(null);
 
@@ -296,7 +296,7 @@ export function Header({
             : 'bg-transparent border-b border-transparent text-[#F4EFE5]'
         }`}
       >
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-5 min-[900px]:px-6 xl:px-12">
+        <div className="mx-auto flex h-14 sm:h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-5 min-[900px]:px-6 xl:px-12">
           {/* 1. Logo: symbol + BOLD */}
           <a
             href="#hero"
@@ -409,7 +409,7 @@ export function Header({
             ))}
           </nav>
 
-          {/* 3. Right Side Controls (>= 900px) — Theme toggle, EN/አማ, Call us (2-number chooser) */}
+          {/* 3. Right Side Controls (>= 900px) — Theme toggle, Call us (2-number chooser) */}
           <div className="hidden min-[900px]:flex items-center gap-2.5 xl:gap-3 shrink-0">
             {/* Subtle theme toggle */}
             <button
@@ -429,42 +429,6 @@ export function Header({
                 <Moon className="w-3.5 h-3.5" strokeWidth={1.75} />
               )}
             </button>
-
-            {/* Working EN / አማ language switch */}
-            <div
-              className={`inline-flex h-9 items-center border shrink-0 font-geo text-[11px] font-medium tracking-[0.06em] ${
-                scrolled
-                  ? 'border-[#1A1A1A]/20 dark:border-[#F4EFE5]/22'
-                  : 'border-[#F4EFE5]/30'
-              }`}
-              role="group"
-              aria-label={t.nav.langGroupAria}
-            >
-              <button
-                type="button"
-                onClick={() => setLang('en')}
-                aria-pressed={lang === 'en'}
-                className={`bold-nav-focus h-full px-2.5 cursor-pointer transition-colors duration-150 ${
-                  lang === 'en'
-                    ? 'bg-[#EA5B0C] text-[#FFFFFF]'
-                    : desktopLinkColor
-                }`}
-              >
-                EN
-              </button>
-              <button
-                type="button"
-                onClick={() => setLang('am')}
-                aria-pressed={lang === 'am'}
-                className={`bold-nav-focus h-full px-2.5 cursor-pointer transition-colors duration-150 ${
-                  lang === 'am'
-                    ? 'bg-[#EA5B0C] text-[#FFFFFF]'
-                    : desktopLinkColor
-                }`}
-              >
-                አማ
-              </button>
-            </div>
 
             {/* Primary CTA: Call us with 2-number chooser */}
             <div ref={callWrapperRef} className="relative shrink-0">
@@ -566,7 +530,7 @@ export function Header({
         }`}
       >
         {/* Overlay Top Row */}
-        <div className="flex h-16 shrink-0 items-center justify-between px-5 border-b border-[#F4EFE5]/12">
+        <div className="flex min-h-[56px] pt-[env(safe-area-inset-top)] shrink-0 items-center justify-between px-4 sm:px-5 border-b border-[#F4EFE5]/12">
           <a
             href="#hero"
             onClick={(e) => handleLinkNavigate(e, 'hero', null)}
@@ -596,7 +560,7 @@ export function Header({
         {/* Overlay Body */}
         <nav
           aria-label={t.nav.mobileAria}
-          className="flex-1 overflow-y-auto px-6 pt-8 pb-28 flex flex-col justify-between gap-10"
+          className="flex-1 overflow-y-auto px-6 pt-8 pb-8 flex flex-col justify-between gap-10"
         >
           <ul className="flex flex-col divide-y divide-[#F4EFE5]/12">
             {/* Collection Accordion */}
@@ -609,7 +573,7 @@ export function Header({
                 className="bold-nav-focus flex w-full min-h-[56px] items-center justify-between text-left cursor-pointer"
               >
                 <span
-                  className={`font-display text-3xl tracking-tight ${
+                  className={`font-display text-2xl sm:text-3xl tracking-tight ${
                     activeNav === 'collection'
                       ? 'text-[#EA5B0C]'
                       : 'text-[#F4EFE5]'
@@ -662,7 +626,7 @@ export function Header({
                   href={`#${link.id}`}
                   aria-current={activeNav === link.key ? 'true' : undefined}
                   onClick={(e) => handleLinkNavigate(e, link.id, link.key)}
-                  className={`bold-nav-focus flex min-h-[56px] items-center font-display text-3xl tracking-tight transition-colors duration-150 ${
+                  className={`bold-nav-focus flex min-h-[52px] items-center font-display text-2xl sm:text-3xl tracking-tight transition-colors duration-150 ${
                     activeNav === link.key
                       ? 'text-[#EA5B0C]'
                       : 'text-[#F4EFE5] hover:text-[#EA5B0C]'
@@ -674,39 +638,8 @@ export function Header({
             ))}
           </ul>
 
-          {/* Language Switch & Theme Toggle */}
-          <div className="flex items-center justify-between gap-4 pt-5 border-t border-[#F4EFE5]/15">
-            <div
-              className="inline-flex h-11 items-center border border-[#F4EFE5]/28 font-geo text-xs font-medium tracking-[0.08em]"
-              role="group"
-              aria-label={t.nav.langGroupAria}
-            >
-              <button
-                type="button"
-                onClick={() => setLang('en')}
-                aria-pressed={lang === 'en'}
-                className={`bold-nav-focus h-full min-w-[52px] px-3 cursor-pointer transition-colors duration-150 ${
-                  lang === 'en'
-                    ? 'bg-[#EA5B0C] text-[#FFFFFF]'
-                    : 'text-[#F4EFE5]'
-                }`}
-              >
-                EN
-              </button>
-              <button
-                type="button"
-                onClick={() => setLang('am')}
-                aria-pressed={lang === 'am'}
-                className={`bold-nav-focus h-full min-w-[52px] px-3 cursor-pointer transition-colors duration-150 ${
-                  lang === 'am'
-                    ? 'bg-[#EA5B0C] text-[#FFFFFF]'
-                    : 'text-[#F4EFE5]'
-                }`}
-              >
-                አማ
-              </button>
-            </div>
-
+          {/* Theme Toggle */}
+          <div className="flex items-center justify-end pt-5 border-t border-[#F4EFE5]/15">
             <button
               type="button"
               onClick={onToggleTheme}
@@ -729,38 +662,38 @@ export function Header({
             </button>
           </div>
         </nav>
-      </div>
 
-      {/* Fixed Mobile Bottom Bar (< 900px) — Both direct phone lines */}
-      <div
-        className="fixed bottom-0 inset-x-0 z-[70] min-[900px]:hidden grid grid-cols-2 gap-px bg-[#1A1A1A]/15 dark:bg-[#F4EFE5]/15 border-t border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 pb-[env(safe-area-inset-bottom)]"
-        role="region"
-        aria-label={t.nav.quickContactAria}
-      >
-        <a
-          href={PHONE_LINES[0].href}
-          className="bold-nav-focus flex min-h-[54px] flex-col items-center justify-center bg-[#EA5B0C] text-[#FFFFFF] active:bg-[#6B2208] transition-colors duration-150 px-2"
+        {/* Direct phone lines inside the mobile menu drawer */}
+        <div
+          className="shrink-0 grid grid-cols-2 gap-px bg-[#F4EFE5]/15 border-t border-[#F4EFE5]/15 pb-[env(safe-area-inset-bottom)]"
+          role="region"
+          aria-label={t.nav.quickContactAria}
         >
-          <span className="inline-flex items-center gap-1.5 font-geo text-[10px] font-semibold tracking-[0.18em] uppercase">
-            <Phone className="w-3 h-3 shrink-0" strokeWidth={2.2} aria-hidden="true" />
-            {t.nav.line1}
-          </span>
-          <span className="font-geo text-[11px] font-medium tabular-nums tracking-[0.04em]">
-            {PHONE_LINES[0].display}
-          </span>
-        </a>
-        <a
-          href={PHONE_LINES[1].href}
-          className="bold-nav-focus flex min-h-[54px] flex-col items-center justify-center bg-[#121110] text-[#F4EFE5] active:bg-[#1E1A17] transition-colors duration-150 px-2"
-        >
-          <span className="inline-flex items-center gap-1.5 font-geo text-[10px] font-semibold tracking-[0.18em] uppercase text-[#EA5B0C]">
-            <Phone className="w-3 h-3 shrink-0" strokeWidth={2.2} aria-hidden="true" />
-            {t.nav.line2}
-          </span>
-          <span className="font-geo text-[11px] font-medium tabular-nums tracking-[0.04em]">
-            {PHONE_LINES[1].display}
-          </span>
-        </a>
+          <a
+            href={PHONE_LINES[0].href}
+            className="bold-nav-focus flex min-h-[58px] flex-col items-center justify-center bg-[#EA5B0C] text-[#FFFFFF] active:bg-[#6B2208] transition-colors duration-150 px-2"
+          >
+            <span className="inline-flex items-center gap-1.5 font-geo text-[10px] font-semibold tracking-[0.18em] uppercase">
+              <Phone className="w-3 h-3 shrink-0" strokeWidth={2.2} aria-hidden="true" />
+              {t.nav.line1}
+            </span>
+            <span className="font-geo text-[11px] font-medium tabular-nums tracking-[0.04em]">
+              {PHONE_LINES[0].display}
+            </span>
+          </a>
+          <a
+            href={PHONE_LINES[1].href}
+            className="bold-nav-focus flex min-h-[58px] flex-col items-center justify-center bg-[#121110] text-[#F4EFE5] active:bg-[#1E1A17] transition-colors duration-150 px-2"
+          >
+            <span className="inline-flex items-center gap-1.5 font-geo text-[10px] font-semibold tracking-[0.18em] uppercase text-[#EA5B0C]">
+              <Phone className="w-3 h-3 shrink-0" strokeWidth={2.2} aria-hidden="true" />
+              {t.nav.line2}
+            </span>
+            <span className="font-geo text-[11px] font-medium tabular-nums tracking-[0.04em]">
+              {PHONE_LINES[1].display}
+            </span>
+          </a>
+        </div>
       </div>
     </>
   );

@@ -81,7 +81,8 @@ export function Categories() {
     const clamped = Math.max(0, Math.min(CATEGORIES.length - 1, index));
     const child = scroller.children[clamped] as HTMLElement | undefined;
     if (child) {
-      scroller.scrollTo({ left: child.offsetLeft - 20, behavior: 'smooth' });
+      const padLeft = parseFloat(window.getComputedStyle(scroller).paddingLeft) || 20;
+      scroller.scrollTo({ left: Math.max(0, child.offsetLeft - padLeft), behavior: 'smooth' });
       setActiveMobileIdx(clamped);
     }
   };
@@ -107,7 +108,7 @@ export function Categories() {
     <section
       id="categories"
       ref={sectionRef}
-      className="relative bg-[#ECE5D8] dark:bg-[#1A1816] text-[#1A1A1A] dark:text-[#F4EFE5] overflow-hidden border-b border-[#1A1A1A]/10 dark:border-[#F4EFE5]/10 transition-colors duration-300"
+      className="relative bg-[#ECE5D8] dark:bg-[#1A1816] text-[#1A1A1A] dark:text-[#F4EFE5] overflow-x-clip overflow-y-hidden border-b border-[#1A1A1A]/10 dark:border-[#F4EFE5]/10 transition-colors duration-300"
     >
       {/* Desktop pinned sideways showroom gallery */}
       <div className="hidden lg:flex flex-col justify-between h-[100svh] min-h-[680px] py-16">
@@ -192,13 +193,13 @@ export function Categories() {
       </div>
 
       {/* Mobile & Tablet touch swipe cards */}
-      <div className="lg:hidden py-20 sm:py-24">
-        <div className="px-5 sm:px-8 flex items-end justify-between gap-4 mb-8">
-          <div>
-            <p className="font-geo text-[11px] font-medium tracking-[0.3em] uppercase text-[#6B2208] dark:text-[#F2813C] mb-2">
+      <div className="lg:hidden py-14 sm:py-24">
+        <div className="px-5 sm:px-8 flex flex-wrap sm:flex-nowrap items-end justify-between gap-4 mb-6 sm:mb-8">
+          <div className="min-w-0 flex-1">
+            <p className="font-geo text-[11px] font-medium tracking-[0.26em] sm:tracking-[0.3em] uppercase text-[#6B2208] dark:text-[#F2813C] mb-2">
               {t.categoriesSection.eyebrow}
             </p>
-            <h2 className="font-display text-[clamp(2rem,6vw,2.75rem)] font-normal leading-[1.08] text-[#1A1A1A] dark:text-[#F4EFE5]">
+            <h2 className="font-display text-[clamp(1.65rem,5.5vw,2.75rem)] font-normal leading-[1.1] text-[#1A1A1A] dark:text-[#F4EFE5]">
               {t.categoriesSection.title}
             </h2>
           </div>
@@ -228,7 +229,7 @@ export function Categories() {
         <div
           ref={mobileScrollerRef}
           onScroll={handleMobileScroll}
-          className="no-scrollbar flex gap-5 overflow-x-auto snap-x snap-mandatory px-5 sm:px-8 pb-2"
+          className="no-scrollbar flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory scroll-px-5 sm:scroll-px-8 px-5 sm:px-8 pb-2"
         >
           {CATEGORIES.map((category) => {
             const copy =
@@ -238,7 +239,7 @@ export function Categories() {
             return (
               <article
                 key={category.id}
-                className="flex-none w-[84vw] sm:w-[68vw] snap-start flex flex-col gap-4"
+                className="flex-none w-[82vw] max-w-[380px] sm:max-w-none sm:w-[68vw] snap-start flex flex-col gap-3.5 sm:gap-4"
               >
                 <div className="w-full aspect-[4/3] overflow-hidden bg-[#E3DAC9] dark:bg-[#26221F]">
                   <img
@@ -249,16 +250,16 @@ export function Categories() {
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="border-t border-[#1A1A1A]/14 dark:border-[#F4EFE5]/14 pt-3.5">
-                  <div className="flex items-baseline gap-3">
-                    <span className="font-geo text-xs tracking-[0.22em] text-[#EA5B0C] tabular-nums">
+                <div className="border-t border-[#1A1A1A]/14 dark:border-[#F4EFE5]/14 pt-3">
+                  <div className="flex items-baseline gap-2.5 sm:gap-3">
+                    <span className="font-geo text-xs tracking-[0.2em] text-[#EA5B0C] tabular-nums shrink-0">
                       {category.index}
                     </span>
-                    <h3 className="font-display text-2xl font-normal text-[#1A1A1A] dark:text-[#F4EFE5]">
+                    <h3 className="font-display text-xl sm:text-2xl font-normal leading-snug text-[#1A1A1A] dark:text-[#F4EFE5]">
                       {copy ? copy.title : category.title}
                     </h3>
                   </div>
-                  <p className="mt-1.5 font-geo text-sm text-[#544B43] dark:text-[#C5BAA8]">
+                  <p className="mt-1.5 font-geo text-[13.5px] sm:text-sm leading-relaxed text-[#544B43] dark:text-[#C5BAA8]">
                     {copy ? copy.note : category.note}
                   </p>
                 </div>
@@ -267,8 +268,8 @@ export function Categories() {
           })}
         </div>
 
-        {/* Clean index selector dots */}
-        <div className="px-5 sm:px-8 mt-6 flex items-center gap-2">
+        {/* Clean index selector dots with generous tap height */}
+        <div className="px-5 sm:px-8 mt-3 flex items-center gap-1">
           {CATEGORIES.map((category, idx) => {
             const copy =
               t.categoriesSection.items[
@@ -280,12 +281,16 @@ export function Categories() {
                 type="button"
                 onClick={() => scrollMobileTo(idx)}
                 aria-label={`${t.categoriesSection.viewAriaPrefix} ${copy ? copy.title : category.title}`}
-                className={`h-[2px] transition-all duration-300 cursor-pointer ${
-                  idx === activeMobileIdx
-                    ? 'w-10 bg-[#EA5B0C]'
-                    : 'w-4 bg-[#1A1A1A]/20 dark:bg-[#F4EFE5]/22'
-                }`}
-              />
+                className="inline-flex h-10 items-center px-1 cursor-pointer"
+              >
+                <span
+                  className={`block h-[2px] transition-all duration-300 ${
+                    idx === activeMobileIdx
+                      ? 'w-10 bg-[#EA5B0C]'
+                      : 'w-4 bg-[#1A1A1A]/20 dark:bg-[#F4EFE5]/22'
+                  }`}
+                />
+              </button>
             );
           })}
         </div>

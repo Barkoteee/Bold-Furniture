@@ -154,7 +154,7 @@ export function Hero({ ready, onExplore }: HeroProps) {
     <section
       id="hero"
       ref={sectionRef}
-      className="relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-[#0E0B09] dark:bg-[#090706] text-[#F4EFE5] flex flex-col justify-between"
+      className="relative h-[100svh] min-h-[580px] sm:min-h-[640px] w-full overflow-hidden bg-[#0E0B09] dark:bg-[#090706] text-[#F4EFE5] flex flex-col justify-between"
     >
       {/* Rich black -> deep rust -> bold orange gradient canvas */}
       <div
@@ -222,6 +222,16 @@ export function Hero({ ready, onExplore }: HeroProps) {
         aria-hidden="true"
       />
 
+      {/* Mobile-only lower gradient scrim for razor-crisp contrast under the 3D chair */}
+      <div
+        className="pointer-events-none lg:hidden absolute inset-x-0 bottom-0 h-[56%] z-[13]"
+        style={{
+          background:
+            'linear-gradient(180deg, transparent 0%, rgba(9, 8, 7, 0.56) 44%, rgba(9, 8, 7, 0.88) 100%)',
+        }}
+        aria-hidden="true"
+      />
+
       {/* Far-left vertical editorial rail utilizing the left edge of the hero */}
       <div
         className="pointer-events-none hidden xl:flex absolute left-7 top-1/2 -translate-y-1/2 z-20 flex-col items-center gap-6"
@@ -238,40 +248,40 @@ export function Hero({ ready, onExplore }: HeroProps) {
       </div>
 
       {/* Main 3-beat scroll stage copy (zero backdrop-blur over WebGL canvas) */}
-      <div className="relative z-20 flex-1 w-full px-5 sm:px-8 lg:px-12 xl:pl-24 xl:pr-14 pt-24 pb-6 flex items-end lg:items-center">
+      <div className="relative z-20 flex-1 w-full px-5 sm:px-8 lg:px-12 xl:pl-24 xl:pr-14 pt-20 sm:pt-24 pb-7 sm:pb-8 lg:pb-6 flex items-end lg:items-center">
         {/* BEAT 1: Headline LEFT, 3D Chair RIGHT */}
         <div
           ref={beat1Ref}
-          className="w-full max-w-3xl will-change-transform pb-6 lg:pb-0 text-center lg:text-left mx-auto lg:mx-0"
+          className="w-full max-w-3xl will-change-transform pb-2 sm:pb-6 lg:pb-0 text-center lg:text-left mx-auto lg:mx-0"
         >
-          <div className="overflow-hidden mb-5 lg:mb-6">
-            <p className="hero-line-inner hero-eyebrow font-geo text-xs sm:text-sm font-medium tracking-[0.42em] uppercase text-[#F4EFE5]/88">
+          <div className="overflow-hidden mb-3 sm:mb-5 lg:mb-6">
+            <p className="hero-line-inner hero-eyebrow font-geo text-[11px] sm:text-sm font-medium tracking-[0.26em] sm:tracking-[0.36em] lg:tracking-[0.42em] uppercase text-[#F4EFE5]/88">
               {t.hero.beat1Eyebrow}
             </p>
           </div>
 
-          <h1 className="font-display font-normal leading-[0.89] tracking-[-0.024em] text-[#F4EFE5]">
-            <span className="block overflow-hidden pb-1">
-              <span className="hero-line-inner block text-[clamp(3.6rem,10.2vw,9.2rem)]">
+          <h1 className="font-display font-normal leading-[0.94] sm:leading-[0.89] tracking-[-0.024em] text-[#F4EFE5]">
+            <span className="block overflow-hidden pb-0.5 sm:pb-1">
+              <span className="hero-line-inner block text-[clamp(2.65rem,10.2vw,9.2rem)]">
                 {t.hero.beat1Line1}
               </span>
             </span>
-            <span className="block overflow-hidden pb-1">
-              <span className="hero-line-inner block text-[clamp(3.6rem,10.2vw,9.2rem)]">
+            <span className="block overflow-hidden pb-0.5 sm:pb-1">
+              <span className="hero-line-inner block text-[clamp(2.65rem,10.2vw,9.2rem)]">
                 {t.hero.beat1Line2}
               </span>
             </span>
           </h1>
 
-          <p className="hero-fade hero-body-copy mt-7 max-w-lg mx-auto lg:mx-0 font-geo text-base sm:text-lg leading-relaxed text-[#F4EFE5]/84">
+          <p className="hero-fade hero-body-copy mt-4 sm:mt-7 max-w-md lg:max-w-lg mx-auto lg:mx-0 font-geo text-[14px] sm:text-lg leading-relaxed text-[#F4EFE5]/84">
             {t.hero.beat1Desc}
           </p>
 
-          <div className="mt-8 lg:mt-10 flex flex-wrap items-center justify-center lg:justify-start gap-6">
+          <div className="mt-6 sm:mt-8 lg:mt-10 flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-6">
             <button
               type="button"
               onClick={onExplore}
-              className="hero-fade group inline-flex items-center justify-center gap-3 self-start bg-[#EA5B0C] px-8 py-4 font-geo text-xs sm:text-[13px] font-medium tracking-[0.22em] uppercase text-[#F4EFE5] transition-colors duration-300 ease-out hover:bg-[#6B2208] cursor-pointer whitespace-nowrap shrink-0 min-h-[52px]"
+              className="hero-fade group inline-flex items-center justify-center gap-2.5 sm:gap-3 bg-[#EA5B0C] px-6 sm:px-8 py-3.5 sm:py-4 font-geo text-[11px] sm:text-[13px] font-medium tracking-[0.18em] sm:tracking-[0.22em] uppercase text-[#F4EFE5] transition-colors duration-300 ease-out hover:bg-[#6B2208] cursor-pointer whitespace-nowrap shrink-0 min-h-[48px] sm:min-h-[52px]"
             >
               <span>{t.hero.exploreBtn}</span>
               <ArrowDownRight
@@ -282,7 +292,7 @@ export function Hero({ ready, onExplore }: HeroProps) {
 
             <a
               href="#catalogue"
-              className="hero-fade inline-flex items-center gap-2 py-2 font-geo text-xs sm:text-[13px] font-medium tracking-[0.2em] uppercase text-[#F4EFE5]/88 border-b border-[#F4EFE5]/35 hover:border-[#EA5B0C] hover:text-[#F4EFE5] transition-colors whitespace-nowrap"
+              className="hero-fade inline-flex items-center gap-2 py-2 font-geo text-[11px] sm:text-[13px] font-medium tracking-[0.18em] sm:tracking-[0.2em] uppercase text-[#F4EFE5]/88 border-b border-[#F4EFE5]/35 hover:border-[#EA5B0C] hover:text-[#F4EFE5] transition-colors whitespace-nowrap min-h-[44px]"
             >
               <span>{t.hero.catalogueBtn}</span>
               <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} />
@@ -294,19 +304,19 @@ export function Hero({ ready, onExplore }: HeroProps) {
         {!reducedMotion && (
           <div
             ref={beat2Ref}
-            className="absolute inset-x-0 bottom-8 lg:inset-x-12 xl:left-24 xl:right-14 lg:top-1/2 lg:bottom-auto lg:-translate-y-1/2 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 px-5 sm:px-8 lg:px-0 opacity-0 pointer-events-none will-change-transform"
+            className="absolute inset-x-0 bottom-7 sm:bottom-8 lg:inset-x-12 xl:left-24 xl:right-14 lg:top-1/2 lg:bottom-auto lg:-translate-y-1/2 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 sm:gap-5 px-5 sm:px-8 lg:px-0 opacity-0 pointer-events-none will-change-transform"
           >
             <div className="max-w-sm text-center lg:text-left mx-auto lg:mx-0">
-              <p className="hero-eyebrow font-geo text-xs font-medium tracking-[0.36em] uppercase text-[#F2813C] mb-3">
+              <p className="hero-eyebrow font-geo text-[11px] sm:text-xs font-medium tracking-[0.24em] sm:tracking-[0.36em] uppercase text-[#F2813C] mb-2 sm:mb-3">
                 {t.hero.beat2Eyebrow}
               </p>
-              <h2 className="font-display text-[clamp(2.5rem,4.9vw,4.5rem)] font-normal leading-[0.98] text-[#F4EFE5]">
+              <h2 className="font-display text-[clamp(1.95rem,4.9vw,4.5rem)] font-normal leading-[1.02] sm:leading-[0.98] text-[#F4EFE5]">
                 {t.hero.beat2Title}
               </h2>
             </div>
 
-            <div className="max-w-[290px] text-center lg:text-right mx-auto lg:mx-0">
-              <p className="hero-body-copy font-geo text-sm sm:text-base leading-relaxed text-[#F4EFE5]/84">
+            <div className="max-w-[300px] sm:max-w-[290px] text-center lg:text-right mx-auto lg:mx-0">
+              <p className="hero-body-copy font-geo text-[13.5px] sm:text-base leading-relaxed text-[#F4EFE5]/84">
                 {t.hero.beat2Desc}
               </p>
             </div>
@@ -317,22 +327,22 @@ export function Hero({ ready, onExplore }: HeroProps) {
         {!reducedMotion && (
           <div
             ref={beat3Ref}
-            className="absolute inset-x-0 bottom-8 lg:bottom-auto lg:left-auto lg:right-12 xl:right-16 lg:top-1/2 lg:-translate-y-1/2 w-full max-w-2xl px-5 sm:px-8 lg:px-0 text-center lg:text-right mx-auto opacity-0 pointer-events-none will-change-transform"
+            className="absolute inset-x-0 bottom-7 sm:bottom-8 lg:bottom-auto lg:left-auto lg:right-12 xl:right-16 lg:top-1/2 lg:-translate-y-1/2 w-full max-w-2xl px-5 sm:px-8 lg:px-0 text-center lg:text-right mx-auto opacity-0 pointer-events-none will-change-transform"
           >
-            <p className="hero-eyebrow font-geo text-xs font-medium tracking-[0.38em] uppercase text-[#F2813C] mb-4">
+            <p className="hero-eyebrow font-geo text-[11px] sm:text-xs font-medium tracking-[0.24em] sm:tracking-[0.38em] uppercase text-[#F2813C] mb-2.5 sm:mb-4">
               {t.hero.beat3Eyebrow}
             </p>
-            <h2 className="font-display font-normal leading-[0.94] tracking-[-0.02em] text-[#F4EFE5] text-[clamp(2.9rem,6.8vw,6.2rem)]">
+            <h2 className="font-display font-normal leading-[0.98] sm:leading-[0.94] tracking-[-0.02em] text-[#F4EFE5] text-[clamp(2.15rem,6.8vw,6.2rem)]">
               {t.hero.beat3Title}
             </h2>
-            <p className="hero-body-copy mt-6 max-w-md mx-auto lg:ml-auto lg:mr-0 font-geo text-base sm:text-lg leading-relaxed text-[#F4EFE5]/84">
+            <p className="hero-body-copy mt-3.5 sm:mt-6 max-w-md mx-auto lg:ml-auto lg:mr-0 font-geo text-[14px] sm:text-lg leading-relaxed text-[#F4EFE5]/84">
               {t.hero.beat3Desc}
             </p>
-            <div className="mt-8 flex justify-center lg:justify-end">
+            <div className="mt-6 sm:mt-8 flex justify-center lg:justify-end">
               <button
                 type="button"
                 onClick={onExplore}
-                className="group inline-flex items-center justify-center gap-3 bg-[#EA5B0C] px-8 py-4 font-geo text-xs sm:text-[13px] font-medium tracking-[0.22em] uppercase text-[#F4EFE5] transition-colors duration-300 ease-out hover:bg-[#6B2208] cursor-pointer whitespace-nowrap min-h-[52px]"
+                className="group inline-flex items-center justify-center gap-2.5 sm:gap-3 bg-[#EA5B0C] px-6 sm:px-8 py-3.5 sm:py-4 font-geo text-[11px] sm:text-[13px] font-medium tracking-[0.18em] sm:tracking-[0.22em] uppercase text-[#F4EFE5] transition-colors duration-300 ease-out hover:bg-[#6B2208] cursor-pointer whitespace-nowrap min-h-[48px] sm:min-h-[52px]"
               >
                 <span>{t.hero.exploreBtn}</span>
                 <ArrowDownRight
