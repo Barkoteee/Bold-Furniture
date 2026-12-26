@@ -221,6 +221,7 @@ export function ShowroomSection({ theme }: ShowroomSectionProps) {
     locatedPlace ? `${locatedPlace.lat},${locatedPlace.lng}` : activeQuery
   );
   const mapsExternalUrl = `https://www.google.com/maps/search/?api=1&query=${directionsQuery}`;
+  const embedMapUrl = `https://maps.google.com/maps?q=${encodeURIComponent(activeQuery)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
 
   return (
     <section
@@ -421,15 +422,15 @@ export function ShowroomSection({ theme }: ShowroomSectionProps) {
                   />
                 </APIProvider>
               ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center gap-3 px-6 text-center">
-                  <BrandMark className="w-9 h-9" tone="orange" />
-                  <p className="font-geo text-xs tracking-[0.22em] uppercase text-[#1A1A1A] dark:text-[#F4EFE5]">
-                    {t.showroom.mapsNotConfigured}
-                  </p>
-                  <p className="font-geo text-xs text-[#544B43] dark:text-[#C5BAA8] max-w-xs">
-                    {t.showroom.mapsNotConfiguredBody}
-                  </p>
-                </div>
+                <iframe
+                  key={embedMapUrl}
+                  title={`${t.showroom.title} — ${activeQuery}`}
+                  src={embedMapUrl}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                  className="h-full w-full border-0"
+                />
               )}
             </div>
           </div>
