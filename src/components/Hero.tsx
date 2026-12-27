@@ -260,7 +260,7 @@ export function Hero({ ready, onExplore }: HeroProps) {
             </p>
           </div>
 
-          <h1 className="font-display font-black leading-[0.94] sm:leading-[0.9] tracking-[-0.03em] text-[#F4EFE5]">
+          <h1 className="font-hero font-black leading-[0.94] sm:leading-[0.9] tracking-[-0.03em] text-[#F4EFE5]">
             <span className="block overflow-hidden pb-0.5 sm:pb-1">
               <span className="hero-line-inner block text-[clamp(2.45rem,8.2vw,7.2rem)]">
                 {t.hero.beat1Line1}
@@ -310,7 +310,7 @@ export function Hero({ ready, onExplore }: HeroProps) {
               <p className="hero-eyebrow font-geo text-[11px] sm:text-xs font-medium tracking-[0.24em] sm:tracking-[0.36em] uppercase text-[#F2813C] mb-2 sm:mb-3">
                 {t.hero.beat2Eyebrow}
               </p>
-              <h2 className="font-display text-[clamp(1.8rem,4.1vw,3.55rem)] font-black leading-[1.04] sm:leading-[1.0] tracking-[-0.025em] text-[#F4EFE5]">
+              <h2 className="font-hero text-[clamp(1.8rem,4.1vw,3.55rem)] font-black leading-[1.04] sm:leading-[1.0] tracking-[-0.025em] text-[#F4EFE5]">
                 {t.hero.beat2Title}
               </h2>
             </div>
@@ -332,7 +332,7 @@ export function Hero({ ready, onExplore }: HeroProps) {
             <p className="hero-eyebrow font-geo text-[11px] sm:text-xs font-medium tracking-[0.24em] sm:tracking-[0.38em] uppercase text-[#F2813C] mb-2.5 sm:mb-4">
               {t.hero.beat3Eyebrow}
             </p>
-            <h2 className="font-display font-black leading-[1.02] sm:leading-[0.98] tracking-[-0.028em] text-[#F4EFE5] text-[clamp(1.95rem,5.4vw,4.7rem)]">
+            <h2 className="font-hero font-black leading-[1.02] sm:leading-[0.98] tracking-[-0.028em] text-[#F4EFE5] text-[clamp(1.95rem,5.4vw,4.7rem)]">
               {t.hero.beat3Title}
             </h2>
             <p className="hero-body-copy mt-3.5 sm:mt-6 max-w-md mx-auto lg:ml-auto lg:mr-0 font-geo text-[14px] sm:text-lg leading-relaxed text-[#F4EFE5]/84">

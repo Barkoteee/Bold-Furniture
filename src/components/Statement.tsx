@@ -66,13 +66,13 @@ export function Statement() {
             {t.statement.eyebrow}
           </p>
 
-          <h2 className="font-display text-[clamp(1.9rem,5.4vw,4.5rem)] font-black leading-[1.1] sm:leading-[1.06] tracking-[-0.025em] text-[#1A1A1A] dark:text-[#F4EFE5]">
+          <h2 className="font-display text-[clamp(2rem,5.8vw,4.9rem)] font-light leading-[1.1] sm:leading-[1.08] tracking-[-0.02em] text-[#1A1A1A] dark:text-[#F4EFE5]">
             {t.statement.words.map((word, idx) => (
               <span
                 key={`${lang}-${idx}`}
-                className={`statement-word inline-block mr-[0.22em] sm:mr-[0.24em] transition-colors ${
+                className={`statement-word inline-block mr-[0.24em] sm:mr-[0.26em] transition-colors ${
                   idx >= t.statement.highlightStart
-                    ? 'text-[#6B2208] dark:text-[#EA5B0C]'
+                    ? 'font-medium text-[#6B2208] dark:text-[#EA5B0C]'
                     : 'text-[#1A1A1A] dark:text-[#F4EFE5]'
                 }`}
               >

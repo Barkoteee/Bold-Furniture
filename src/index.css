@@ -11,8 +11,9 @@
   --color-muted: #544B43;
   --color-warm-white: #F9F9F9;
 
-  --font-display: "Arial Heavy", "Arial Black", "Archivo Black", Arial, sans-serif;
-  --font-serif: "Arial Heavy", "Arial Black", "Archivo Black", Arial, sans-serif;
+  --font-hero: "Arial Heavy", "Arial Black", "Archivo Black", Arial, sans-serif;
+  --font-display: "Century Gothic", "Jost", system-ui, -apple-system, sans-serif;
+  --font-serif: "Century Gothic", "Jost", system-ui, -apple-system, sans-serif;
   --font-sans: "Century Gothic", "Jost", system-ui, -apple-system, sans-serif;
 }
 
@@ -53,11 +54,19 @@ body {
   transition: background-color 280ms ease, color 280ms ease;
 }
 
-/* Consistent bold display headings — Arial Heavy / Arial Black */
+/* Heavy architectural display font — reserved strictly for the Hero section */
+.font-hero {
+  font-family: var(--font-hero);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+/* Refined, lighter Century Gothic headings across sections & cards */
 .font-display {
   font-family: var(--font-display);
-  font-weight: 900;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.015em;
   text-wrap: balance;
   overflow-wrap: break-word;
 }
