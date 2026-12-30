@@ -277,25 +277,25 @@ export function Hero({ ready, onExplore }: HeroProps) {
             {t.hero.beat1Desc}
           </p>
 
-          <div className="mt-6 sm:mt-8 lg:mt-10 flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-6">
+          <div className="mt-6 sm:mt-8 lg:mt-10 flex flex-nowrap sm:flex-wrap items-center justify-center lg:justify-start gap-3 min-[400px]:gap-4 sm:gap-6">
             <button
               type="button"
               onClick={onExplore}
-              className="hero-fade group inline-flex items-center justify-center gap-2.5 sm:gap-3 bg-[#EA5B0C] px-6 sm:px-8 py-3.5 sm:py-4 font-geo text-[11px] sm:text-[13px] font-medium tracking-[0.18em] sm:tracking-[0.22em] uppercase text-[#F4EFE5] transition-colors duration-300 ease-out hover:bg-[#6B2208] cursor-pointer whitespace-nowrap shrink-0 min-h-[48px] sm:min-h-[52px]"
+              className="hero-fade group inline-flex items-center justify-center gap-1.5 min-[400px]:gap-2 sm:gap-3 bg-[#EA5B0C] px-3 min-[400px]:px-4 sm:px-8 py-2.5 sm:py-4 font-geo text-[9px] min-[400px]:text-[10px] sm:text-[13px] font-medium tracking-[0.08em] min-[400px]:tracking-[0.12em] sm:tracking-[0.22em] uppercase text-[#F4EFE5] transition-colors duration-300 ease-out hover:bg-[#6B2208] cursor-pointer whitespace-nowrap shrink-0 min-h-[38px] min-[400px]:min-h-[42px] sm:min-h-[52px]"
             >
               <span>{t.hero.exploreBtn}</span>
               <ArrowDownRight
-                className="w-4 h-4 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                className="w-3 h-3 min-[400px]:w-3.5 min-[400px]:h-3.5 sm:w-4 sm:h-4 shrink-0 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:translate-y-0.5"
                 strokeWidth={1.75}
               />
             </button>
 
             <a
               href="#catalogue"
-              className="hero-fade inline-flex items-center gap-2 py-2 font-geo text-[11px] sm:text-[13px] font-medium tracking-[0.18em] sm:tracking-[0.2em] uppercase text-[#F4EFE5]/88 border-b border-[#F4EFE5]/35 hover:border-[#EA5B0C] hover:text-[#F4EFE5] transition-colors whitespace-nowrap min-h-[44px]"
+              className="hero-fade inline-flex items-center gap-1 min-[400px]:gap-1.5 sm:gap-2 py-1.5 sm:py-2 font-geo text-[9px] min-[400px]:text-[10px] sm:text-[13px] font-medium tracking-[0.08em] min-[400px]:tracking-[0.12em] sm:tracking-[0.2em] uppercase text-[#F4EFE5]/88 border-b border-[#F4EFE5]/35 hover:border-[#EA5B0C] hover:text-[#F4EFE5] transition-colors whitespace-nowrap shrink-0 min-h-[36px] sm:min-h-[44px]"
             >
               <span>{t.hero.catalogueBtn}</span>
-              <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} />
+              <ArrowUpRight className="w-3 h-3 min-[400px]:w-3.5 min-[400px]:h-3.5 sm:w-4 sm:h-4 shrink-0" strokeWidth={1.75} />
             </a>
           </div>
         </div>
