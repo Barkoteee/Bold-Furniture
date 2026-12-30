@@ -10,12 +10,13 @@ A modern architectural furniture showcase website for **BOLD Furniture** in Addi
 
 - **Interactive 3D Hero Showcase** — Full-viewport WebGL chair scene powered by Three.js with a 3-beat pinned scroll narrative, dynamic radial lighting, drifting sunlight accents, and a static high-resolution fallback for reduced-motion preferences.
 - **Smooth Scroll Choreography** — Fluid Lenis scrolling synchronized with GSAP `ScrollTrigger` for editorial reveals, pinned sections, and instant navigation when jumping directly to a furniture category.
-- **Eight Rooms of Form Gallery** — Pinned horizontal walkthrough on desktop (with scroll-progress tracking) and a touch-friendly snap carousel on mobile and tablet showcasing two curated highlights from each furniture category.
-- **Filterable Featured Collection (21 Products)** — Tabbed product showcase covering:
+- **Five Rooms of Form Gallery** — Pinned horizontal walkthrough on desktop (with scroll-progress tracking) and a touch-friendly snap carousel on mobile and tablet showcasing one curated highlight from each of the five furniture categories.
+- **Filterable Featured Collection (26 Products)** — Tabbed product showcase covering:
   - **Office (06)** — Executive desks, modular workstations, boardroom tables, credenzas, and lounge seating
   - **Public (05)** — Reception sofa sets and high-back acoustic lobby booths
   - **School (05)** — Modular lecture training desks, folding computer desks, fixed auditorium seating, and mobile seminar tables
   - **Lab (05)** — Height-adjustable island benches, Prime fume hoods, Class II biosafety cabinets, overhead service carriers, and clean storage cabinets
+  - **Home (05)** — Whole-house living room walls, island kitchens, walk-in closets, master bedrooms, and bathroom vanities
 - **Product Detail Slide-Over Drawer** — Displays enlarged imagery, model codes, series info, product descriptions, technical specifications, finish notes, and direct showroom inquiry navigation.
 - **Downloadable Catalogue 2027 (v3)** — Interactive 3D-tilting hardcover mockup backed by an optimized **9.0 MB, 15-page PDF** featuring a direct Blob download handler (with loading indicator and new-tab fallback), an inline preview option, and per-category source PDF links.
 - **Showroom & Dual-Location Map** — Interactive switcher for both Addis Ababa locations (**HQ / Showroom** and **Workshop**), area search, external Google Maps directions, and automatic fallback to an embedded map when no Google Maps API key is provided.

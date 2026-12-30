@@ -71,7 +71,7 @@ export const TRANSLATIONS = {
     },
     categoriesSection: {
       eyebrow: 'The Collection',
-      title: 'Eight Rooms of Form',
+      title: 'Five Rooms of Form',
       scrollHint: 'Scroll to walk through',
       prevAria: 'Previous category',
       nextAria: 'Next category',
