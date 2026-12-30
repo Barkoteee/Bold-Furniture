@@ -1,15 +1,21 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight, X } from 'lucide-react';
-import { FEATURED_PRODUCTS, type ProductItem } from '../data/collection';
+import { ArrowUpRight, FileText, X } from 'lucide-react';
+import {
+  COLLECTION_GROUPS,
+  FEATURED_PRODUCTS,
+  type CollectionGroup,
+  type ProductItem,
+} from '../data/collection';
 import { useLanguage } from '../i18n/LanguageContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
 interface FeaturedProductsProps {
   onInquire: () => void;
-  selectedProductRequest?: { id: string; nonce: number } | null;
+  activeGroup: CollectionGroup;
+  onGroupChange: (group: CollectionGroup) => void;
 }
 
 const STAGE_SHAPES = [
@@ -41,7 +47,8 @@ const MOBILE_CARD_SHAPES = [
 
 export function FeaturedProducts({
   onInquire,
-  selectedProductRequest,
+  activeGroup,
+  onGroupChange,
 }: FeaturedProductsProps) {
   const { t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
@@ -49,19 +56,27 @@ export function FeaturedProducts({
   const [activeIndex, setActiveIndex] = useState(0);
   const [selected, setSelected] = useState<ProductItem | null>(null);
 
-  useEffect(() => {
-    if (!selectedProductRequest) return;
-    const idx = FEATURED_PRODUCTS.findIndex(
-      (p) => p.id === selectedProductRequest.id
-    );
-    if (idx === -1) return;
-    setActiveIndex(idx);
-    setSelected(FEATURED_PRODUCTS[idx]);
-  }, [selectedProductRequest]);
+  const visibleProducts = useMemo(
+    () => FEATURED_PRODUCTS.filter((p) => p.group === activeGroup),
+    [activeGroup]
+  );
 
-  const activeProduct = FEATURED_PRODUCTS[activeIndex] ?? FEATURED_PRODUCTS[0];
-  const activeCopy =
-    t.featured.items[activeProduct.id as keyof typeof t.featured.items];
+  const activeGroupMeta = useMemo(
+    () =>
+      COLLECTION_GROUPS.find((g) => g.id === activeGroup) ??
+      COLLECTION_GROUPS[0],
+    [activeGroup]
+  );
+
+  // Reset highlighted index when collection category changes
+  useEffect(() => {
+    setActiveIndex(0);
+  }, [activeGroup]);
+
+  const activeProduct = visibleProducts[activeIndex] ?? visibleProducts[0];
+  const activeCopy = activeProduct
+    ? t.featured.items[activeProduct.id as keyof typeof t.featured.items]
+    : undefined;
   const selectedCopy = selected
     ? t.featured.items[selected.id as keyof typeof t.featured.items]
     : null;
@@ -91,32 +106,12 @@ export function FeaturedProducts({
           }
         );
       }
-
-      const rows = section.querySelectorAll<HTMLElement>('.featured-index-row');
-      if (rows.length > 0) {
-        gsap.fromTo(
-          rows,
-          { y: 16, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.72,
-            stagger: 0.06,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: section,
-              start: 'top 76%',
-              once: true,
-            },
-          }
-        );
-      }
     }, section);
 
     return () => ctx.revert();
   }, []);
 
-  // Subtle cross-zoom settle whenever visitor selects a new piece
+  // Subtle cross-zoom settle whenever visitor selects a new piece or category
   useEffect(() => {
     const img = stageImageRef.current;
     if (!img) return;
@@ -125,10 +120,10 @@ export function FeaturedProducts({
 
     gsap.fromTo(
       img,
-      { opacity: 0.45, scale: 1.05 },
-      { opacity: 1, scale: 1, duration: 0.65, ease: 'power3.out', overwrite: 'auto' }
+      { opacity: 0.45, scale: 1.04 },
+      { opacity: 1, scale: 1, duration: 0.55, ease: 'power3.out', overwrite: 'auto' }
     );
-  }, [activeIndex]);
+  }, [activeIndex, activeGroup]);
 
   useEffect(() => {
     if (!selected) return;
@@ -144,6 +139,10 @@ export function FeaturedProducts({
     };
   }, [selected]);
 
+  if (!activeProduct) return null;
+
+  const isStageContain = activeProduct.imageFit === 'contain';
+
   return (
     <section
       id="featured"
@@ -152,7 +151,7 @@ export function FeaturedProducts({
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Compact editorial header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-5 mb-8 sm:mb-12 lg:mb-14">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-5 mb-6 sm:mb-9">
           <div className="max-w-xl">
             <p className="font-geo text-[11px] font-medium tracking-[0.28em] sm:tracking-[0.32em] uppercase text-[#6B2208] dark:text-[#F2813C] mb-2.5 sm:mb-3">
               {t.featured.eyebrow}
@@ -166,8 +165,58 @@ export function FeaturedProducts({
           </p>
         </div>
 
-        {/* Desktop & Tablet: Refined interactive split showcase (fits cleanly in one serene frame) */}
-        <div className="hidden lg:grid lg:grid-cols-12 gap-12 xl:gap-16 items-start">
+        {/* Hairline Category Tabs: Office · Public · School · Lab */}
+        <div
+          role="tablist"
+          aria-label="Furniture collection categories"
+          className="no-scrollbar flex items-center gap-6 sm:gap-10 overflow-x-auto border-b border-[#1A1A1A]/14 dark:border-[#F4EFE5]/14 mb-8 sm:mb-12"
+        >
+          {COLLECTION_GROUPS.map((group) => {
+            const isSelected = group.id === activeGroup;
+            const count = FEATURED_PRODUCTS.filter(
+              (p) => p.group === group.id
+            ).length;
+            return (
+              <button
+                key={group.id}
+                role="tab"
+                type="button"
+                aria-selected={isSelected}
+                aria-controls={`collection-panel-${group.id}`}
+                onClick={() => onGroupChange(group.id)}
+                className={`relative shrink-0 inline-flex items-baseline gap-2.5 py-3.5 sm:py-4 min-h-[46px] font-geo text-xs sm:text-[13px] font-medium tracking-[0.2em] uppercase whitespace-nowrap cursor-pointer transition-colors duration-200 ${
+                  isSelected
+                    ? 'text-[#EA5B0C]'
+                    : 'text-[#544B43] dark:text-[#C5BAA8] hover:text-[#1A1A1A] dark:hover:text-[#F4EFE5]'
+                }`}
+              >
+                <span>{group.label}</span>
+                <span
+                  className={`text-[10px] tabular-nums tracking-[0.12em] ${
+                    isSelected
+                      ? 'text-[#EA5B0C]'
+                      : 'text-[#544B43]/65 dark:text-[#C5BAA8]/55'
+                  }`}
+                >
+                  {String(count).padStart(2, '0')}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-x-0 bottom-0 h-[2px] bg-[#EA5B0C] transition-transform duration-300 origin-left ${
+                    isSelected ? 'scale-x-100' : 'scale-x-0'
+                  }`}
+                />
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Desktop & Tablet: Refined interactive split showcase */}
+        <div
+          id={`collection-panel-${activeGroup}`}
+          role="tabpanel"
+          className="hidden lg:grid lg:grid-cols-12 gap-12 xl:gap-16 items-start"
+        >
           {/* Left: Compact active showcase photograph */}
           <div className="lg:col-span-6 xl:col-span-6 sticky top-24">
             <button
@@ -185,16 +234,20 @@ export function FeaturedProducts({
                 />
 
                 <div
-                  className={`featured-stage-mask relative w-full aspect-[16/11] overflow-hidden bg-[#E3DAC9] dark:bg-[#221F1C] transition-[border-radius] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    STAGE_SHAPES[activeIndex % STAGE_SHAPES.length]
-                  }`}
+                  className={`featured-stage-mask relative w-full aspect-[16/11] overflow-hidden transition-[border-radius] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isStageContain
+                      ? 'bg-[#FFFFFF]'
+                      : 'bg-[#E3DAC9] dark:bg-[#221F1C]'
+                  } ${STAGE_SHAPES[activeIndex % STAGE_SHAPES.length]}`}
                 >
                   <img
                     ref={stageImageRef}
                     src={activeProduct.image}
                     alt={activeCopy ? activeCopy.alt : activeProduct.imageAlt}
                     decoding="async"
-                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035] will-change-transform"
+                    className={`w-full h-full transition-transform duration-700 ease-out group-hover:scale-[1.035] will-change-transform ${
+                      isStageContain ? 'object-contain p-6' : 'object-cover'
+                    }`}
                   />
                 </div>
               </div>
@@ -202,6 +255,7 @@ export function FeaturedProducts({
               <div className="mt-5 flex items-baseline justify-between gap-6 border-t border-[#1A1A1A]/12 dark:border-[#F4EFE5]/14 pt-4">
                 <div className="min-w-0">
                   <p className="font-geo text-[11px] tracking-[0.24em] uppercase text-[#6B2208] dark:text-[#F2813C]">
+                    {activeProduct.modelCode ? `${activeProduct.modelCode} · ` : ''}
                     {activeCopy ? activeCopy.series : activeProduct.series} ·{' '}
                     {activeCopy ? activeCopy.category : activeProduct.category}
                   </p>
@@ -223,139 +277,192 @@ export function FeaturedProducts({
           </div>
 
           {/* Right: Sleek architectural hairline index list with crisp mini-thumbnails */}
-          <div className="lg:col-span-6 xl:col-span-6 border-t border-[#1A1A1A]/14 dark:border-[#F4EFE5]/14">
-            {FEATURED_PRODUCTS.map((product, idx) => {
-              const isActive = idx === activeIndex;
-              const copy =
-                t.featured.items[product.id as keyof typeof t.featured.items];
-              return (
-                <button
-                  key={product.id}
-                  type="button"
-                  onMouseEnter={() => setActiveIndex(idx)}
-                  onFocus={() => setActiveIndex(idx)}
-                  onClick={() => {
-                    setActiveIndex(idx);
-                    setSelected(product);
-                  }}
-                  className={`featured-index-row group relative w-full py-4 sm:py-4.5 border-b border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 flex items-center gap-5 text-left transition-colors duration-200 cursor-pointer ${
-                    isActive
-                      ? 'bg-[#ECE5D8]/65 dark:bg-[#1B1816]/85 px-4 -mx-0'
-                      : 'hover:bg-[#ECE5D8]/40 dark:hover:bg-[#1B1816]/50 px-2'
-                  }`}
-                >
-                  {/* Active subtle indicator line */}
-                  <span
-                    className={`absolute left-0 top-0 bottom-0 w-[2px] bg-[#EA5B0C] transition-opacity duration-200 ${
-                      isActive ? 'opacity-100' : 'opacity-0'
-                    }`}
-                    aria-hidden="true"
-                  />
-
-                  <span
-                    className={`font-geo text-[11px] tracking-[0.2em] tabular-nums shrink-0 transition-colors ${
+          <div className="lg:col-span-6 xl:col-span-6">
+            <div className="border-t border-[#1A1A1A]/14 dark:border-[#F4EFE5]/14">
+              {visibleProducts.map((product, idx) => {
+                const isActive = idx === activeIndex;
+                const copy =
+                  t.featured.items[product.id as keyof typeof t.featured.items];
+                const isThumbContain = product.imageFit === 'contain';
+                return (
+                  <button
+                    key={product.id}
+                    type="button"
+                    onMouseEnter={() => setActiveIndex(idx)}
+                    onFocus={() => setActiveIndex(idx)}
+                    onClick={() => {
+                      setActiveIndex(idx);
+                      setSelected(product);
+                    }}
+                    className={`group relative w-full py-4 sm:py-4.5 border-b border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 flex items-center gap-5 text-left transition-colors duration-200 cursor-pointer ${
                       isActive
-                        ? 'text-[#EA5B0C]'
-                        : 'text-[#544B43]/75 dark:text-[#C5BAA8]/65'
+                        ? 'bg-[#ECE5D8]/65 dark:bg-[#1B1816]/85 px-4'
+                        : 'hover:bg-[#ECE5D8]/40 dark:hover:bg-[#1B1816]/50 px-2'
                     }`}
                   >
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-
-                  <div
-                    className={`w-20 aspect-[4/3] overflow-hidden bg-[#E3DAC9] dark:bg-[#221F1C] shrink-0 transition-[border-radius] duration-500 ${
-                      THUMB_SHAPES[idx % THUMB_SHAPES.length]
-                    } ${isActive ? 'ring-1 ring-[#EA5B0C]/65 ring-offset-2 ring-offset-[#F4EFE5] dark:ring-offset-[#121110]' : ''}`}
-                  >
-                    <img
-                      src={product.image}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      className={`w-full h-full object-cover transition-transform duration-500 ease-out ${
-                        isActive ? 'scale-[1.06]' : 'group-hover:scale-[1.05]'
+                    {/* Active subtle indicator line */}
+                    <span
+                      className={`absolute left-0 top-0 bottom-0 w-[2px] bg-[#EA5B0C] transition-opacity duration-200 ${
+                        isActive ? 'opacity-100' : 'opacity-0'
                       }`}
+                      aria-hidden="true"
                     />
-                  </div>
 
-                  <div className="min-w-0 flex-1">
-                    <p className="font-geo text-[10px] tracking-[0.24em] uppercase text-[#6B2208] dark:text-[#F2813C]">
-                      {copy ? copy.category : product.category}
-                    </p>
-                    <h3
-                      className={`mt-0.5 font-display text-xl xl:text-[22px] font-normal truncate transition-colors ${
+                    <span
+                      className={`font-geo text-[11px] tracking-[0.2em] tabular-nums shrink-0 transition-colors ${
                         isActive
                           ? 'text-[#EA5B0C]'
-                          : 'text-[#1A1A1A] dark:text-[#F4EFE5] group-hover:text-[#EA5B0C]'
+                          : 'text-[#544B43]/75 dark:text-[#C5BAA8]/65'
                       }`}
                     >
-                      {copy ? copy.name : product.name}
-                    </h3>
-                  </div>
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
 
-                  <ArrowUpRight
-                    className={`w-4 h-4 shrink-0 transition-all duration-300 ${
-                      isActive
-                        ? 'text-[#EA5B0C] translate-x-0.5 -translate-y-0.5'
-                        : 'text-[#1A1A1A]/35 dark:text-[#F4EFE5]/35 group-hover:text-[#EA5B0C]'
-                    }`}
-                    strokeWidth={1.6}
-                  />
-                </button>
-              );
-            })}
+                    <div
+                      className={`w-20 aspect-[4/3] overflow-hidden shrink-0 transition-[border-radius] duration-500 ${
+                        isThumbContain
+                          ? 'bg-[#FFFFFF]'
+                          : 'bg-[#E3DAC9] dark:bg-[#221F1C]'
+                      } ${THUMB_SHAPES[idx % THUMB_SHAPES.length]} ${
+                        isActive
+                          ? 'ring-1 ring-[#EA5B0C]/65 ring-offset-2 ring-offset-[#F4EFE5] dark:ring-offset-[#121110]'
+                          : ''
+                      }`}
+                    >
+                      <img
+                        src={product.image}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        className={`w-full h-full transition-transform duration-500 ease-out ${
+                          isThumbContain ? 'object-contain p-1.5' : 'object-cover'
+                        } ${isActive ? 'scale-[1.06]' : 'group-hover:scale-[1.05]'}`}
+                      />
+                    </div>
+
+                    <div className="min-w-0 flex-1">
+                      <p className="font-geo text-[10px] tracking-[0.24em] uppercase text-[#6B2208] dark:text-[#F2813C]">
+                        {product.modelCode
+                          ? `${product.modelCode} · `
+                          : ''}
+                        {copy ? copy.category : product.category}
+                      </p>
+                      <h3
+                        className={`mt-0.5 font-display text-xl xl:text-[22px] font-normal truncate transition-colors ${
+                          isActive
+                            ? 'text-[#EA5B0C]'
+                            : 'text-[#1A1A1A] dark:text-[#F4EFE5] group-hover:text-[#EA5B0C]'
+                        }`}
+                      >
+                        {copy ? copy.name : product.name}
+                      </h3>
+                    </div>
+
+                    <ArrowUpRight
+                      className={`w-4 h-4 shrink-0 transition-all duration-300 ${
+                        isActive
+                          ? 'text-[#EA5B0C] translate-x-0.5 -translate-y-0.5'
+                          : 'text-[#1A1A1A]/35 dark:text-[#F4EFE5]/35 group-hover:text-[#EA5B0C]'
+                      }`}
+                      strokeWidth={1.6}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Source PDF catalogue link for the active category */}
+            <div className="mt-6 flex items-center justify-between gap-4">
+              <span className="font-geo text-[11px] tracking-[0.14em] text-[#544B43] dark:text-[#C5BAA8]">
+                {activeGroupMeta.note}
+              </span>
+              <a
+                href={activeGroupMeta.cataloguePdf}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 font-geo text-[11px] font-medium tracking-[0.2em] uppercase text-[#6B2208] dark:text-[#F2813C] hover:text-[#EA5B0C] transition-colors whitespace-nowrap shrink-0"
+              >
+                <FileText className="w-3.5 h-3.5" strokeWidth={1.75} />
+                <span>{activeGroupMeta.catalogueLabel}</span>
+                <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+              </a>
+            </div>
           </div>
         </div>
 
         {/* Mobile & Tablet: Compact 2-column editorial grid */}
-        <div className="lg:hidden grid grid-cols-2 gap-x-3.5 gap-y-6 sm:gap-x-6 sm:gap-y-8">
-          {FEATURED_PRODUCTS.map((product, idx) => {
-            const copy =
-              t.featured.items[product.id as keyof typeof t.featured.items];
-            return (
-              <button
-                key={product.id}
-                type="button"
-                onClick={() => {
-                  setActiveIndex(idx);
-                  setSelected(product);
-                }}
-                className="group block w-full text-left cursor-pointer"
-              >
-                <div
-                  className={`relative w-full aspect-[4/3] sm:aspect-[16/11] overflow-hidden bg-[#E3DAC9] dark:bg-[#221F1C] ${
-                    MOBILE_CARD_SHAPES[idx % MOBILE_CARD_SHAPES.length]
-                  }`}
+        <div className="lg:hidden">
+          <div className="grid grid-cols-2 gap-x-3.5 gap-y-6 sm:gap-x-6 sm:gap-y-8">
+            {visibleProducts.map((product, idx) => {
+              const copy =
+                t.featured.items[product.id as keyof typeof t.featured.items];
+              const isCardContain = product.imageFit === 'contain';
+              return (
+                <button
+                  key={product.id}
+                  type="button"
+                  onClick={() => {
+                    setActiveIndex(idx);
+                    setSelected(product);
+                  }}
+                  className="group block w-full text-left cursor-pointer"
                 >
-                  <img
-                    src={product.image}
-                    alt={copy ? copy.alt : product.imageAlt}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                  />
-                </div>
-
-                <div className="mt-2.5 sm:mt-3 flex items-start justify-between gap-2 sm:gap-3 border-t border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 pt-2.5 sm:pt-3">
-                  <div className="min-w-0">
-                    <p className="font-geo text-[9px] sm:text-[10px] tracking-[0.12em] sm:tracking-[0.22em] uppercase text-[#6B2208] dark:text-[#F2813C] line-clamp-1">
-                      <span className="tabular-nums mr-1.5 sm:mr-2 text-[#EA5B0C]">
-                        {String(idx + 1).padStart(2, '0')}
-                      </span>
-                      {copy ? copy.category : product.category}
-                    </p>
-                    <h3 className="mt-1 font-display text-[15px] leading-snug sm:text-lg font-normal text-[#1A1A1A] dark:text-[#F4EFE5] group-hover:text-[#EA5B0C] transition-colors">
-                      {copy ? copy.name : product.name}
-                    </h3>
+                  <div
+                    className={`relative w-full aspect-[4/3] sm:aspect-[16/11] overflow-hidden ${
+                      isCardContain
+                        ? 'bg-[#FFFFFF]'
+                        : 'bg-[#E3DAC9] dark:bg-[#221F1C]'
+                    } ${MOBILE_CARD_SHAPES[idx % MOBILE_CARD_SHAPES.length]}`}
+                  >
+                    <img
+                      src={product.image}
+                      alt={copy ? copy.alt : product.imageAlt}
+                      loading="lazy"
+                      decoding="async"
+                      className={`w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.04] ${
+                        isCardContain ? 'object-contain p-3' : 'object-cover'
+                      }`}
+                    />
                   </div>
-                  <ArrowUpRight
-                    className="w-3.5 h-3.5 sm:w-4 sm:h-4 mt-0.5 sm:mt-1 shrink-0 text-[#1A1A1A]/40 dark:text-[#F4EFE5]/40 group-hover:text-[#EA5B0C]"
-                    strokeWidth={1.6}
-                  />
-                </div>
-              </button>
-            );
-          })}
+
+                  <div className="mt-2.5 sm:mt-3 flex items-start justify-between gap-2 sm:gap-3 border-t border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 pt-2.5 sm:pt-3">
+                    <div className="min-w-0">
+                      <p className="font-geo text-[9px] sm:text-[10px] tracking-[0.12em] sm:tracking-[0.22em] uppercase text-[#6B2208] dark:text-[#F2813C] line-clamp-1">
+                        <span className="tabular-nums mr-1.5 sm:mr-2 text-[#EA5B0C]">
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        {product.modelCode
+                          ? product.modelCode
+                          : copy
+                          ? copy.category
+                          : product.category}
+                      </p>
+                      <h3 className="mt-1 font-display text-[15px] leading-snug sm:text-lg font-normal text-[#1A1A1A] dark:text-[#F4EFE5] group-hover:text-[#EA5B0C] transition-colors">
+                        {copy ? copy.name : product.name}
+                      </h3>
+                    </div>
+                    <ArrowUpRight
+                      className="w-3.5 h-3.5 sm:w-4 sm:h-4 mt-0.5 sm:mt-1 shrink-0 text-[#1A1A1A]/40 dark:text-[#F4EFE5]/40 group-hover:text-[#EA5B0C]"
+                      strokeWidth={1.6}
+                    />
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="mt-8 pt-4 border-t border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 flex items-center justify-between gap-4">
+            <a
+              href={activeGroupMeta.cataloguePdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 font-geo text-[11px] font-medium tracking-[0.18em] uppercase text-[#6B2208] dark:text-[#F2813C] hover:text-[#EA5B0C] transition-colors min-h-[44px]"
+            >
+              <FileText className="w-4 h-4 shrink-0" strokeWidth={1.75} />
+              <span>{activeGroupMeta.catalogueLabel}</span>
+              <ArrowUpRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
+            </a>
+          </div>
         </div>
       </div>
 
@@ -376,6 +483,7 @@ export function FeaturedProducts({
           <div className="relative z-10 flex h-[100dvh] w-full max-w-lg flex-col bg-[#F4EFE5] dark:bg-[#171513] text-[#1A1A1A] dark:text-[#F4EFE5] shadow-2xl overflow-y-auto overscroll-contain">
             <div className="sticky top-0 z-10 flex items-center justify-between px-5 sm:px-8 min-h-[56px] pt-[env(safe-area-inset-top)] bg-[#F4EFE5]/95 dark:bg-[#171513]/95 backdrop-blur-sm border-b border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 shrink-0">
               <span className="font-geo text-[11px] tracking-[0.22em] sm:tracking-[0.26em] uppercase text-[#6B2208] dark:text-[#F2813C] truncate pr-3">
+                {selected.modelCode ? `${selected.modelCode} · ` : ''}
                 {selectedCopy ? selectedCopy.category : selected.category}
               </span>
               <button
@@ -388,11 +496,21 @@ export function FeaturedProducts({
               </button>
             </div>
 
-            <div className="w-full aspect-[16/10] sm:aspect-[4/3] bg-[#E3DAC9] dark:bg-[#221F1C] shrink-0 overflow-hidden rounded-br-[44px] sm:rounded-br-[64px]">
+            <div
+              className={`w-full aspect-[16/10] sm:aspect-[4/3] shrink-0 overflow-hidden rounded-br-[44px] sm:rounded-br-[64px] ${
+                selected.imageFit === 'contain'
+                  ? 'bg-[#FFFFFF]'
+                  : 'bg-[#E3DAC9] dark:bg-[#221F1C]'
+              }`}
+            >
               <img
                 src={selected.image}
                 alt={selectedCopy ? selectedCopy.alt : selected.imageAlt}
-                className="w-full h-full object-cover"
+                className={`w-full h-full ${
+                  selected.imageFit === 'contain'
+                    ? 'object-contain p-5'
+                    : 'object-cover'
+                }`}
               />
             </div>
 
@@ -411,7 +529,18 @@ export function FeaturedProducts({
                   {selectedCopy ? selectedCopy.summary : selected.summary}
                 </p>
 
-                <div className="mt-6 sm:mt-8 border-t border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 pt-4 sm:pt-5">
+                {selected.specs && (
+                  <div className="mt-6 border-t border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 pt-4 sm:pt-5">
+                    <p className="font-geo text-[11px] tracking-[0.22em] sm:tracking-[0.24em] uppercase text-[#6B2208] dark:text-[#F2813C]">
+                      Specifications
+                    </p>
+                    <p className="mt-2 font-geo text-sm text-[#544B43] dark:text-[#C5BAA8]">
+                      {selected.specs}
+                    </p>
+                  </div>
+                )}
+
+                <div className="mt-6 border-t border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 pt-4 sm:pt-5">
                   <p className="font-geo text-[11px] tracking-[0.22em] sm:tracking-[0.24em] uppercase text-[#6B2208] dark:text-[#F2813C]">
                     {t.featured.finishesHeading}
                   </p>

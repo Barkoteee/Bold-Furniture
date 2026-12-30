@@ -10,6 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import { BrandMark } from './BrandMark';
+import { COLLECTION_GROUPS, type CollectionGroup } from '../data/collection';
 import { PHONE_LINES, useLanguage } from '../i18n/LanguageContext';
 
 const EMAIL_ADDRESS = 'Info@boldfurniture.et';
@@ -18,11 +19,12 @@ const DIRECTIONS_URL =
 
 interface FooterProps {
   onNavigate: (sectionId: string) => void;
+  onSelectCollection: (group: CollectionGroup) => void;
 }
 
 type LegalModal = 'privacy' | 'terms' | null;
 
-export function Footer({ onNavigate }: FooterProps) {
+export function Footer({ onNavigate, onSelectCollection }: FooterProps) {
   const { t } = useLanguage();
   const [callMenuOpen, setCallMenuOpen] = useState(false);
   const [legalModal, setLegalModal] = useState<LegalModal>(null);
@@ -174,14 +176,14 @@ export function Footer({ onNavigate }: FooterProps) {
                 {t.footer.shopHeading}
               </h3>
               <ul className="flex flex-col gap-3">
-                {t.footer.shopItems.map((item) => (
-                  <li key={item}>
+                {COLLECTION_GROUPS.map((group) => (
+                  <li key={group.id}>
                     <button
                       type="button"
-                      onClick={() => onNavigate('categories')}
+                      onClick={() => onSelectCollection(group.id)}
                       className="font-geo text-sm text-[#B5ACA0] hover:text-[#EA5B0C] transition-colors duration-150 cursor-pointer text-left py-0.5"
                     >
-                      {item}
+                      {group.label}
                     </button>
                   </li>
                 ))}

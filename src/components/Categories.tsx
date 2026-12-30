@@ -2,12 +2,16 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { CATEGORIES } from '../data/collection';
+import { CATEGORIES, type CollectionGroup } from '../data/collection';
 import { useLanguage } from '../i18n/LanguageContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export function Categories() {
+interface CategoriesProps {
+  onSelectCollection?: (group: CollectionGroup) => void;
+}
+
+export function Categories({ onSelectCollection }: CategoriesProps) {
   const { t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -141,18 +145,32 @@ export function Categories() {
               return (
                 <article
                   key={category.id}
-                  className="group relative flex-none w-[44vw] max-w-[640px] flex flex-col gap-5"
+                  onClick={() => onSelectCollection?.(category.group)}
+                  className="group relative flex-none w-[44vw] max-w-[640px] flex flex-col gap-5 cursor-pointer"
                 >
-                  <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#E3DAC9] dark:bg-[#26221F]">
+                  <div
+                    className={`relative w-full aspect-[16/10] overflow-hidden ${
+                      category.imageFit === 'contain'
+                        ? 'bg-[#FFFFFF]'
+                        : 'bg-[#E3DAC9] dark:bg-[#26221F]'
+                    }`}
+                  >
                     <div className="category-art w-full h-full transition-transform duration-700 ease-out group-hover:scale-[1.04]">
                       <img
                         src={category.image}
                         alt={copy ? copy.alt : category.imageAlt}
                         loading="lazy"
                         decoding="async"
-                        className="w-full h-full object-cover"
+                        className={`w-full h-full ${
+                          category.imageFit === 'contain'
+                            ? 'object-contain p-5'
+                            : 'object-cover'
+                        }`}
                       />
                     </div>
+                    <span className="absolute top-4 left-4 bg-[#121110]/78 backdrop-blur-[2px] px-2.5 py-1 font-geo text-[10px] font-medium tracking-[0.22em] uppercase text-[#F4EFE5]">
+                      {category.group}
+                    </span>
                   </div>
 
                   <div className="flex items-baseline justify-between gap-6 border-t border-[#1A1A1A]/14 dark:border-[#F4EFE5]/14 pt-4">
@@ -160,7 +178,7 @@ export function Categories() {
                       <span className="font-geo text-xs tracking-[0.22em] text-[#EA5B0C] tabular-nums shrink-0">
                         {category.index}
                       </span>
-                      <h3 className="font-display text-2xl xl:text-[28px] font-normal text-[#1A1A1A] dark:text-[#F4EFE5] whitespace-nowrap">
+                      <h3 className="font-display text-2xl xl:text-[28px] font-normal text-[#1A1A1A] dark:text-[#F4EFE5] group-hover:text-[#EA5B0C] transition-colors whitespace-nowrap">
                         {copy ? copy.title : category.title}
                       </h3>
                     </div>
@@ -187,7 +205,7 @@ export function Categories() {
             />
           </div>
           <span className="font-geo text-[11px] tracking-[0.24em] text-[#544B43] dark:text-[#C5BAA8] tabular-nums">
-            05
+            {String(CATEGORIES.length).padStart(2, '0')}
           </span>
         </div>
       </div>
@@ -239,16 +257,30 @@ export function Categories() {
             return (
               <article
                 key={category.id}
-                className="flex-none w-[82vw] max-w-[380px] sm:max-w-none sm:w-[68vw] snap-start flex flex-col gap-3.5 sm:gap-4"
+                onClick={() => onSelectCollection?.(category.group)}
+                className="flex-none w-[82vw] max-w-[380px] sm:max-w-none sm:w-[68vw] snap-start flex flex-col gap-3.5 sm:gap-4 cursor-pointer"
               >
-                <div className="w-full aspect-[4/3] overflow-hidden bg-[#E3DAC9] dark:bg-[#26221F]">
+                <div
+                  className={`relative w-full aspect-[4/3] overflow-hidden ${
+                    category.imageFit === 'contain'
+                      ? 'bg-[#FFFFFF]'
+                      : 'bg-[#E3DAC9] dark:bg-[#26221F]'
+                  }`}
+                >
                   <img
                     src={category.image}
                     alt={copy ? copy.alt : category.imageAlt}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover"
+                    className={`w-full h-full ${
+                      category.imageFit === 'contain'
+                        ? 'object-contain p-3'
+                        : 'object-cover'
+                    }`}
                   />
+                  <span className="absolute top-3 left-3 bg-[#121110]/78 backdrop-blur-[2px] px-2 py-0.5 font-geo text-[9px] font-medium tracking-[0.2em] uppercase text-[#F4EFE5]">
+                    {category.group}
+                  </span>
                 </div>
                 <div className="border-t border-[#1A1A1A]/14 dark:border-[#F4EFE5]/14 pt-3">
                   <div className="flex items-baseline gap-2.5 sm:gap-3">

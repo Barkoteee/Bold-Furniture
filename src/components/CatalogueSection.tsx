@@ -1,5 +1,5 @@
-import { type PointerEvent, useRef, useState } from 'react';
-import { ArrowDownToLine, ExternalLink } from 'lucide-react';
+import { type MouseEvent, type PointerEvent, useRef, useState } from 'react';
+import { ArrowDownToLine, ExternalLink, Loader2 } from 'lucide-react';
 import { BRAND_ASSETS } from '../data/collection';
 import { useLanguage } from '../i18n/LanguageContext';
 
@@ -7,6 +7,38 @@ export function CatalogueSection() {
   const { t } = useLanguage();
   const bookRef = useRef<HTMLDivElement>(null);
   const [tilt, setTilt] = useState({ rx: -4, ry: -10, sheenX: 35, sheenY: 25 });
+  const [downloading, setDownloading] = useState(false);
+
+  const handleDownload = async (e: MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    if (downloading) return;
+    setDownloading(true);
+    try {
+      const response = await fetch(BRAND_ASSETS.cataloguePdf);
+      if (!response.ok) throw new Error('Download failed');
+      const contentType = response.headers.get('content-type') || '';
+      if (!contentType.includes('pdf')) throw new Error('Invalid PDF response');
+      const blob = await response.blob();
+      const blobUrl = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = 'BOLD-Furniture-Catalogue-2027.pdf';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.setTimeout(() => URL.revokeObjectURL(blobUrl), 10_000);
+    } catch {
+      const fallback = document.createElement('a');
+      fallback.href = BRAND_ASSETS.cataloguePdf;
+      fallback.target = '_blank';
+      fallback.rel = 'noopener noreferrer';
+      document.body.appendChild(fallback);
+      fallback.click();
+      document.body.removeChild(fallback);
+    } finally {
+      setDownloading(false);
+    }
+  };
 
   const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === 'touch') return;
@@ -137,10 +169,16 @@ export function CatalogueSection() {
               <a
                 href={BRAND_ASSETS.cataloguePdf}
                 download="BOLD-Furniture-Catalogue-2027.pdf"
+                onClick={handleDownload}
+                aria-busy={downloading}
                 className="group inline-flex w-full sm:w-auto items-center justify-center gap-3 bg-[#1A1A1A] dark:bg-[#EA5B0C] px-6 sm:px-8 py-4 font-geo text-xs font-medium tracking-[0.2em] sm:tracking-[0.22em] uppercase text-[#F4EFE5] transition-colors duration-300 ease-out hover:bg-[#EA5B0C] dark:hover:bg-[#6B2208] whitespace-nowrap min-h-[50px]"
               >
-                <ArrowDownToLine className="w-4 h-4 shrink-0" strokeWidth={1.75} />
-                <span>{t.catalogue.downloadBtn}</span>
+                {downloading ? (
+                  <Loader2 className="w-4 h-4 shrink-0 animate-spin" strokeWidth={1.75} />
+                ) : (
+                  <ArrowDownToLine className="w-4 h-4 shrink-0" strokeWidth={1.75} />
+                )}
+                <span>{downloading ? 'Downloading...' : t.catalogue.downloadBtn}</span>
               </a>
 
               <a

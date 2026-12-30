@@ -25,7 +25,7 @@ export const TRANSLATIONS = {
       mobileAria: 'Mobile navigation',
       mobileDialogAria: 'Mobile navigation menu',
       collection: 'Collection',
-      collectionAria: 'Collection products',
+      collectionAria: 'Collection categories',
       about: 'About',
       showroom: 'Showroom',
       contact: 'Contact',
@@ -71,7 +71,7 @@ export const TRANSLATIONS = {
     },
     categoriesSection: {
       eyebrow: 'The Collection',
-      title: 'Five Rooms of Form',
+      title: 'Eight Rooms of Form',
       scrollHint: 'Scroll to walk through',
       prevAria: 'Previous category',
       nextAria: 'Next category',
@@ -113,7 +113,7 @@ export const TRANSLATIONS = {
       closeDrawerAria: 'Close detail view',
       finishesHeading: 'Finishes & Availability',
       finishesBody:
-        'Available to view in person at the BOLD showroom or in the Catalogue 2027 edition.',
+        'Available to view in person at the BOLD showroom or in our downloadable product catalogues.',
       inquireBtn: 'Visit Showroom to Inquire',
       items: {
         'bella-executive-suite': {

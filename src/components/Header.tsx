@@ -8,14 +8,18 @@ import {
 } from 'react';
 import { ChevronDown, Menu, Moon, Phone, Sun, X } from 'lucide-react';
 import { BrandMark } from './BrandMark';
-import { FEATURED_PRODUCTS } from '../data/collection';
+import {
+  COLLECTION_GROUPS,
+  FEATURED_PRODUCTS,
+  type CollectionGroup,
+} from '../data/collection';
 import { PHONE_LINES, useLanguage } from '../i18n/LanguageContext';
 
 interface HeaderProps {
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
   onNavigate: (sectionId: string) => void;
-  onSelectProduct: (productId: string) => void;
+  onSelectCollection: (group: CollectionGroup) => void;
 }
 
 type NavKey = 'collection' | 'about' | 'showroom' | 'contact';
@@ -24,7 +28,7 @@ export function Header({
   theme,
   onToggleTheme,
   onNavigate,
-  onSelectProduct,
+  onSelectCollection,
 }: HeaderProps) {
   const { t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
@@ -201,17 +205,17 @@ export function Header({
     [onNavigate]
   );
 
-  const handleProductSelect = useCallback(
-    (event: ReactMouseEvent<HTMLAnchorElement>, productId: string) => {
+  const handleCollectionSelect = useCallback(
+    (event: ReactMouseEvent<HTMLAnchorElement>, group: CollectionGroup) => {
       event.preventDefault();
       manualContactRef.current = false;
       setActiveNav('collection');
       setDropdownOpen(false);
       setCallOpen(false);
       setMobileOpen(false);
-      onSelectProduct(productId);
+      onSelectCollection(group);
     },
-    [onSelectProduct]
+    [onSelectCollection]
   );
 
   const handleDropdownMouseEnter = () => {
@@ -244,7 +248,7 @@ export function Header({
     event: ReactKeyboardEvent<HTMLAnchorElement>,
     index: number
   ) => {
-    const count = FEATURED_PRODUCTS.length;
+    const count = COLLECTION_GROUPS.length;
     if (event.key === 'ArrowDown') {
       event.preventDefault();
       dropdownItemsRef.current[(index + 1) % count]?.focus();
@@ -354,39 +358,42 @@ export function Header({
                 role="menu"
                 aria-label={t.nav.collectionAria}
                 data-open={dropdownOpen}
-                className="bold-nav-dropdown absolute left-0 top-full pt-3 min-w-[300px]"
+                className="bold-nav-dropdown absolute left-0 top-full pt-3 min-w-[320px]"
               >
                 <div className="border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 bg-[#F4EFE5] dark:bg-[#141210] shadow-xl py-2 divide-y divide-[#1A1A1A]/8 dark:divide-[#F4EFE5]/8">
-                  {FEATURED_PRODUCTS.map((product, idx) => {
-                    const localized =
-                      t.featured.items[
-                        product.id as keyof typeof t.featured.items
-                      ];
+                  {COLLECTION_GROUPS.map((group, idx) => {
+                    const count = FEATURED_PRODUCTS.filter(
+                      (p) => p.group === group.id
+                    ).length;
                     return (
                       <a
-                        key={product.id}
+                        key={group.id}
                         ref={(el) => {
                           dropdownItemsRef.current[idx] = el;
                         }}
-                        href={`#featured-${product.id}`}
+                        href={`#featured-${group.id}`}
                         role="menuitem"
                         tabIndex={dropdownOpen ? 0 : -1}
-                        onClick={(e) => handleProductSelect(e, product.id)}
+                        onClick={(e) => handleCollectionSelect(e, group.id)}
                         onKeyDown={(e) => handleDropdownItemKeyDown(e, idx)}
-                        className="bold-nav-focus group flex items-center justify-between gap-4 px-5 py-3 min-h-[44px] text-[#1A1A1A] dark:text-[#F4EFE5] hover:bg-[#ECE5D8] dark:hover:bg-[#1E1A17] hover:text-[#EA5B0C] dark:hover:text-[#EA5B0C] transition-colors duration-150"
+                        className="bold-nav-focus group flex items-center justify-between gap-4 px-5 py-3.5 min-h-[52px] text-[#1A1A1A] dark:text-[#F4EFE5] hover:bg-[#ECE5D8] dark:hover:bg-[#1E1A17] hover:text-[#EA5B0C] dark:hover:text-[#EA5B0C] transition-colors duration-150"
                       >
-                        <span className="flex items-baseline gap-3 min-w-0">
-                          <span className="font-geo text-[10px] tracking-[0.18em] text-[#EA5B0C] tabular-nums shrink-0">
-                            {String(idx + 1).padStart(2, '0')}
+                        <span className="flex items-start gap-3 min-w-0">
+                          <span className="font-geo text-[10px] tracking-[0.18em] text-[#EA5B0C] tabular-nums shrink-0 mt-1">
+                            {group.index}
                           </span>
-                          <span className="font-geo text-[12px] font-medium tracking-[0.04em] truncate">
-                            {localized ? localized.name : product.name}
+                          <span className="flex flex-col min-w-0">
+                            <span className="font-geo text-[13px] font-medium tracking-[0.06em] uppercase leading-tight">
+                              {group.label}
+                            </span>
+                            <span className="mt-0.5 font-geo text-[11px] font-normal text-[#544B43] dark:text-[#C5BAA8] leading-snug line-clamp-1">
+                              {group.note}
+                            </span>
                           </span>
                         </span>
-                        <span
-                          className="h-[1px] w-0 bg-[#EA5B0C] transition-all duration-200 group-hover:w-3 shrink-0"
-                          aria-hidden="true"
-                        />
+                        <span className="font-geo text-[10px] tracking-[0.16em] text-[#544B43]/80 dark:text-[#C5BAA8]/80 tabular-nums shrink-0 group-hover:text-[#EA5B0C] transition-colors">
+                          {String(count).padStart(2, '0')}
+                        </span>
                       </a>
                     );
                   })}
@@ -595,22 +602,28 @@ export function Header({
                   id="mobile-collection-sublinks"
                   className="mt-1 mb-3 pl-4 border-l border-[#EA5B0C]/60 flex flex-col"
                 >
-                  {FEATURED_PRODUCTS.map((product, idx) => {
-                    const localized =
-                      t.featured.items[
-                        product.id as keyof typeof t.featured.items
-                      ];
+                  {COLLECTION_GROUPS.map((group) => {
+                    const count = FEATURED_PRODUCTS.filter(
+                      (p) => p.group === group.id
+                    ).length;
                     return (
-                      <li key={product.id}>
+                      <li key={group.id}>
                         <a
-                          href={`#featured-${product.id}`}
-                          onClick={(e) => handleProductSelect(e, product.id)}
-                          className="bold-nav-focus flex min-h-[44px] items-center gap-3 font-geo text-sm tracking-[0.04em] text-[#F4EFE5]/88 hover:text-[#EA5B0C] transition-colors duration-150"
+                          href={`#featured-${group.id}`}
+                          onClick={(e) => handleCollectionSelect(e, group.id)}
+                          className="bold-nav-focus flex min-h-[48px] items-center justify-between gap-3 py-2 font-geo text-sm tracking-[0.06em] text-[#F4EFE5]/90 hover:text-[#EA5B0C] transition-colors duration-150"
                         >
-                          <span className="text-[11px] text-[#EA5B0C] tabular-nums shrink-0">
-                            {String(idx + 1).padStart(2, '0')}
+                          <span className="flex items-baseline gap-3">
+                            <span className="text-[11px] text-[#EA5B0C] tabular-nums shrink-0">
+                              {group.index}
+                            </span>
+                            <span className="uppercase tracking-[0.12em] font-medium">
+                              {group.label}
+                            </span>
                           </span>
-                          <span>{localized ? localized.name : product.name}</span>
+                          <span className="text-[11px] text-[#F4EFE5]/50 tabular-nums shrink-0">
+                            {String(count).padStart(2, '0')}
+                          </span>
                         </a>
                       </li>
                     );

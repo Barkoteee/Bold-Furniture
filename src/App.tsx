@@ -18,6 +18,7 @@ import { CatalogueSection } from './components/CatalogueSection';
 import { ShowroomSection } from './components/ShowroomSection';
 import { Footer } from './components/Footer';
 import { LanguageProvider } from './i18n/LanguageContext';
+import type { CollectionGroup } from './data/collection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -28,10 +29,8 @@ const THEME_STORAGE_KEY = 'bold_furniture_theme';
 export default function App() {
   const [loaderDone, setLoaderDone] = useState(false);
   const [gmpQuotaExceeded, setGmpQuotaExceeded] = useState(false);
-  const [selectedProductRequest, setSelectedProductRequest] = useState<{
-    id: string;
-    nonce: number;
-  } | null>(null);
+  const [activeCollection, setActiveCollection] =
+    useState<CollectionGroup>('office');
   const [theme, setTheme] = useState<Theme>(() => {
     if (typeof window === 'undefined') return 'light';
     const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
@@ -98,21 +97,33 @@ export default function App() {
     };
   }, []);
 
-  const handleNavigate = useCallback((sectionId: string) => {
-    const target = document.getElementById(sectionId);
-    if (!target) return;
+  const handleNavigate = useCallback(
+    (sectionId: string, options?: { immediate?: boolean }) => {
+      const target = document.getElementById(sectionId);
+      if (!target) return;
 
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: 0, duration: 1.15 });
-    } else {
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, []);
+      const immediate = options?.immediate ?? false;
 
-  const handleSelectProduct = useCallback(
-    (productId: string) => {
-      setSelectedProductRequest({ id: productId, nonce: Date.now() });
-      handleNavigate('featured');
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(target, {
+          offset: 0,
+          duration: immediate ? 0 : 1.15,
+          immediate,
+        });
+        if (immediate) {
+          ScrollTrigger.update();
+        }
+      } else {
+        target.scrollIntoView({ behavior: immediate ? 'auto' : 'smooth' });
+      }
+    },
+    []
+  );
+
+  const handleSelectCollection = useCallback(
+    (group: CollectionGroup) => {
+      setActiveCollection(group);
+      handleNavigate('featured', { immediate: true });
     },
     [handleNavigate]
   );
@@ -141,7 +152,7 @@ export default function App() {
           theme={theme}
           onToggleTheme={handleToggleTheme}
           onNavigate={handleNavigate}
-          onSelectProduct={handleSelectProduct}
+          onSelectCollection={handleSelectCollection}
         />
 
         <main>
@@ -150,17 +161,21 @@ export default function App() {
             onExplore={() => handleNavigate('categories')}
           />
           <Statement />
-          <Categories />
+          <Categories onSelectCollection={handleSelectCollection} />
           <FeaturedProducts
             onInquire={() => handleNavigate('showroom')}
-            selectedProductRequest={selectedProductRequest}
+            activeGroup={activeCollection}
+            onGroupChange={setActiveCollection}
           />
         <CraftSection />
         <CatalogueSection />
         <ShowroomSection theme={theme} />
       </main>
 
-        <Footer onNavigate={handleNavigate} />
+        <Footer
+          onNavigate={handleNavigate}
+          onSelectCollection={handleSelectCollection}
+        />
       </div>
     </LanguageProvider>
   );
