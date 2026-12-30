@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { BRAND_ASSETS } from '../data/collection';
 import { HeroChair3D, type HeroChairController } from './HeroChair3D';
+import { Grainient } from './Grainient';
 import { useLanguage } from '../i18n/LanguageContext';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -156,22 +157,27 @@ export function Hero({ ready, onExplore }: HeroProps) {
       ref={sectionRef}
       className="relative h-[100svh] min-h-[580px] sm:min-h-[640px] w-full overflow-hidden bg-[#0E0B09] dark:bg-[#090706] text-[#F4EFE5] flex flex-col justify-between"
     >
-      {/* Rich black -> deep rust -> bold orange gradient canvas */}
+      {/* Animated silky Grainient backdrop (preserving chair & spotlight parallax) */}
       <div
         ref={bgRef}
         className="pointer-events-none absolute inset-0 scale-[1.04] will-change-transform"
+        style={{
+          background:
+            'linear-gradient(124deg, #090807 0%, #16100C 32%, #4E1805 64%, #B54008 88%, #EA5B0C 114%)',
+        }}
         aria-hidden="true"
       >
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(124deg, #090807 0%, #16100C 32%, #4E1805 64%, #B54008 88%, #EA5B0C 114%)',
-          }}
+        <Grainient
+          colors={['#120f17', '#2a0f0a', '#9a3412', '#f97316', '#fed7aa']}
+          angle={176}
+          flow={0.8}
+          silk={0.35}
+          grainAmount={0.08}
+          stir={2}
         />
         <div
           ref={glowRef}
-          className="absolute inset-0 transition-none"
+          className="absolute inset-0 transition-none opacity-45 mix-blend-soft-light"
           style={{
             background:
               'radial-gradient(ellipse 52% 62% at 76% 49%, rgba(234, 91, 12, 0.46) 0%, rgba(107, 34, 8, 0.18) 46%, transparent 76%)',

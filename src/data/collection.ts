@@ -62,8 +62,16 @@ export const COLLECTION_GROUPS: CollectionGroupMeta[] = [
     catalogueLabel: 'Sofa Series PDF',
   },
   {
-    id: 'school',
+    id: 'home',
     index: '03',
+    label: 'Home',
+    note: 'Whole-house kitchens, closets, bedrooms & living spaces',
+    cataloguePdf: '/assets/aistudio/OPPEINWholeHouseCustomizationCatalog_c2bf27e0.pdf',
+    catalogueLabel: 'Whole-House Catalog PDF',
+  },
+  {
+    id: 'school',
+    index: '04',
     label: 'School',
     note: 'Student desks, lecture rows & folding seminar tables',
     cataloguePdf: '/assets/aistudio/1.2._Student_Desk___Chair__MIGE__659a2ee1.pdf',
@@ -71,19 +79,11 @@ export const COLLECTION_GROUPS: CollectionGroupMeta[] = [
   },
   {
     id: 'lab',
-    index: '04',
+    index: '05',
     label: 'Lab',
     note: 'Modular lab benches, fume hoods & biosafety cabinets',
     cataloguePdf: '/assets/aistudio/E-catalog-2019-Eng_v1.1_7663d470.pdf',
     catalogueLabel: 'Lab Furniture E-Catalog PDF',
-  },
-  {
-    id: 'home',
-    index: '05',
-    label: 'Home',
-    note: 'Whole-house kitchens, closets, bedrooms & living spaces',
-    cataloguePdf: '/assets/aistudio/OPPEINWholeHouseCustomizationCatalog_c2bf27e0.pdf',
-    catalogueLabel: 'Whole-House Catalog PDF',
   },
 ];
 
@@ -107,9 +107,18 @@ export const CATEGORIES: CategoryItem[] = [
     imageAlt: 'Architectural public lobby furnished with high-back grey and red acoustic seating booths and modular ottomans',
   },
   {
+    id: 'home-living-space',
+    group: 'home',
+    index: '03',
+    title: 'Whole-House Living',
+    note: 'Tailored cabinetry, kitchens, closets & warm residential suites.',
+    image: '/assets/home/home_living_sylva.webp',
+    imageAlt: 'Dark coffee woodgrain living room wall cabinetry with recessed fireplace, warm backlit shelving, and terracotta lounge chair',
+  },
+  {
     id: 'school-training-desks',
     group: 'school',
-    index: '03',
+    index: '04',
     title: 'Modular Training Desks',
     note: 'Oak-topped lecture rows with lockable caster frames.',
     image: '/assets/school/school_mxx_026.webp',
@@ -118,20 +127,11 @@ export const CATEGORIES: CategoryItem[] = [
   {
     id: 'lab-island-bench',
     group: 'lab',
-    index: '04',
+    index: '05',
     title: 'Modular Island Lab Bench',
     note: 'Height-adjustable research bench with utility spine.',
     image: '/assets/aistudio/image_35ff5e26.png',
     imageAlt: 'Modular white laboratory island bench with overhead reagent shelves, integrated sink, and mobile drawer units',
-  },
-  {
-    id: 'home-living-space',
-    group: 'home',
-    index: '05',
-    title: 'Whole-House Living',
-    note: 'Tailored cabinetry, kitchens, closets & warm residential suites.',
-    image: '/assets/home/home_living_sylva.webp',
-    imageAlt: 'Dark coffee woodgrain living room wall cabinetry with recessed fireplace, warm backlit shelving, and terracotta lounge chair',
   },
 ];
 
