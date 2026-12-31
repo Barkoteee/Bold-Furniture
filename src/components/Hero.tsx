@@ -5,6 +5,7 @@ import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { BRAND_ASSETS } from '../data/collection';
 import { HeroChair3D, type HeroChairController } from './HeroChair3D';
 import { Grainient } from './Grainient';
+import { useLanguage } from '../i18n/LanguageContext';
 import { useSiteStore } from '../store/siteStore';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -22,14 +23,34 @@ function bandOpacity(progress: number, fadeInStart: number, fullStart: number, f
 }
 
 export function Hero({ ready, onExplore }: HeroProps) {
+  const { lang, t } = useLanguage();
   const { data } = useSiteStore();
-  const heroCopy = data.settings.hero;
+  const bilingual = data.settings.bilingual;
+  const heroCopy =
+    lang === 'am'
+      ? {
+          verticalTagline: t.hero.verticalTagline,
+          beat1Eyebrow: bilingual.amHeroEyebrow?.trim() || t.hero.beat1Eyebrow,
+          beat1Line1: bilingual.amHeroLine1?.trim() || t.hero.beat1Line1,
+          beat1Line2: bilingual.amHeroLine2?.trim() || t.hero.beat1Line2,
+          beat1Desc: bilingual.amHeroDesc?.trim() || t.hero.beat1Desc,
+          exploreBtn: t.hero.exploreBtn,
+          catalogueBtn: t.hero.catalogueBtn,
+          beat2Eyebrow: t.hero.beat2Eyebrow,
+          beat2Title: t.hero.beat2Title,
+          beat2Desc: t.hero.beat2Desc,
+          beat3Eyebrow: t.hero.beat3Eyebrow,
+          beat3Title: t.hero.beat3Title,
+          beat3Desc: t.hero.beat3Desc,
+        }
+      : data.settings.hero;
   const sectionRef = useRef<HTMLElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
   const beat1Ref = useRef<HTMLDivElement>(null);
   const beat2Ref = useRef<HTMLDivElement>(null);
   const beat3Ref = useRef<HTMLDivElement>(null);
+  const scrollCueRef = useRef<HTMLDivElement>(null);
   const chairControllerRef = useRef<HeroChairController | null>(null);
 
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -131,6 +152,11 @@ export function Hero({ ready, onExplore }: HeroProps) {
           beat3Ref.current.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
           beat3Ref.current.style.pointerEvents = o > 0.35 ? 'auto' : 'none';
         }
+
+        if (scrollCueRef.current) {
+          const cueOpacity = Math.max(0, 1 - p * 8);
+          scrollCueRef.current.style.opacity = cueOpacity.toFixed(3);
+        }
       };
 
       const st = ScrollTrigger.create({
@@ -156,7 +182,7 @@ export function Hero({ ready, onExplore }: HeroProps) {
     <section
       id="hero"
       ref={sectionRef}
-      className="relative h-[100svh] min-h-[580px] sm:min-h-[640px] w-full overflow-hidden bg-[#0E0B09] dark:bg-[#090706] text-[#F4EFE5] flex flex-col justify-between"
+      className="relative h-[100svh] min-h-[540px] sm:min-h-[640px] w-full overflow-hidden bg-[#0E0B09] dark:bg-[#090706] text-[#F4EFE5] flex flex-col justify-between"
     >
       {/* Animated silky Grainient backdrop (preserving chair & spotlight parallax) */}
       <div
@@ -231,10 +257,10 @@ export function Hero({ ready, onExplore }: HeroProps) {
 
       {/* Mobile-only lower gradient scrim for razor-crisp contrast under the 3D chair */}
       <div
-        className="pointer-events-none lg:hidden absolute inset-x-0 bottom-0 h-[56%] z-[13]"
+        className="pointer-events-none lg:hidden absolute inset-x-0 bottom-0 h-[64%] z-[13]"
         style={{
           background:
-            'linear-gradient(180deg, transparent 0%, rgba(9, 8, 7, 0.56) 44%, rgba(9, 8, 7, 0.88) 100%)',
+            'linear-gradient(180deg, transparent 0%, rgba(9, 8, 7, 0.62) 42%, rgba(9, 8, 7, 0.92) 100%)',
         }}
         aria-hidden="true"
       />
@@ -255,13 +281,13 @@ export function Hero({ ready, onExplore }: HeroProps) {
       </div>
 
       {/* Main 3-beat scroll stage copy (zero backdrop-blur over WebGL canvas) */}
-      <div className="relative z-20 flex-1 w-full px-5 sm:px-8 lg:px-12 xl:pl-24 xl:pr-14 pt-20 sm:pt-24 pb-7 sm:pb-8 lg:pb-6 flex items-end lg:items-center">
+      <div className="relative z-20 flex-1 w-full px-4 sm:px-8 lg:px-12 xl:pl-24 xl:pr-14 pt-16 sm:pt-24 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-8 lg:pb-6 flex items-end lg:items-center">
         {/* BEAT 1: Headline LEFT, 3D Chair RIGHT */}
         <div
           ref={beat1Ref}
-          className="w-full max-w-3xl will-change-transform pb-2 sm:pb-6 lg:pb-0 text-center lg:text-left mx-auto lg:mx-0"
+          className="w-full max-w-3xl will-change-transform pb-1 sm:pb-6 lg:pb-0 text-center lg:text-left mx-auto lg:mx-0"
         >
-          <div className="overflow-hidden mb-3 sm:mb-5 lg:mb-6">
+          <div className="overflow-hidden mb-2.5 sm:mb-5 lg:mb-6">
             <p className="hero-line-inner hero-eyebrow font-geo text-[11px] sm:text-sm font-medium tracking-[0.26em] sm:tracking-[0.36em] lg:tracking-[0.42em] uppercase text-[#F4EFE5]/88">
               {heroCopy.beat1Eyebrow}
             </p>
@@ -269,49 +295,63 @@ export function Hero({ ready, onExplore }: HeroProps) {
 
           <h1 className="font-hero font-black leading-[0.94] sm:leading-[0.9] tracking-[-0.03em] text-[#F4EFE5]">
             <span className="block overflow-hidden pb-0.5 sm:pb-1">
-              <span className="hero-line-inner block text-[clamp(2.45rem,8.2vw,7.2rem)]">
+              <span className="hero-line-inner block text-[clamp(2.25rem,8.4vw,7.2rem)]">
                 {heroCopy.beat1Line1}
               </span>
             </span>
             <span className="block overflow-hidden pb-0.5 sm:pb-1">
-              <span className="hero-line-inner block text-[clamp(2.45rem,8.2vw,7.2rem)]">
+              <span className="hero-line-inner block text-[clamp(2.25rem,8.4vw,7.2rem)]">
                 {heroCopy.beat1Line2}
               </span>
             </span>
           </h1>
 
-          <p className="hero-fade hero-body-copy mt-4 sm:mt-7 max-w-md lg:max-w-lg mx-auto lg:mx-0 font-geo text-[14px] sm:text-lg leading-relaxed text-[#F4EFE5]/84">
+          <p className="hero-fade hero-body-copy mt-3.5 sm:mt-7 max-w-[330px] sm:max-w-md lg:max-w-lg mx-auto lg:mx-0 font-geo text-[14px] sm:text-lg leading-relaxed text-[#F4EFE5]/86">
             {heroCopy.beat1Desc}
           </p>
 
-          <div className="mt-6 sm:mt-8 lg:mt-10 flex flex-nowrap sm:flex-wrap items-center justify-center lg:justify-start gap-2.5 min-[400px]:gap-4 sm:gap-6">
+          <div className="mt-5 sm:mt-8 lg:mt-10 flex flex-col min-[380px]:flex-row flex-wrap items-center justify-center lg:justify-start gap-2.5 min-[380px]:gap-4 sm:gap-6">
             <button
               type="button"
               onClick={onExplore}
-              className="hero-fade group inline-flex items-center justify-center gap-1.5 min-[400px]:gap-2 sm:gap-3 bg-[#EA5B0C] px-2.5 min-[400px]:px-4 sm:px-8 py-2.5 sm:py-4 font-geo text-[8.5px] min-[375px]:text-[9.5px] min-[400px]:text-[10px] sm:text-[13px] font-medium tracking-[0.06em] min-[400px]:tracking-[0.12em] sm:tracking-[0.22em] uppercase text-[#F4EFE5] transition-colors duration-300 ease-out hover:bg-[#6B2208] cursor-pointer whitespace-nowrap shrink-0 min-h-[38px] min-[400px]:min-h-[42px] sm:min-h-[52px]"
+              className="hero-fade group inline-flex w-full min-[380px]:w-auto max-w-[290px] min-[380px]:max-w-none items-center justify-center gap-2 sm:gap-3 bg-[#EA5B0C] px-5 sm:px-8 py-3 sm:py-4 font-geo text-[11px] sm:text-[13px] font-semibold sm:font-medium tracking-[0.14em] sm:tracking-[0.22em] uppercase text-[#F4EFE5] transition-colors duration-300 ease-out hover:bg-[#6B2208] active:bg-[#6B2208] cursor-pointer whitespace-nowrap shrink-0 min-h-[46px] sm:min-h-[52px]"
             >
               <span>{heroCopy.exploreBtn}</span>
               <ArrowDownRight
-                className="w-3 h-3 min-[400px]:w-3.5 min-[400px]:h-3.5 sm:w-4 sm:h-4 shrink-0 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:translate-y-0.5"
                 strokeWidth={1.75}
               />
             </button>
 
             <a
               href="#catalogue"
-              className="hero-fade inline-flex items-center gap-1 min-[400px]:gap-1.5 sm:gap-2 py-1.5 sm:py-2 font-geo text-[8.5px] min-[375px]:text-[9.5px] min-[400px]:text-[10px] sm:text-[13px] font-medium tracking-[0.06em] min-[400px]:tracking-[0.12em] sm:tracking-[0.2em] uppercase text-[#F4EFE5]/88 border-b border-[#F4EFE5]/35 hover:border-[#EA5B0C] hover:text-[#F4EFE5] transition-colors whitespace-nowrap shrink-0 min-h-[36px] sm:min-h-[44px]"
+              className="hero-fade inline-flex items-center justify-center gap-1.5 sm:gap-2 py-2 px-1 font-geo text-[11px] sm:text-[13px] font-medium tracking-[0.14em] sm:tracking-[0.2em] uppercase text-[#F4EFE5]/90 border-b border-[#F4EFE5]/38 hover:border-[#EA5B0C] hover:text-[#F4EFE5] transition-colors whitespace-nowrap shrink-0 min-h-[44px]"
             >
               <span>{heroCopy.catalogueBtn}</span>
-              <ArrowUpRight className="w-3 h-3 min-[400px]:w-3.5 min-[400px]:h-3.5 sm:w-4 sm:h-4 shrink-0" strokeWidth={1.75} />
+              <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" strokeWidth={1.75} />
             </a>
           </div>
+
+          {/* Minimal animated mobile scroll hint inviting users to rotate the 3D chair */}
+          {!reducedMotion && (
+            <div
+              ref={scrollCueRef}
+              className="hero-fade lg:hidden mt-4 flex flex-col items-center gap-1.5 pointer-events-none select-none"
+              aria-hidden="true"
+            >
+              <span className="font-geo text-[10px] tracking-[0.3em] uppercase text-[#F4EFE5]/58">
+                Scroll
+              </span>
+              <span className="bold-scroll-cue block h-4 w-[1px] bg-gradient-to-b from-[#EA5B0C] to-transparent" />
+            </div>
+          )}
         </div>
 
         {/* BEAT 2: Sculpted back view — Chair CENTER, poised framing text */}
         {!reducedMotion && (
           <div
             ref={beat2Ref}
-            className="absolute inset-x-0 bottom-7 sm:bottom-8 lg:inset-x-12 xl:left-24 xl:right-14 lg:top-1/2 lg:bottom-auto lg:-translate-y-1/2 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 sm:gap-5 px-5 sm:px-8 lg:px-0 opacity-0 pointer-events-none will-change-transform"
+            className="absolute inset-x-0 bottom-[max(1.75rem,env(safe-area-inset-bottom))] sm:bottom-8 lg:inset-x-12 xl:left-24 xl:right-14 lg:top-1/2 lg:bottom-auto lg:-translate-y-1/2 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 sm:gap-5 px-5 sm:px-8 lg:px-0 opacity-0 pointer-events-none will-change-transform"
           >
             <div className="max-w-sm text-center lg:text-left mx-auto lg:mx-0">
               <p className="hero-eyebrow font-geo text-[11px] sm:text-xs font-medium tracking-[0.24em] sm:tracking-[0.36em] uppercase text-[#F2813C] mb-2 sm:mb-3">
@@ -334,7 +374,7 @@ export function Hero({ ready, onExplore }: HeroProps) {
         {!reducedMotion && (
           <div
             ref={beat3Ref}
-            className="absolute inset-x-0 bottom-7 sm:bottom-8 lg:bottom-auto lg:left-auto lg:right-12 xl:right-16 lg:top-1/2 lg:-translate-y-1/2 w-full max-w-2xl px-5 sm:px-8 lg:px-0 text-center lg:text-right mx-auto opacity-0 pointer-events-none will-change-transform"
+            className="absolute inset-x-0 bottom-[max(1.75rem,env(safe-area-inset-bottom))] sm:bottom-8 lg:bottom-auto lg:left-auto lg:right-12 xl:right-16 lg:top-1/2 lg:-translate-y-1/2 w-full max-w-2xl px-5 sm:px-8 lg:px-0 text-center lg:text-right mx-auto opacity-0 pointer-events-none will-change-transform"
           >
             <p className="hero-eyebrow font-geo text-[11px] sm:text-xs font-medium tracking-[0.24em] sm:tracking-[0.38em] uppercase text-[#F2813C] mb-2.5 sm:mb-4">
               {heroCopy.beat3Eyebrow}

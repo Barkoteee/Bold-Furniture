@@ -27,9 +27,11 @@ export function Header({
   onNavigate,
   onSelectCollection,
 }: HeaderProps) {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const { visibleCategories, visibleProducts, data } = useSiteStore();
   const phoneLines = data.settings.phoneLines;
+  const getCatLabel = (cat: { label: string; labelAm?: string }) =>
+    lang === 'am' && cat.labelAm?.trim() ? cat.labelAm : cat.label;
   const [scrolled, setScrolled] = useState(false);
   const [activeNav, setActiveNav] = useState<NavKey | null>(null);
 
@@ -293,7 +295,7 @@ export function Header({
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ease-out ${
+        className={`fixed top-0 inset-x-0 z-50 pt-[env(safe-area-inset-top)] transition-[background-color,border-color,backdrop-filter] duration-300 ease-out ${
           scrolled
             ? 'bg-[#F4EFE5]/95 dark:bg-[#121110]/90 backdrop-blur-md border-b border-[#1A1A1A]/15 dark:border-[#F4EFE5]/14 text-[#1A1A1A] dark:text-[#F4EFE5]'
             : 'bg-transparent border-b border-transparent text-[#F4EFE5]'
@@ -383,7 +385,7 @@ export function Header({
                           </span>
                           <span className="flex flex-col min-w-0">
                             <span className="font-geo text-[13px] font-medium tracking-[0.06em] uppercase leading-tight">
-                              {group.label}
+                              {getCatLabel(group)}
                             </span>
                             <span className="mt-0.5 font-geo text-[11px] font-normal text-[#544B43] dark:text-[#C5BAA8] leading-snug line-clamp-1">
                               {group.note}
@@ -416,7 +418,7 @@ export function Header({
           </nav>
 
           {/* 3. Right Side Controls (>= 900px) — Theme toggle, Call us (2-number chooser) */}
-          <div className="hidden min-[900px]:flex items-center gap-2.5 xl:gap-3 shrink-0">
+          <div className="hidden min-[900px]:flex items-center gap-2 xl:gap-2.5 shrink-0">
             {/* Subtle theme toggle */}
             <button
               type="button"
@@ -507,20 +509,41 @@ export function Header({
             </div>
           </div>
 
-          {/* Mobile Hamburger Trigger (< 900px) */}
-          <button
-            ref={hamburgerRef}
-            type="button"
-            aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-nav-overlay"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className={`bold-nav-focus min-[900px]:hidden inline-flex h-11 w-11 items-center justify-center cursor-pointer transition-colors duration-200 shrink-0 ${
-              scrolled ? 'text-[#1A1A1A] dark:text-[#F4EFE5]' : 'text-[#F4EFE5]'
-            }`}
-          >
-            <Menu className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" />
-          </button>
+          {/* Mobile Right Controls (< 900px) */}
+          <div className="min-[900px]:hidden flex items-center gap-0.5 shrink-0">
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={
+                theme === 'dark' ? t.nav.switchToLight : t.nav.switchToDark
+              }
+              className={`bold-nav-focus inline-flex h-11 w-11 items-center justify-center cursor-pointer transition-colors duration-200 active:scale-95 ${
+                scrolled
+                  ? 'text-[#1A1A1A] dark:text-[#F4EFE5] hover:text-[#EA5B0C]'
+                  : 'text-[#F4EFE5] hover:text-[#EA5B0C]'
+              }`}
+            >
+              {theme === 'dark' ? (
+                <Sun className="w-[18px] h-[18px]" strokeWidth={1.75} aria-hidden="true" />
+              ) : (
+                <Moon className="w-[18px] h-[18px]" strokeWidth={1.75} aria-hidden="true" />
+              )}
+            </button>
+
+            <button
+              ref={hamburgerRef}
+              type="button"
+              aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-nav-overlay"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              className={`bold-nav-focus inline-flex h-11 w-11 items-center justify-center cursor-pointer transition-colors duration-200 active:scale-95 shrink-0 ${
+                scrolled ? 'text-[#1A1A1A] dark:text-[#F4EFE5]' : 'text-[#F4EFE5]'
+              }`}
+            >
+              <Menu className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </header>
 
@@ -531,7 +554,7 @@ export function Header({
         aria-modal="true"
         aria-label={t.nav.mobileDialogAria}
         hidden={!mobileOpen}
-        className={`bold-nav-overlay fixed inset-0 z-[60] text-[#F4EFE5] min-[900px]:hidden ${
+        className={`bold-nav-overlay bold-overlay-in fixed inset-0 z-[60] text-[#F4EFE5] min-[900px]:hidden ${
           mobileOpen ? 'flex flex-col' : 'hidden'
         }`}
       >
@@ -566,7 +589,7 @@ export function Header({
         {/* Overlay Body */}
         <nav
           aria-label={t.nav.mobileAria}
-          className="flex-1 overflow-y-auto px-6 pt-8 pb-8 flex flex-col justify-between gap-10"
+          className="flex-1 overflow-y-auto overscroll-contain px-5 sm:px-6 pt-4 pb-6 sm:pt-8 sm:pb-8 flex flex-col justify-between gap-6 sm:gap-10"
         >
           <ul className="flex flex-col divide-y divide-[#F4EFE5]/12">
             {/* Collection Accordion */}
@@ -599,7 +622,7 @@ export function Header({
               {mobileCollectionOpen && (
                 <ul
                   id="mobile-collection-sublinks"
-                  className="mt-1 mb-3 pl-4 border-l border-[#EA5B0C]/60 flex flex-col"
+                  className="mt-1 mb-3 pl-4 border-l border-[#F4EFE5]/18 flex flex-col"
                 >
                   {visibleCategories.map((group) => {
                     const count = visibleProducts.filter(
@@ -617,7 +640,7 @@ export function Header({
                               {group.index}
                             </span>
                             <span className="uppercase tracking-[0.12em] font-medium">
-                              {group.label}
+                              {getCatLabel(group)}
                             </span>
                           </span>
                           <span className="text-[11px] text-[#F4EFE5]/50 tabular-nums shrink-0">
@@ -650,8 +673,8 @@ export function Header({
             ))}
           </ul>
 
-          {/* Theme Toggle */}
-          <div className="flex items-center justify-end pt-5 border-t border-[#F4EFE5]/15">
+          {/* Theme Control */}
+          <div className="flex items-center pt-5 border-t border-[#F4EFE5]/15">
             <button
               type="button"
               onClick={onToggleTheme}
@@ -683,25 +706,25 @@ export function Header({
         >
           <a
             href={phoneLines[0]?.href ?? 'tel:+251930036202'}
-            className="bold-nav-focus flex min-h-[58px] flex-col items-center justify-center bg-[#EA5B0C] text-[#FFFFFF] active:bg-[#6B2208] transition-colors duration-150 px-2"
+            className="bold-nav-focus flex min-h-[60px] flex-col items-center justify-center bg-[#EA5B0C] text-[#FFFFFF] active:bg-[#6B2208] active:scale-[0.99] transition-all duration-150 px-2.5 overflow-hidden"
           >
-            <span className="inline-flex items-center gap-1.5 font-geo text-[10px] font-semibold tracking-[0.18em] uppercase">
+            <span className="inline-flex items-center gap-1.5 font-geo text-[10px] font-semibold tracking-[0.16em] uppercase">
               <Phone className="w-3 h-3 shrink-0" strokeWidth={2.2} aria-hidden="true" />
               {t.nav.line1}
             </span>
-            <span className="font-geo text-[11px] font-medium tabular-nums tracking-[0.04em]">
+            <span className="mt-0.5 font-geo text-[11px] font-medium tabular-nums tracking-[0.02em] truncate max-w-full">
               {phoneLines[0]?.display ?? '+251 93 003 6202'}
             </span>
           </a>
           <a
             href={phoneLines[1]?.href ?? 'tel:+251942636835'}
-            className="bold-nav-focus flex min-h-[58px] flex-col items-center justify-center bg-[#121110] text-[#F4EFE5] active:bg-[#1E1A17] transition-colors duration-150 px-2"
+            className="bold-nav-focus flex min-h-[60px] flex-col items-center justify-center bg-[#121110] text-[#F4EFE5] active:bg-[#1E1A17] active:scale-[0.99] transition-all duration-150 px-2.5 overflow-hidden"
           >
-            <span className="inline-flex items-center gap-1.5 font-geo text-[10px] font-semibold tracking-[0.18em] uppercase text-[#EA5B0C]">
+            <span className="inline-flex items-center gap-1.5 font-geo text-[10px] font-semibold tracking-[0.16em] uppercase text-[#EA5B0C]">
               <Phone className="w-3 h-3 shrink-0" strokeWidth={2.2} aria-hidden="true" />
               {t.nav.line2}
             </span>
-            <span className="font-geo text-[11px] font-medium tabular-nums tracking-[0.04em]">
+            <span className="mt-0.5 font-geo text-[11px] font-medium tabular-nums tracking-[0.02em] truncate max-w-full">
               {phoneLines[1]?.display ?? '+251 94 263 6835'}
             </span>
           </a>

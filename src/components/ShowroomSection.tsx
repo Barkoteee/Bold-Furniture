@@ -195,9 +195,18 @@ function ShowroomMapCanvas({
 }
 
 export function ShowroomSection({ theme }: ShowroomSectionProps) {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const { data } = useSiteStore();
   const s = data.settings;
+  const showroomTitle =
+    lang === 'am' ? s.bilingual.amShowroomTitle?.trim() || t.showroom.title : t.showroom.title;
+  const hoursValue =
+    lang === 'am' ? s.bilingual.amHoursValue?.trim() || t.showroom.hoursValue : s.hoursValue;
+  const hqLabel = lang === 'am' ? t.showroom.hqLabel : s.hqLabel;
+  const hqAddress = lang === 'am' ? t.showroom.hqAddress : s.hqAddress;
+  const workshopLabel = lang === 'am' ? t.showroom.workshopLabel : s.workshopLabel;
+  const workshopAddress = lang === 'am' ? t.showroom.workshopAddress : s.workshopAddress;
+  const hoursLabel = lang === 'am' ? t.showroom.hoursLabel : s.hoursLabel;
   const [searchInput, setSearchInput] = useState('');
   const [selectedSite, setSelectedSite] = useState<'hq' | 'workshop'>('hq');
   const [activeQuery, setActiveQuery] = useState(s.hqMapQuery);
@@ -229,7 +238,7 @@ export function ShowroomSection({ theme }: ShowroomSectionProps) {
   return (
     <section
       id="showroom"
-      className="relative bg-[#F4EFE5] dark:bg-[#121110] text-[#1A1A1A] dark:text-[#F4EFE5] py-16 sm:py-32 lg:py-40 transition-colors duration-300"
+      className="relative scroll-mt-14 bg-[#F4EFE5] dark:bg-[#121110] text-[#1A1A1A] dark:text-[#F4EFE5] py-16 sm:py-32 lg:py-40 transition-colors duration-300"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-14 lg:gap-16 items-stretch">
@@ -240,7 +249,7 @@ export function ShowroomSection({ theme }: ShowroomSectionProps) {
                 {t.showroom.eyebrow}
               </p>
               <h2 className="font-display text-[clamp(1.85rem,4.4vw,3.6rem)] font-normal leading-[1.08] sm:leading-[1.06] text-[#1A1A1A] dark:text-[#F4EFE5]">
-                {t.showroom.title}
+                {showroomTitle}
               </h2>
               <p className="mt-4 sm:mt-5 font-geo text-[15px] sm:text-base leading-relaxed text-[#544B43] dark:text-[#C5BAA8] max-w-md">
                 {t.showroom.body}
@@ -260,15 +269,15 @@ export function ShowroomSection({ theme }: ShowroomSectionProps) {
                     <dd className="mt-2 flex flex-col gap-3 font-geo text-sm sm:text-base text-[#1A1A1A] dark:text-[#F4EFE5]">
                       <div>
                         <span className="font-semibold text-[#6B2208] dark:text-[#F2813C] mr-2">
-                          {s.hqLabel}:
+                          {hqLabel}:
                         </span>
-                        <span>{s.hqAddress}</span>
+                        <span>{hqAddress}</span>
                       </div>
                       <div>
                         <span className="font-semibold text-[#6B2208] dark:text-[#F2813C] mr-2">
-                          {s.workshopLabel}:
+                          {workshopLabel}:
                         </span>
-                        <span>{s.workshopAddress}</span>
+                        <span>{workshopAddress}</span>
                       </div>
                     </dd>
                   </div>
@@ -281,10 +290,10 @@ export function ShowroomSection({ theme }: ShowroomSectionProps) {
                   />
                   <div>
                     <dt className="font-geo text-[11px] tracking-[0.24em] uppercase text-[#6B2208] dark:text-[#F2813C]">
-                      {s.hoursLabel}
+                      {hoursLabel}
                     </dt>
                     <dd className="mt-1.5 font-geo text-sm sm:text-base text-[#1A1A1A] dark:text-[#F4EFE5]">
-                      {s.hoursValue}
+                      {hoursValue}
                     </dd>
                   </div>
                 </div>
@@ -298,12 +307,12 @@ export function ShowroomSection({ theme }: ShowroomSectionProps) {
                     <dt className="font-geo text-[11px] tracking-[0.24em] uppercase text-[#6B2208] dark:text-[#F2813C]">
                       {t.showroom.phoneLabel}
                     </dt>
-                    <dd className="mt-1.5 flex flex-col gap-1">
+                    <dd className="mt-1.5 flex flex-col gap-0.5">
                       {s.phoneLines.map((phone) => (
                         <a
                           key={phone.id}
                           href={phone.href}
-                          className="font-geo text-sm sm:text-base text-[#1A1A1A] dark:text-[#F4EFE5] tabular-nums hover:text-[#EA5B0C] transition-colors w-fit"
+                          className="inline-flex min-h-[38px] sm:min-h-0 items-center font-geo text-sm sm:text-base text-[#1A1A1A] dark:text-[#F4EFE5] tabular-nums hover:text-[#EA5B0C] transition-colors w-fit"
                         >
                           {phone.display}
                         </a>
@@ -324,7 +333,7 @@ export function ShowroomSection({ theme }: ShowroomSectionProps) {
                     <dd className="mt-1.5">
                       <a
                         href={`mailto:${s.email}`}
-                        className="font-geo text-sm sm:text-base text-[#1A1A1A] dark:text-[#F4EFE5] hover:text-[#EA5B0C] transition-colors w-fit"
+                        className="inline-flex min-h-[38px] sm:min-h-0 items-center font-geo text-sm sm:text-base text-[#1A1A1A] dark:text-[#F4EFE5] hover:text-[#EA5B0C] transition-colors w-fit break-all"
                       >
                         {s.email}
                       </a>
@@ -338,12 +347,12 @@ export function ShowroomSection({ theme }: ShowroomSectionProps) {
           {/* Right: Live interactive Google Maps showroom view */}
           <div className="lg:col-span-7 flex flex-col gap-3">
             {/* Quick HQ / Workshop switcher */}
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => handleSelectSite('hq')}
                 aria-pressed={selectedSite === 'hq'}
-                className={`min-h-[44px] sm:min-h-0 sm:h-9 px-4 font-geo text-[11px] font-medium tracking-[0.18em] uppercase border transition-colors cursor-pointer ${
+                className={`min-h-[44px] sm:min-h-0 sm:h-9 px-3 sm:px-4 font-geo text-[11px] font-medium tracking-[0.16em] sm:tracking-[0.18em] uppercase border transition-colors cursor-pointer whitespace-nowrap truncate ${
                   selectedSite === 'hq'
                     ? 'bg-[#EA5B0C] border-[#EA5B0C] text-[#FFFFFF]'
                     : 'border-[#1A1A1A]/20 dark:border-[#F4EFE5]/22 text-[#1A1A1A] dark:text-[#F4EFE5] hover:border-[#EA5B0C] hover:text-[#EA5B0C]'
@@ -355,7 +364,7 @@ export function ShowroomSection({ theme }: ShowroomSectionProps) {
                 type="button"
                 onClick={() => handleSelectSite('workshop')}
                 aria-pressed={selectedSite === 'workshop'}
-                className={`min-h-[44px] sm:min-h-0 sm:h-9 px-4 font-geo text-[11px] font-medium tracking-[0.18em] uppercase border transition-colors cursor-pointer ${
+                className={`min-h-[44px] sm:min-h-0 sm:h-9 px-3 sm:px-4 font-geo text-[11px] font-medium tracking-[0.16em] sm:tracking-[0.18em] uppercase border transition-colors cursor-pointer whitespace-nowrap truncate ${
                   selectedSite === 'workshop'
                     ? 'bg-[#EA5B0C] border-[#EA5B0C] text-[#FFFFFF]'
                     : 'border-[#1A1A1A]/20 dark:border-[#F4EFE5]/22 text-[#1A1A1A] dark:text-[#F4EFE5] hover:border-[#EA5B0C] hover:text-[#EA5B0C]'
@@ -411,7 +420,7 @@ export function ShowroomSection({ theme }: ShowroomSectionProps) {
               </p>
             )}
 
-            <div className="relative w-full h-[300px] sm:h-[420px] lg:h-[520px] overflow-hidden border border-[#1A1A1A]/14 dark:border-[#F4EFE5]/14 bg-[#ECE5D8] dark:bg-[#1B1816]">
+            <div className="relative w-full h-[320px] sm:h-[420px] lg:h-[520px] overflow-hidden border border-[#1A1A1A]/14 dark:border-[#F4EFE5]/14 bg-[#ECE5D8] dark:bg-[#1B1816]">
               {MAPS_API_KEY ? (
                 <APIProvider
                   apiKey={MAPS_API_KEY}

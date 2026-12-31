@@ -116,7 +116,7 @@ export function AdminLogin({
       </section>
 
       {/* Right Sign-In Panel */}
-      <section className="relative lg:col-span-5 xl:col-span-5 flex flex-col justify-between min-h-screen lg:min-h-0 px-6 sm:px-10 lg:px-12 xl:px-16 py-8 sm:py-10 bg-[#F4EFE5] dark:bg-[#110F0E]">
+      <section className="relative lg:col-span-5 xl:col-span-5 flex flex-col justify-between min-h-screen lg:min-h-0 px-5 sm:px-10 lg:px-12 xl:px-16 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:py-10 bg-[#F4EFE5] dark:bg-[#110F0E]">
         {/* Mobile subtle ambient top glow */}
         <div
           className="pointer-events-none lg:hidden absolute inset-x-0 top-0 h-56 opacity-40 dark:opacity-55"
@@ -132,7 +132,7 @@ export function AdminLogin({
           <button
             type="button"
             onClick={onBackToSite}
-            className="lg:hidden inline-flex items-center gap-2 font-geo text-[11px] font-medium tracking-[0.18em] uppercase text-[#544B43] dark:text-[#C5BAA8] hover:text-[#EA5B0C] transition-colors cursor-pointer"
+            className="lg:hidden inline-flex h-11 items-center gap-2 pr-2 font-geo text-[11px] font-medium tracking-[0.18em] uppercase text-[#544B43] dark:text-[#C5BAA8] hover:text-[#EA5B0C] transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4 shrink-0" strokeWidth={1.75} />
             <span>Website</span>
@@ -147,7 +147,7 @@ export function AdminLogin({
             type="button"
             onClick={onToggleTheme}
             aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-            className="inline-flex h-9 w-9 items-center justify-center border border-[#1A1A1A]/16 dark:border-[#F4EFE5]/18 hover:border-[#EA5B0C] hover:text-[#EA5B0C] transition-colors cursor-pointer"
+            className="inline-flex h-11 w-11 lg:h-9 lg:w-9 items-center justify-center border border-[#1A1A1A]/16 dark:border-[#F4EFE5]/18 hover:border-[#EA5B0C] hover:text-[#EA5B0C] transition-colors cursor-pointer"
           >
             {theme === 'dark' ? (
               <Sun className="w-4 h-4" strokeWidth={1.75} />
@@ -158,7 +158,7 @@ export function AdminLogin({
         </div>
 
         {/* Form Container */}
-        <div className="relative z-10 w-full max-w-sm mx-auto my-auto py-12">
+        <div className="relative z-10 w-full max-w-sm mx-auto my-auto py-8 sm:py-12">
           {/* Mobile Brand Lockup */}
           <div className="flex lg:hidden items-center gap-3 mb-8">
             <BrandMark className="w-8 h-8 shrink-0" tone="orange" />
@@ -201,7 +201,7 @@ export function AdminLogin({
                 }}
                 placeholder="name@boldfurniture.et"
                 autoComplete="username"
-                className="w-full h-12 px-4 bg-[#FFFFFF] dark:bg-[#191614] border border-[#1A1A1A]/16 dark:border-[#F4EFE5]/16 font-geo text-sm text-[#1A1A1A] dark:text-[#F4EFE5] placeholder:text-[#544B43]/50 dark:placeholder:text-[#C5BAA8]/40 focus:outline-none focus:border-[#EA5B0C] transition-colors"
+                className="w-full h-12 px-4 bg-[#FFFFFF] dark:bg-[#191614] border border-[#1A1A1A]/16 dark:border-[#F4EFE5]/16 font-geo text-base sm:text-sm text-[#1A1A1A] dark:text-[#F4EFE5] placeholder:text-[#544B43]/50 dark:placeholder:text-[#C5BAA8]/40 focus:outline-none focus:border-[#EA5B0C] transition-colors"
               />
             </div>
 
@@ -224,7 +224,7 @@ export function AdminLogin({
                   }}
                   placeholder="Enter your passcode"
                   autoComplete="current-password"
-                  className="w-full h-12 pl-4 pr-11 bg-[#FFFFFF] dark:bg-[#191614] border border-[#1A1A1A]/16 dark:border-[#F4EFE5]/16 font-geo text-sm text-[#1A1A1A] dark:text-[#F4EFE5] placeholder:text-[#544B43]/50 dark:placeholder:text-[#C5BAA8]/40 focus:outline-none focus:border-[#EA5B0C] transition-colors"
+                  className="w-full h-12 pl-4 pr-12 bg-[#FFFFFF] dark:bg-[#191614] border border-[#1A1A1A]/16 dark:border-[#F4EFE5]/16 font-geo text-base sm:text-sm text-[#1A1A1A] dark:text-[#F4EFE5] placeholder:text-[#544B43]/50 dark:placeholder:text-[#C5BAA8]/40 focus:outline-none focus:border-[#EA5B0C] transition-colors"
                 />
                 <button
                   type="button"

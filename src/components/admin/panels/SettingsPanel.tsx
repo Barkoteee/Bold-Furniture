@@ -102,7 +102,7 @@ export function SettingsPanel() {
       </div>
 
       {/* Sub-tabs */}
-      <div className="flex flex-wrap gap-1.5 border-b border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 pb-3">
+      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar tabs-scroll-fade border-b border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 pb-3 -mx-1 px-1 sm:mx-0 sm:px-0 sm:flex-wrap">
         {(
           [
             ['showroom', 'Showroom & Legal'],
@@ -116,7 +116,7 @@ export function SettingsPanel() {
             key={id}
             type="button"
             onClick={() => setSubTab(id)}
-            className={`h-9 px-4 font-geo text-[11px] font-medium uppercase tracking-[0.14em] border transition-colors cursor-pointer ${
+            className={`min-h-[44px] sm:h-9 px-4 font-geo text-[11px] font-medium uppercase tracking-[0.14em] border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
               subTab === id
                 ? 'bg-[#EA5B0C] border-[#EA5B0C] text-[#FFFFFF]'
                 : 'bg-[#FFFFFF] dark:bg-[#181614] border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 hover:border-[#EA5B0C]'
@@ -135,7 +135,7 @@ export function SettingsPanel() {
 
       {/* Showroom & Legal */}
       {subTab === 'showroom' && (
-        <div className="border border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 bg-[#FFFFFF] dark:bg-[#181614] p-6 space-y-6">
+        <div className="border border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 bg-[#FFFFFF] dark:bg-[#181614] p-4 sm:p-6 space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block font-geo text-[10px] uppercase tracking-[0.2em] text-[#6B2208] dark:text-[#F2813C] mb-1">
@@ -148,7 +148,7 @@ export function SettingsPanel() {
                   updateSettings({ email: e.target.value });
                   flashSaved();
                 }}
-                className="w-full h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-sm focus:outline-none focus:border-[#EA5B0C]"
+                className="w-full h-11 sm:h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-base sm:text-sm focus:outline-none focus:border-[#EA5B0C]"
               />
             </div>
             <div>
@@ -165,14 +165,14 @@ export function SettingsPanel() {
                   });
                   flashSaved();
                 }}
-                className="w-full h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-sm focus:outline-none focus:border-[#EA5B0C]"
+                className="w-full h-11 sm:h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-base sm:text-sm focus:outline-none focus:border-[#EA5B0C]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {s.phoneLines.map((line, idx) => (
-              <div key={line.id} className="space-y-2 border border-[#1A1A1A]/10 dark:border-[#F4EFE5]/10 p-4">
+              <div key={line.id} className="space-y-2 border border-[#1A1A1A]/10 dark:border-[#F4EFE5]/10 p-3.5 sm:p-4">
                 <p className="font-geo text-[10px] uppercase tracking-[0.2em] text-[#6B2208] dark:text-[#F2813C]">
                   {line.label}
                 </p>
@@ -181,14 +181,14 @@ export function SettingsPanel() {
                   value={line.display}
                   onChange={(e) => handlePhoneChange(idx, 'display', e.target.value)}
                   placeholder="Display number"
-                  className="w-full h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-mono text-xs focus:outline-none focus:border-[#EA5B0C]"
+                  className="w-full h-11 sm:h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-mono text-base sm:text-xs focus:outline-none focus:border-[#EA5B0C]"
                 />
                 <input
                   type="text"
                   value={line.href}
                   onChange={(e) => handlePhoneChange(idx, 'href', e.target.value)}
                   placeholder="tel:+251..."
-                  className="w-full h-9 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-mono text-[11px] focus:outline-none focus:border-[#EA5B0C]"
+                  className="w-full h-11 sm:h-9 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-mono text-base sm:text-[11px] focus:outline-none focus:border-[#EA5B0C]"
                 />
               </div>
             ))}
@@ -206,7 +206,7 @@ export function SettingsPanel() {
                   updateSettings({ hqAddress: e.target.value });
                   flashSaved();
                 }}
-                className="w-full h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-sm focus:outline-none focus:border-[#EA5B0C]"
+                className="w-full h-11 sm:h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-base sm:text-sm focus:outline-none focus:border-[#EA5B0C]"
               />
               <input
                 type="text"
@@ -216,7 +216,7 @@ export function SettingsPanel() {
                   flashSaved();
                 }}
                 placeholder="Google Maps search query"
-                className="w-full h-9 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-mono text-[11px] focus:outline-none focus:border-[#EA5B0C]"
+                className="w-full h-11 sm:h-9 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-mono text-base sm:text-[11px] focus:outline-none focus:border-[#EA5B0C]"
               />
             </div>
 
@@ -231,7 +231,7 @@ export function SettingsPanel() {
                   updateSettings({ workshopAddress: e.target.value });
                   flashSaved();
                 }}
-                className="w-full h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-sm focus:outline-none focus:border-[#EA5B0C]"
+                className="w-full h-11 sm:h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-base sm:text-sm focus:outline-none focus:border-[#EA5B0C]"
               />
               <input
                 type="text"
@@ -241,7 +241,7 @@ export function SettingsPanel() {
                   flashSaved();
                 }}
                 placeholder="Google Maps search query"
-                className="w-full h-9 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-mono text-[11px] focus:outline-none focus:border-[#EA5B0C]"
+                className="w-full h-11 sm:h-9 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-mono text-base sm:text-[11px] focus:outline-none focus:border-[#EA5B0C]"
               />
             </div>
           </div>
@@ -258,7 +258,7 @@ export function SettingsPanel() {
                   updateSettings({ privacyBody: e.target.value });
                   flashSaved();
                 }}
-                className="w-full p-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-sm focus:outline-none focus:border-[#EA5B0C]"
+                className="w-full p-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-base sm:text-sm focus:outline-none focus:border-[#EA5B0C]"
               />
             </div>
             <div>
@@ -272,7 +272,7 @@ export function SettingsPanel() {
                   updateSettings({ termsBody: e.target.value });
                   flashSaved();
                 }}
-                className="w-full p-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-sm focus:outline-none focus:border-[#EA5B0C]"
+                className="w-full p-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-base sm:text-sm focus:outline-none focus:border-[#EA5B0C]"
               />
             </div>
           </div>
@@ -281,7 +281,7 @@ export function SettingsPanel() {
 
       {/* Hero Copy */}
       {subTab === 'hero' && (
-        <div className="border border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 bg-[#FFFFFF] dark:bg-[#181614] p-6 space-y-5">
+        <div className="border border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 bg-[#FFFFFF] dark:bg-[#181614] p-4 sm:p-6 space-y-5">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
               <label className="block font-geo text-[10px] uppercase tracking-[0.2em] text-[#6B2208] dark:text-[#F2813C] mb-1">
@@ -294,7 +294,7 @@ export function SettingsPanel() {
                   updateSettings({ hero: { ...s.hero, beat1Eyebrow: e.target.value } });
                   flashSaved();
                 }}
-                className="w-full h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-sm focus:outline-none focus:border-[#EA5B0C]"
+                className="w-full h-11 sm:h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-base sm:text-sm focus:outline-none focus:border-[#EA5B0C]"
               />
             </div>
             <div>
@@ -308,7 +308,7 @@ export function SettingsPanel() {
                   updateSettings({ hero: { ...s.hero, beat1Line1: e.target.value } });
                   flashSaved();
                 }}
-                className="w-full h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-sm focus:outline-none focus:border-[#EA5B0C]"
+                className="w-full h-11 sm:h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-base sm:text-sm focus:outline-none focus:border-[#EA5B0C]"
               />
             </div>
             <div>
@@ -322,7 +322,7 @@ export function SettingsPanel() {
                   updateSettings({ hero: { ...s.hero, beat1Line2: e.target.value } });
                   flashSaved();
                 }}
-                className="w-full h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-sm focus:outline-none focus:border-[#EA5B0C]"
+                className="w-full h-11 sm:h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-base sm:text-sm focus:outline-none focus:border-[#EA5B0C]"
               />
             </div>
           </div>
@@ -338,7 +338,7 @@ export function SettingsPanel() {
                 updateSettings({ hero: { ...s.hero, beat1Desc: e.target.value } });
                 flashSaved();
               }}
-              className="w-full p-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-sm focus:outline-none focus:border-[#EA5B0C]"
+              className="w-full p-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-base sm:text-sm focus:outline-none focus:border-[#EA5B0C]"
             />
           </div>
 
@@ -354,7 +354,7 @@ export function SettingsPanel() {
                   updateSettings({ hero: { ...s.hero, exploreBtn: e.target.value } });
                   flashSaved();
                 }}
-                className="w-full h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-sm focus:outline-none focus:border-[#EA5B0C]"
+                className="w-full h-11 sm:h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-base sm:text-sm focus:outline-none focus:border-[#EA5B0C]"
               />
             </div>
             <div>
@@ -368,7 +368,7 @@ export function SettingsPanel() {
                   updateSettings({ hero: { ...s.hero, catalogueBtn: e.target.value } });
                   flashSaved();
                 }}
-                className="w-full h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-sm focus:outline-none focus:border-[#EA5B0C]"
+                className="w-full h-11 sm:h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-base sm:text-sm focus:outline-none focus:border-[#EA5B0C]"
               />
             </div>
           </div>
@@ -385,7 +385,7 @@ export function SettingsPanel() {
                   updateSettings({ hero: { ...s.hero, beat2Title: e.target.value } });
                   flashSaved();
                 }}
-                className="w-full h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-sm focus:outline-none focus:border-[#EA5B0C]"
+                className="w-full h-11 sm:h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-base sm:text-sm focus:outline-none focus:border-[#EA5B0C]"
               />
               <textarea
                 rows={2}
@@ -394,7 +394,7 @@ export function SettingsPanel() {
                   updateSettings({ hero: { ...s.hero, beat2Desc: e.target.value } });
                   flashSaved();
                 }}
-                className="w-full p-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-sm focus:outline-none focus:border-[#EA5B0C]"
+                className="w-full p-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-base sm:text-sm focus:outline-none focus:border-[#EA5B0C]"
               />
             </div>
             <div className="space-y-2">
@@ -408,7 +408,7 @@ export function SettingsPanel() {
                   updateSettings({ hero: { ...s.hero, beat3Title: e.target.value } });
                   flashSaved();
                 }}
-                className="w-full h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-sm focus:outline-none focus:border-[#EA5B0C]"
+                className="w-full h-11 sm:h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-base sm:text-sm focus:outline-none focus:border-[#EA5B0C]"
               />
               <textarea
                 rows={2}
@@ -417,7 +417,7 @@ export function SettingsPanel() {
                   updateSettings({ hero: { ...s.hero, beat3Desc: e.target.value } });
                   flashSaved();
                 }}
-                className="w-full p-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-sm focus:outline-none focus:border-[#EA5B0C]"
+                className="w-full p-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-base sm:text-sm focus:outline-none focus:border-[#EA5B0C]"
               />
             </div>
           </div>
@@ -426,9 +426,9 @@ export function SettingsPanel() {
 
       {/* Bilingual EN/AM */}
       {subTab === 'bilingual' && (
-        <div className="border border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 bg-[#FFFFFF] dark:bg-[#181614] p-6 space-y-5">
+        <div className="border border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 bg-[#FFFFFF] dark:bg-[#181614] p-4 sm:p-6 space-y-5">
           <p className="font-geo text-xs text-[#544B43] dark:text-[#C5BAA8]">
-            Store Amharic (አማርኛ) translations here so they are ready whenever you turn on the language toggle on the public site.
+            Store Amharic (አማርኛ) translations here so they are ready whenever you turn the public language toggle back on.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {(
@@ -454,7 +454,7 @@ export function SettingsPanel() {
                     });
                     flashSaved();
                   }}
-                  className="w-full h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-sm focus:outline-none focus:border-[#EA5B0C]"
+                  className="w-full h-11 sm:h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-base sm:text-sm focus:outline-none focus:border-[#EA5B0C]"
                 />
               </div>
             ))}
@@ -472,7 +472,7 @@ export function SettingsPanel() {
                 });
                 flashSaved();
               }}
-              className="w-full p-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-sm focus:outline-none focus:border-[#EA5B0C]"
+              className="w-full p-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-base sm:text-sm focus:outline-none focus:border-[#EA5B0C]"
             />
           </div>
         </div>
@@ -486,23 +486,34 @@ export function SettingsPanel() {
               Connected to Supabase Auth. Add or remove roles below, and create matching email/password logins inside your Supabase Dashboard → Authentication → Users.
             </div>
           )}
-          <div className="border border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 bg-[#FFFFFF] dark:bg-[#181614] overflow-x-auto">
-            <table className="w-full text-left font-geo text-sm min-w-[600px]">
-              <thead className="border-b border-[#1A1A1A]/10 dark:border-[#F4EFE5]/10 bg-[#F4EFE5]/70 dark:bg-[#1D1A17] text-[10px] uppercase tracking-[0.18em] text-[#544B43] dark:text-[#C5BAA8]">
-                <tr>
-                  <th className="py-2.5 pl-5 pr-3 font-medium">Name</th>
-                  <th className="py-2.5 px-3 font-medium">Email</th>
-                  <th className="py-2.5 px-3 font-medium">Role</th>
-                  {!isSupabase && <th className="py-2.5 px-3 font-medium">Passcode</th>}
-                  <th className="py-2.5 pl-3 pr-5 font-medium text-right">Remove</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#1A1A1A]/8 dark:divide-[#F4EFE5]/8">
-                {data.users.map((u) => (
-                  <tr key={u.id}>
-                    <td className="py-3 pl-5 pr-3 font-medium">{u.name}</td>
-                    <td className="py-3 px-3 text-[#544B43] dark:text-[#C5BAA8]">{u.email}</td>
-                    <td className="py-2 px-3">
+          <div className="border border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 bg-[#FFFFFF] dark:bg-[#181614]">
+            {/* Mobile Team Cards */}
+            <div className="md:hidden divide-y divide-[#1A1A1A]/10 dark:divide-[#F4EFE5]/10">
+              {data.users.map((u) => (
+                <div key={u.id} className="p-4 space-y-3">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="font-geo text-sm font-medium truncate">{u.name}</p>
+                      <p className="font-geo text-xs text-[#544B43] dark:text-[#C5BAA8] truncate mt-0.5">
+                        {u.email}
+                      </p>
+                    </div>
+                    {isOwner && data.users.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => deleteUser(u.id)}
+                        aria-label={`Remove ${u.name}`}
+                        className="inline-flex h-10 w-10 shrink-0 items-center justify-center border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 text-[#544B43] hover:border-[#DC2626] hover:text-[#DC2626] cursor-pointer"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    )}
+                  </div>
+                  <div className={`grid ${!isSupabase ? 'grid-cols-2' : 'grid-cols-1'} gap-2.5`}>
+                    <div>
+                      <label className="block font-geo text-[10px] uppercase tracking-[0.18em] text-[#6B2208] dark:text-[#F2813C] mb-1">
+                        Role
+                      </label>
                       <select
                         disabled={!isOwner}
                         value={u.role}
@@ -510,14 +521,17 @@ export function SettingsPanel() {
                           updateUser(u.id, { role: e.target.value as AdminRole });
                           flashSaved();
                         }}
-                        className="h-8 px-2 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-mono text-[11px] uppercase disabled:opacity-50"
+                        className="w-full h-11 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-base uppercase disabled:opacity-50"
                       >
                         <option value="owner">Owner</option>
                         <option value="editor">Editor</option>
                       </select>
-                    </td>
+                    </div>
                     {!isSupabase && (
-                      <td className="py-2 px-3">
+                      <div>
+                        <label className="block font-geo text-[10px] uppercase tracking-[0.18em] text-[#6B2208] dark:text-[#F2813C] mb-1">
+                          Passcode
+                        </label>
                         <input
                           type="text"
                           disabled={!isOwner}
@@ -526,31 +540,83 @@ export function SettingsPanel() {
                             updateUser(u.id, { passcode: e.target.value });
                             flashSaved();
                           }}
-                          className="h-8 w-32 px-2 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-mono text-xs disabled:opacity-50"
+                          className="w-full h-11 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-mono text-base disabled:opacity-50"
                         />
-                      </td>
+                      </div>
                     )}
-                    <td className="py-3 pl-3 pr-5 text-right">
-                      {isOwner && data.users.length > 1 && (
-                        <button
-                          type="button"
-                          onClick={() => deleteUser(u.id)}
-                          className="text-[#544B43] hover:text-[#DC2626] cursor-pointer"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      )}
-                    </td>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Team Table */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-left font-geo text-sm min-w-[600px]">
+                <thead className="border-b border-[#1A1A1A]/10 dark:border-[#F4EFE5]/10 bg-[#F4EFE5]/70 dark:bg-[#1D1A17] text-[10px] uppercase tracking-[0.18em] text-[#544B43] dark:text-[#C5BAA8]">
+                  <tr>
+                    <th className="py-2.5 pl-5 pr-3 font-medium">Name</th>
+                    <th className="py-2.5 px-3 font-medium">Email</th>
+                    <th className="py-2.5 px-3 font-medium">Role</th>
+                    {!isSupabase && <th className="py-2.5 px-3 font-medium">Passcode</th>}
+                    <th className="py-2.5 pl-3 pr-5 font-medium text-right">Remove</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-[#1A1A1A]/8 dark:divide-[#F4EFE5]/8">
+                  {data.users.map((u) => (
+                    <tr key={u.id}>
+                      <td className="py-3 pl-5 pr-3 font-medium">{u.name}</td>
+                      <td className="py-3 px-3 text-[#544B43] dark:text-[#C5BAA8]">{u.email}</td>
+                      <td className="py-2 px-3">
+                        <select
+                          disabled={!isOwner}
+                          value={u.role}
+                          onChange={(e) => {
+                            updateUser(u.id, { role: e.target.value as AdminRole });
+                            flashSaved();
+                          }}
+                          className="h-8 px-2 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-mono text-[11px] uppercase disabled:opacity-50"
+                        >
+                          <option value="owner">Owner</option>
+                          <option value="editor">Editor</option>
+                        </select>
+                      </td>
+                      {!isSupabase && (
+                        <td className="py-2 px-3">
+                          <input
+                            type="text"
+                            disabled={!isOwner}
+                            value={u.passcode}
+                            onChange={(e) => {
+                              updateUser(u.id, { passcode: e.target.value });
+                              flashSaved();
+                            }}
+                            className="h-8 w-32 px-2 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-mono text-xs disabled:opacity-50"
+                          />
+                        </td>
+                      )}
+                      <td className="py-3 pl-3 pr-5 text-right">
+                        {isOwner && data.users.length > 1 && (
+                          <button
+                            type="button"
+                            onClick={() => deleteUser(u.id)}
+                            aria-label={`Remove ${u.name}`}
+                            className="text-[#544B43] hover:text-[#DC2626] cursor-pointer"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
 
           {isOwner && (
             <form
               onSubmit={handleAddUser}
-              className="border border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 bg-[#FFFFFF] dark:bg-[#181614] p-5 grid grid-cols-1 md:grid-cols-12 gap-3 items-end"
+              className="border border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 bg-[#FFFFFF] dark:bg-[#181614] p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-3 items-end"
             >
               <div className={isSupabase ? 'md:col-span-4' : 'md:col-span-3'}>
                 <label className="block font-geo text-[10px] uppercase tracking-[0.2em] text-[#6B2208] dark:text-[#F2813C] mb-1">
@@ -561,7 +627,7 @@ export function SettingsPanel() {
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
                   placeholder="Staff Name"
-                  className="w-full h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-sm"
+                  className="w-full h-11 sm:h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-base sm:text-sm"
                 />
               </div>
               <div className={isSupabase ? 'md:col-span-4' : 'md:col-span-3'}>
@@ -574,7 +640,7 @@ export function SettingsPanel() {
                   value={newEmail}
                   onChange={(e) => setNewEmail(e.target.value)}
                   placeholder="staff@boldfurniture.et"
-                  className="w-full h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-sm"
+                  className="w-full h-11 sm:h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-base sm:text-sm"
                 />
               </div>
               {!isSupabase && (
@@ -588,7 +654,7 @@ export function SettingsPanel() {
                     value={newPasscode}
                     onChange={(e) => setNewPasscode(e.target.value)}
                     placeholder="pass2027"
-                    className="w-full h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-mono text-xs"
+                    className="w-full h-11 sm:h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-mono text-base sm:text-xs"
                   />
                 </div>
               )}
@@ -599,7 +665,7 @@ export function SettingsPanel() {
                 <select
                   value={newRole}
                   onChange={(e) => setNewRole(e.target.value as AdminRole)}
-                  className="w-full h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-sm"
+                  className="w-full h-11 sm:h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-base sm:text-sm"
                 >
                   <option value="editor">Editor</option>
                   <option value="owner">Owner</option>
@@ -608,7 +674,7 @@ export function SettingsPanel() {
               <div className="md:col-span-2">
                 <button
                   type="submit"
-                  className="w-full h-10 inline-flex items-center justify-center gap-1.5 bg-[#EA5B0C] hover:bg-[#6B2208] text-[#FFFFFF] font-geo text-[11px] font-semibold tracking-[0.16em] uppercase cursor-pointer"
+                  className="w-full min-h-[44px] sm:h-10 inline-flex items-center justify-center gap-1.5 bg-[#EA5B0C] hover:bg-[#6B2208] text-[#FFFFFF] font-geo text-[11px] font-semibold tracking-[0.16em] uppercase cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Add User</span>
@@ -624,7 +690,7 @@ export function SettingsPanel() {
 
       {/* Backup & Reset */}
       {subTab === 'backup' && (
-        <div className="border border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 bg-[#FFFFFF] dark:bg-[#181614] p-6 space-y-6">
+        <div className="border border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 bg-[#FFFFFF] dark:bg-[#181614] p-4 sm:p-6 space-y-6">
           <div className="space-y-2">
             <h2 className="font-display text-xl font-normal">
               {isSupabase ? 'Database JSON Backup' : 'Supabase-Ready JSON Backup'}
@@ -636,18 +702,18 @@ export function SettingsPanel() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
             <button
               type="button"
               onClick={handleExport}
-              className="inline-flex h-10 items-center gap-2 bg-[#1A1A1A] dark:bg-[#EA5B0C] text-[#FFFFFF] px-5 font-geo text-[11px] font-semibold tracking-[0.16em] uppercase hover:bg-[#EA5B0C] dark:hover:bg-[#6B2208] cursor-pointer"
+              className="inline-flex min-h-[48px] sm:h-10 items-center justify-center gap-2 bg-[#1A1A1A] dark:bg-[#EA5B0C] text-[#FFFFFF] px-5 font-geo text-[11px] font-semibold tracking-[0.16em] uppercase hover:bg-[#EA5B0C] dark:hover:bg-[#6B2208] cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export JSON Backup</span>
             </button>
 
             {isOwner && (
-              <label className="inline-flex h-10 items-center gap-2 border border-[#1A1A1A]/20 dark:border-[#F4EFE5]/20 px-5 font-geo text-[11px] font-medium tracking-[0.16em] uppercase hover:border-[#EA5B0C] hover:text-[#EA5B0C] cursor-pointer">
+              <label className="inline-flex min-h-[48px] sm:h-10 items-center justify-center gap-2 border border-[#1A1A1A]/20 dark:border-[#F4EFE5]/20 px-5 font-geo text-[11px] font-medium tracking-[0.16em] uppercase hover:border-[#EA5B0C] hover:text-[#EA5B0C] cursor-pointer">
                 <Upload className="w-3.5 h-3.5" />
                 <span>Import JSON Backup</span>
                 <input
@@ -672,34 +738,36 @@ export function SettingsPanel() {
                 Reset Workspace
               </p>
               {confirmReset ? (
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
                   <span className="font-geo text-xs text-[#544B43] dark:text-[#C5BAA8]">
                     Restore all 26 original products, categories, rooms, and settings?
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      resetToDefaults();
-                      setConfirmReset(false);
-                      setBackupMessage('Restored original defaults.');
-                    }}
-                    className="h-9 px-4 bg-[#DC2626] text-[#FFFFFF] font-geo text-[11px] uppercase cursor-pointer"
-                  >
-                    Yes, Reset
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setConfirmReset(false)}
-                    className="h-9 px-4 border border-[#1A1A1A]/20 dark:border-[#F4EFE5]/20 font-geo text-[11px] uppercase cursor-pointer"
-                  >
-                    Cancel
-                  </button>
+                  <div className="grid grid-cols-2 sm:flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        resetToDefaults();
+                        setConfirmReset(false);
+                        setBackupMessage('Restored original defaults.');
+                      }}
+                      className="min-h-[44px] sm:h-9 px-4 bg-[#DC2626] text-[#FFFFFF] font-geo text-[11px] uppercase cursor-pointer"
+                    >
+                      Yes, Reset
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmReset(false)}
+                      className="min-h-[44px] sm:h-9 px-4 border border-[#1A1A1A]/20 dark:border-[#F4EFE5]/20 font-geo text-[11px] uppercase cursor-pointer"
+                    >
+                      Cancel
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <button
                   type="button"
                   onClick={() => setConfirmReset(true)}
-                  className="inline-flex h-10 items-center gap-2 border border-[#DC2626]/40 text-[#DC2626] px-4 font-geo text-[11px] font-medium tracking-[0.16em] uppercase hover:bg-[#DC2626] hover:text-[#FFFFFF] transition-colors cursor-pointer"
+                  className="inline-flex min-h-[48px] sm:h-10 w-full sm:w-auto items-center justify-center gap-2 border border-[#DC2626]/40 text-[#DC2626] px-4 font-geo text-[11px] font-medium tracking-[0.16em] uppercase hover:bg-[#DC2626] hover:text-[#FFFFFF] transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Reset to Original Defaults</span>

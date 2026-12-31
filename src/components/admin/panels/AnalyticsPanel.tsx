@@ -55,7 +55,7 @@ export function AnalyticsPanel() {
         {isOwner && (
           <div>
             {confirmReset ? (
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="font-geo text-xs text-[#DC2626]">Reset all counts?</span>
                 <button
                   type="button"
@@ -63,14 +63,14 @@ export function AnalyticsPanel() {
                     resetAnalytics();
                     setConfirmReset(false);
                   }}
-                  className="h-9 px-3 bg-[#DC2626] text-[#FFFFFF] font-geo text-[11px] uppercase cursor-pointer"
+                  className="min-h-[44px] sm:h-9 px-3.5 bg-[#DC2626] text-[#FFFFFF] font-geo text-[11px] uppercase cursor-pointer"
                 >
                   Confirm
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmReset(false)}
-                  className="h-9 px-3 border border-[#1A1A1A]/20 dark:border-[#F4EFE5]/20 font-geo text-[11px] uppercase cursor-pointer"
+                  className="min-h-[44px] sm:h-9 px-3.5 border border-[#1A1A1A]/20 dark:border-[#F4EFE5]/20 font-geo text-[11px] uppercase cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -79,7 +79,7 @@ export function AnalyticsPanel() {
               <button
                 type="button"
                 onClick={() => setConfirmReset(true)}
-                className="inline-flex h-10 items-center gap-2 border border-[#1A1A1A]/18 dark:border-[#F4EFE5]/18 bg-[#FFFFFF] dark:bg-[#181614] px-4 font-geo text-[11px] font-medium tracking-[0.16em] uppercase hover:border-[#DC2626] hover:text-[#DC2626] cursor-pointer"
+                className="inline-flex min-h-[44px] sm:h-10 w-full sm:w-auto items-center justify-center gap-2 border border-[#1A1A1A]/18 dark:border-[#F4EFE5]/18 bg-[#FFFFFF] dark:bg-[#181614] px-4 font-geo text-[11px] font-medium tracking-[0.16em] uppercase hover:border-[#DC2626] hover:text-[#DC2626] cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Reset Counts</span>
@@ -90,44 +90,52 @@ export function AnalyticsPanel() {
       </div>
 
       {/* Summary KPIs */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 border border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 bg-[#FFFFFF] dark:bg-[#181614] divide-y lg:divide-y-0 divide-x divide-[#1A1A1A]/10 dark:divide-[#F4EFE5]/10">
-        <div className="p-5">
-          <p className="font-geo text-[10px] tracking-[0.22em] uppercase text-[#544B43] dark:text-[#C5BAA8]">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[#1A1A1A]/10 dark:bg-[#F4EFE5]/10 border border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12">
+        <div className="bg-[#FFFFFF] dark:bg-[#181614] p-4 sm:p-5 min-w-0">
+          <p className="font-geo text-[10px] tracking-[0.18em] sm:tracking-[0.22em] uppercase text-[#544B43] dark:text-[#C5BAA8] leading-snug">
             Homepage Visits
           </p>
-          <p className="mt-2 font-mono text-3xl tabular-nums">{data.analytics.pageVisits}</p>
+          <p className="mt-1.5 sm:mt-2 font-mono text-2xl sm:text-3xl tabular-nums">
+            {data.analytics.pageVisits}
+          </p>
         </div>
-        <div className="p-5">
-          <p className="font-geo text-[10px] tracking-[0.22em] uppercase text-[#544B43] dark:text-[#C5BAA8]">
+        <div className="bg-[#FFFFFF] dark:bg-[#181614] p-4 sm:p-5 min-w-0">
+          <p className="font-geo text-[10px] tracking-[0.18em] sm:tracking-[0.22em] uppercase text-[#544B43] dark:text-[#C5BAA8] leading-snug">
             Product Detail Views
           </p>
-          <p className="mt-2 font-mono text-3xl tabular-nums">{totalViews}</p>
+          <p className="mt-1.5 sm:mt-2 font-mono text-2xl sm:text-3xl tabular-nums">
+            {totalViews}
+          </p>
         </div>
-        <div className="p-5">
-          <p className="font-geo text-[10px] tracking-[0.22em] uppercase text-[#544B43] dark:text-[#C5BAA8]">
+        <div className="bg-[#FFFFFF] dark:bg-[#181614] p-4 sm:p-5 min-w-0">
+          <p className="font-geo text-[10px] tracking-[0.18em] sm:tracking-[0.22em] uppercase text-[#544B43] dark:text-[#C5BAA8] leading-snug">
             PDF Downloads
           </p>
-          <p className="mt-2 font-mono text-3xl tabular-nums">{totalDownloads}</p>
+          <p className="mt-1.5 sm:mt-2 font-mono text-2xl sm:text-3xl tabular-nums">
+            {totalDownloads}
+          </p>
         </div>
-        <div className="p-5">
-          <p className="font-geo text-[10px] tracking-[0.22em] uppercase text-[#544B43] dark:text-[#C5BAA8]">
+        <div className="bg-[#FFFFFF] dark:bg-[#181614] p-4 sm:p-5 min-w-0">
+          <p className="font-geo text-[10px] tracking-[0.18em] sm:tracking-[0.22em] uppercase text-[#544B43] dark:text-[#C5BAA8] leading-snug">
             PDF Previews
           </p>
-          <p className="mt-2 font-mono text-3xl tabular-nums">{totalPreviews}</p>
+          <p className="mt-1.5 sm:mt-2 font-mono text-2xl sm:text-3xl tabular-nums">
+            {totalPreviews}
+          </p>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
         {/* Category interest */}
-        <div className="lg:col-span-5 border border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 bg-[#FFFFFF] dark:bg-[#181614] p-6 space-y-4">
+        <div className="lg:col-span-5 border border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 bg-[#FFFFFF] dark:bg-[#181614] p-4 sm:p-6 space-y-4">
           <h2 className="font-display text-lg font-normal pb-3 border-b border-[#1A1A1A]/10 dark:border-[#F4EFE5]/10">
             Category Interest
           </h2>
           {categoryEntries.map((entry) => (
             <div key={entry.id} className="space-y-1.5">
-              <div className="flex items-center justify-between gap-4 font-geo text-sm">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 font-geo text-sm">
                 <span className="font-medium">{entry.label}</span>
-                <span className="font-mono text-xs text-[#544B43] dark:text-[#C5BAA8] tabular-nums">
+                <span className="font-mono text-xs text-[#544B43] dark:text-[#C5BAA8] tabular-nums whitespace-nowrap">
                   {entry.views} views · {entry.downloads} PDFs
                 </span>
               </div>
@@ -142,7 +150,7 @@ export function AnalyticsPanel() {
         </div>
 
         {/* Product views */}
-        <div className="lg:col-span-7 border border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 bg-[#FFFFFF] dark:bg-[#181614] p-6 space-y-4">
+        <div className="lg:col-span-7 border border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 bg-[#FFFFFF] dark:bg-[#181614] p-4 sm:p-6 space-y-4">
           <h2 className="font-display text-lg font-normal pb-3 border-b border-[#1A1A1A]/10 dark:border-[#F4EFE5]/10">
             Most Viewed Products
           </h2>

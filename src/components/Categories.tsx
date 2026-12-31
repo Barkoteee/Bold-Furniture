@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { type CollectionGroup } from '../data/collection';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useSiteStore } from '../store/siteStore';
@@ -13,8 +13,18 @@ interface CategoriesProps {
 }
 
 export function Categories({ onSelectCollection }: CategoriesProps) {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const { sortedRooms, data } = useSiteStore();
+  const roomsEyebrow = lang === 'am' ? t.categoriesSection.eyebrow : data.settings.roomsEyebrow;
+  const roomsTitle =
+    lang === 'am'
+      ? data.settings.bilingual.amRoomsTitle?.trim() || t.categoriesSection.title
+      : data.settings.roomsTitle;
+  const getRoomText = (room: { id: string; title: string; note: string }) => {
+    if (lang !== 'am') return { title: room.title, note: room.note };
+    const amMap = t.categoriesSection.items as Record<string, { title: string; note: string }>;
+    return amMap[room.id] ?? { title: room.title, note: room.note };
+  };
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
@@ -114,7 +124,7 @@ export function Categories({ onSelectCollection }: CategoriesProps) {
     <section
       id="categories"
       ref={sectionRef}
-      className="relative bg-[#ECE5D8] dark:bg-[#1A1816] text-[#1A1A1A] dark:text-[#F4EFE5] overflow-x-clip overflow-y-hidden border-b border-[#1A1A1A]/10 dark:border-[#F4EFE5]/10 transition-colors duration-300"
+      className="relative scroll-mt-14 bg-[#ECE5D8] dark:bg-[#1A1816] text-[#1A1A1A] dark:text-[#F4EFE5] overflow-x-clip overflow-y-hidden border-b border-[#1A1A1A]/10 dark:border-[#F4EFE5]/10 transition-colors duration-300"
     >
       {/* Desktop pinned sideways showroom gallery */}
       <div className="hidden lg:flex flex-col justify-between h-[100svh] min-h-[680px] py-16">
@@ -122,10 +132,10 @@ export function Categories({ onSelectCollection }: CategoriesProps) {
         <div className="mx-auto w-full max-w-[1440px] px-12 flex items-end justify-between gap-8">
           <div>
             <p className="font-geo text-[11px] font-medium tracking-[0.32em] uppercase text-[#6B2208] dark:text-[#F2813C] mb-3">
-              {data.settings.roomsEyebrow}
+              {roomsEyebrow}
             </p>
             <h2 className="font-display text-[clamp(2.1rem,3.6vw,3.1rem)] font-normal leading-[1.08] text-[#1A1A1A] dark:text-[#F4EFE5]">
-              {data.settings.roomsTitle}
+              {roomsTitle}
             </h2>
           </div>
           <p className="font-geo text-xs tracking-[0.22em] uppercase text-[#544B43] dark:text-[#C5BAA8]">
@@ -176,11 +186,11 @@ export function Categories({ onSelectCollection }: CategoriesProps) {
                         {category.index}
                       </span>
                       <h3 className="font-display text-2xl xl:text-[28px] font-normal text-[#1A1A1A] dark:text-[#F4EFE5] group-hover:text-[#EA5B0C] transition-colors whitespace-nowrap">
-                        {category.title}
+                        {getRoomText(category).title}
                       </h3>
                     </div>
                     <p className="font-geo text-sm text-[#544B43] dark:text-[#C5BAA8] text-right max-w-[240px]">
-                      {category.note}
+                      {getRoomText(category).note}
                     </p>
                   </div>
                 </article>
@@ -208,13 +218,13 @@ export function Categories({ onSelectCollection }: CategoriesProps) {
 
       {/* Mobile & Tablet touch swipe cards */}
       <div className="lg:hidden py-14 sm:py-24">
-        <div className="px-5 sm:px-8 flex flex-wrap sm:flex-nowrap items-end justify-between gap-4 mb-6 sm:mb-8">
+        <div className="px-5 sm:px-8 flex flex-nowrap items-end justify-between gap-3 sm:gap-4 mb-6 sm:mb-8">
           <div className="min-w-0 flex-1">
             <p className="font-geo text-[11px] font-medium tracking-[0.26em] sm:tracking-[0.3em] uppercase text-[#6B2208] dark:text-[#F2813C] mb-2">
-              {data.settings.roomsEyebrow}
+              {roomsEyebrow}
             </p>
             <h2 className="font-display text-[clamp(1.65rem,5.5vw,2.75rem)] font-normal leading-[1.1] text-[#1A1A1A] dark:text-[#F4EFE5]">
-              {data.settings.roomsTitle}
+              {roomsTitle}
             </h2>
           </div>
 
@@ -249,7 +259,7 @@ export function Categories({ onSelectCollection }: CategoriesProps) {
               <article
                 key={category.id}
                 onClick={() => onSelectCollection?.(category.group)}
-                className="flex-none w-[82vw] max-w-[380px] sm:max-w-none sm:w-[68vw] snap-start flex flex-col gap-3.5 sm:gap-4 cursor-pointer"
+                className="group flex-none w-[82vw] max-w-[380px] sm:max-w-none sm:w-[68vw] snap-start flex flex-col gap-3.5 sm:gap-4 cursor-pointer active:scale-[0.99] transition-transform duration-150"
               >
                 <div
                   className={`relative w-full aspect-[4/3] overflow-hidden ${
@@ -269,21 +279,28 @@ export function Categories({ onSelectCollection }: CategoriesProps) {
                         : 'object-cover'
                     }`}
                   />
-                  <span className="absolute top-3 left-3 bg-[#121110]/78 backdrop-blur-[2px] px-2 py-0.5 font-geo text-[9px] font-medium tracking-[0.2em] uppercase text-[#F4EFE5]">
+                  <span className="absolute top-3 left-3 bg-[#121110]/82 backdrop-blur-[2px] px-2.5 py-1 font-geo text-[10px] font-medium tracking-[0.2em] uppercase text-[#F4EFE5]">
                     {category.group}
                   </span>
                 </div>
                 <div className="border-t border-[#1A1A1A]/14 dark:border-[#F4EFE5]/14 pt-3">
-                  <div className="flex items-baseline gap-2.5 sm:gap-3">
-                    <span className="font-geo text-xs tracking-[0.2em] text-[#EA5B0C] tabular-nums shrink-0">
-                      {category.index}
-                    </span>
-                    <h3 className="font-display text-xl sm:text-2xl font-normal leading-snug text-[#1A1A1A] dark:text-[#F4EFE5]">
-                      {category.title}
-                    </h3>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-baseline gap-2.5 sm:gap-3 min-w-0">
+                      <span className="font-geo text-xs tracking-[0.2em] text-[#EA5B0C] tabular-nums shrink-0">
+                        {category.index}
+                      </span>
+                      <h3 className="font-display text-xl sm:text-2xl font-normal leading-snug text-[#1A1A1A] dark:text-[#F4EFE5] group-hover:text-[#EA5B0C] transition-colors">
+                        {getRoomText(category).title}
+                      </h3>
+                    </div>
+                    <ArrowUpRight
+                      className="w-4 h-4 mt-1 shrink-0 text-[#1A1A1A]/45 dark:text-[#F4EFE5]/45 group-hover:text-[#EA5B0C] transition-colors"
+                      strokeWidth={1.6}
+                      aria-hidden="true"
+                    />
                   </div>
                   <p className="mt-1.5 font-geo text-[13.5px] sm:text-sm leading-relaxed text-[#544B43] dark:text-[#C5BAA8]">
-                    {category.note}
+                    {getRoomText(category).note}
                   </p>
                 </div>
               </article>
@@ -298,7 +315,7 @@ export function Categories({ onSelectCollection }: CategoriesProps) {
                 type="button"
                 onClick={() => scrollMobileTo(idx)}
                 aria-label={`${t.categoriesSection.viewAriaPrefix} ${category.title}`}
-                className="inline-flex h-10 items-center px-1 cursor-pointer"
+                className="inline-flex h-11 items-center px-1 cursor-pointer"
               >
                 <span
                   className={`block h-[2px] transition-all duration-300 ${

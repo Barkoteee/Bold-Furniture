@@ -57,7 +57,7 @@ export function MediaPanel() {
       {/* Add asset URL form */}
       <form
         onSubmit={handleAdd}
-        className="border border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 bg-[#FFFFFF] dark:bg-[#181614] p-5 grid grid-cols-1 md:grid-cols-12 gap-3 items-end"
+        className="border border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 bg-[#FFFFFF] dark:bg-[#181614] p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-3 items-end"
       >
         <div className="md:col-span-3">
           <label className="block font-geo text-[10px] uppercase tracking-[0.2em] text-[#6B2208] dark:text-[#F2813C] mb-1">
@@ -68,7 +68,7 @@ export function MediaPanel() {
             value={label}
             onChange={(e) => setLabel(e.target.value)}
             placeholder="Walnut Dining Table"
-            className="w-full h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-sm focus:outline-none focus:border-[#EA5B0C]"
+            className="w-full h-11 sm:h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-base sm:text-sm focus:outline-none focus:border-[#EA5B0C]"
           />
         </div>
         <div className="md:col-span-4">
@@ -81,7 +81,7 @@ export function MediaPanel() {
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             placeholder="/assets/... or https://..."
-            className="w-full h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-mono text-xs focus:outline-none focus:border-[#EA5B0C]"
+            className="w-full h-11 sm:h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-mono text-base sm:text-xs focus:outline-none focus:border-[#EA5B0C]"
           />
         </div>
         <div className="md:col-span-2">
@@ -91,7 +91,7 @@ export function MediaPanel() {
           <select
             value={type}
             onChange={(e) => setType(e.target.value as 'image' | 'pdf')}
-            className="w-full h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-sm focus:outline-none focus:border-[#EA5B0C]"
+            className="w-full h-11 sm:h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-base sm:text-sm focus:outline-none focus:border-[#EA5B0C]"
           >
             <option value="image">Image</option>
             <option value="pdf">PDF</option>
@@ -105,13 +105,13 @@ export function MediaPanel() {
             type="text"
             value={tag}
             onChange={(e) => setTag(e.target.value)}
-            className="w-full h-10 px-2.5 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-xs focus:outline-none focus:border-[#EA5B0C]"
+            className="w-full h-11 sm:h-10 px-3 sm:px-2.5 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-base sm:text-xs focus:outline-none focus:border-[#EA5B0C]"
           />
         </div>
         <div className="md:col-span-2">
           <button
             type="submit"
-            className="w-full h-10 inline-flex items-center justify-center gap-1.5 bg-[#EA5B0C] hover:bg-[#6B2208] text-[#FFFFFF] font-geo text-[11px] font-semibold tracking-[0.16em] uppercase cursor-pointer"
+            className="w-full min-h-[44px] sm:h-10 inline-flex items-center justify-center gap-1.5 bg-[#EA5B0C] hover:bg-[#6B2208] text-[#FFFFFF] font-geo text-[11px] font-semibold tracking-[0.16em] uppercase cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" strokeWidth={2} />
             <span>Register</span>
@@ -131,16 +131,16 @@ export function MediaPanel() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search assets by label, URL, or tag..."
-            className="w-full h-10 pl-9 pr-3 bg-[#FFFFFF] dark:bg-[#181614] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-sm focus:outline-none focus:border-[#EA5B0C]"
+            className="w-full h-11 sm:h-10 pl-9 pr-3 bg-[#FFFFFF] dark:bg-[#181614] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-base sm:text-sm focus:outline-none focus:border-[#EA5B0C]"
           />
         </div>
-        <div className="flex items-center gap-1.5">
+        <div className="grid grid-cols-3 sm:flex items-center gap-1.5">
           {(['all', 'image', 'pdf'] as const).map((t) => (
             <button
               key={t}
               type="button"
               onClick={() => setTypeFilter(t)}
-              className={`h-10 px-4 border font-geo text-[11px] font-medium uppercase tracking-[0.14em] cursor-pointer ${
+              className={`min-h-[44px] sm:h-10 px-4 border font-geo text-[11px] font-medium uppercase tracking-[0.14em] cursor-pointer ${
                 typeFilter === t
                   ? 'bg-[#EA5B0C] border-[#EA5B0C] text-[#FFFFFF]'
                   : 'bg-[#FFFFFF] dark:bg-[#181614] border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 hover:border-[#EA5B0C]'
@@ -153,7 +153,7 @@ export function MediaPanel() {
       </div>
 
       {/* Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-4">
         {filtered.map((asset) => (
           <div
             key={asset.id}
@@ -192,7 +192,7 @@ export function MediaPanel() {
                 <button
                   type="button"
                   onClick={() => handleCopy(asset.id, asset.url)}
-                  className="inline-flex items-center gap-1.5 font-geo text-[11px] hover:text-[#EA5B0C] cursor-pointer"
+                  className="inline-flex min-h-[38px] items-center gap-1.5 pr-2 font-geo text-xs sm:text-[11px] hover:text-[#EA5B0C] cursor-pointer"
                 >
                   {copiedId === asset.id ? (
                     <>
@@ -204,24 +204,26 @@ export function MediaPanel() {
                     </>
                   )}
                 </button>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1">
                   <a
                     href={asset.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#544B43] dark:text-[#C5BAA8] hover:text-[#EA5B0C]"
+                    className="inline-flex h-9 w-9 items-center justify-center text-[#544B43] dark:text-[#C5BAA8] hover:text-[#EA5B0C]"
                     title="Open asset"
+                    aria-label={`Open ${asset.label}`}
                   >
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <ExternalLink className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                   </a>
                   {asset.custom && (
                     <button
                       type="button"
                       onClick={() => deleteCustomMedia(asset.id)}
-                      className="text-[#544B43] hover:text-[#DC2626] cursor-pointer"
+                      className="inline-flex h-9 w-9 items-center justify-center text-[#544B43] hover:text-[#DC2626] cursor-pointer"
                       title="Delete custom entry"
+                      aria-label={`Delete ${asset.label}`}
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <Trash2 className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                     </button>
                   )}
                 </div>

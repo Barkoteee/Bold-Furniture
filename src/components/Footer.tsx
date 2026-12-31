@@ -29,9 +29,11 @@ export function Footer({
   onRequestQuote,
   onOpenAdmin,
 }: FooterProps) {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const { visibleCategories, data } = useSiteStore();
   const s = data.settings;
+  const getCatLabel = (cat: { label: string; labelAm?: string }) =>
+    lang === 'am' && cat.labelAm?.trim() ? cat.labelAm : cat.label;
   const emailAddress = s.email;
   const directionsUrl = s.directionsUrl;
   const [callMenuOpen, setCallMenuOpen] = useState(false);
@@ -126,7 +128,7 @@ export function Footer({
                   <div
                     id="footer-call-menu"
                     role="menu"
-                    className="absolute left-0 sm:left-auto sm:right-0 bottom-full mb-2.5 min-w-[240px] w-full sm:w-auto border border-[#F4EFE5]/18 bg-[#121110] shadow-2xl divide-y divide-[#F4EFE5]/12 z-20"
+                    className="bold-sheet-in absolute left-0 sm:left-auto sm:right-0 bottom-full mb-2.5 min-w-[220px] w-full sm:w-auto max-w-full border border-[#F4EFE5]/18 bg-[#121110] shadow-2xl divide-y divide-[#F4EFE5]/12 z-20"
                   >
                     {s.phoneLines.map((line, idx) => (
                       <a
@@ -162,15 +164,15 @@ export function Footer({
       {/* Thin orange line above the footer */}
       <footer className="bg-[#1A1A1A] dark:bg-[#0A0908] border-t border-[#EA5B0C] text-[#B5ACA0] pb-[env(safe-area-inset-bottom)] transition-colors duration-300">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 pt-12 sm:pt-20 pb-8 sm:pb-10">
-          {/* Four-column footer grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-9 sm:gap-10 lg:gap-10">
+          {/* Four-column footer grid (2-col link rhythm on mobile) */}
+          <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-9 sm:gap-10">
             {/* Column 1: Brand */}
-            <div className="lg:col-span-4 max-w-sm">
+            <div className="col-span-2 lg:col-span-4 max-w-sm">
               <button
                 type="button"
                 onClick={() => onNavigate('hero')}
                 aria-label={t.footer.backToTopAria}
-                className="inline-flex items-center gap-3 cursor-pointer focus-visible:outline-offset-4"
+                className="inline-flex items-center gap-3 cursor-pointer focus-visible:outline-offset-4 min-h-[44px]"
               >
                 <BrandMark className="w-7 h-7 shrink-0" tone="orange" />
                 <span className="font-geo text-sm font-semibold tracking-[0.28em] text-[#F4EFE5]">
@@ -178,28 +180,28 @@ export function Footer({
                 </span>
               </button>
 
-              <p className="mt-5 font-display text-lg tracking-[-0.02em] text-[#F4EFE5]">
+              <p className="mt-4 font-display text-lg tracking-[-0.02em] text-[#F4EFE5]">
                 {t.footer.tagline}
               </p>
-              <p className="mt-3 font-geo text-sm leading-relaxed text-[#B5ACA0]">
+              <p className="mt-2.5 font-geo text-sm leading-relaxed text-[#B5ACA0]">
                 {t.footer.studioBlurb}
               </p>
             </div>
 
             {/* Column 2: Shop */}
-            <div className="lg:col-span-2">
-              <h3 className="font-geo text-[11px] font-medium tracking-[0.24em] uppercase text-[#F4EFE5] mb-5">
+            <div className="col-span-1 lg:col-span-2">
+              <h3 className="font-geo text-[11px] font-medium tracking-[0.24em] uppercase text-[#F4EFE5] mb-3.5 sm:mb-5">
                 {t.footer.shopHeading}
               </h3>
-              <ul className="flex flex-col gap-3">
+              <ul className="flex flex-col gap-1 sm:gap-2">
                 {visibleCategories.map((group) => (
                   <li key={group.id}>
                     <button
                       type="button"
                       onClick={() => onSelectCollection(group.id)}
-                      className="font-geo text-sm text-[#B5ACA0] hover:text-[#EA5B0C] transition-colors duration-150 cursor-pointer text-left py-0.5"
+                      className="inline-flex items-center font-geo text-sm text-[#B5ACA0] hover:text-[#EA5B0C] transition-colors duration-150 cursor-pointer text-left py-1.5"
                     >
-                      {group.label}
+                      {getCatLabel(group)}
                     </button>
                   </li>
                 ))}
@@ -207,17 +209,17 @@ export function Footer({
             </div>
 
             {/* Column 3: Company */}
-            <div className="lg:col-span-2">
-              <h3 className="font-geo text-[11px] font-medium tracking-[0.24em] uppercase text-[#F4EFE5] mb-5">
+            <div className="col-span-1 lg:col-span-2">
+              <h3 className="font-geo text-[11px] font-medium tracking-[0.24em] uppercase text-[#F4EFE5] mb-3.5 sm:mb-5">
                 {t.footer.companyHeading}
               </h3>
-              <ul className="flex flex-col gap-3">
+              <ul className="flex flex-col gap-1 sm:gap-2">
                 {companyLinks.map((link) => (
                   <li key={link.label}>
                     <button
                       type="button"
                       onClick={() => onNavigate(link.target)}
-                      className="font-geo text-sm text-[#B5ACA0] hover:text-[#EA5B0C] transition-colors duration-150 cursor-pointer text-left py-0.5"
+                      className="inline-flex items-center font-geo text-sm text-[#B5ACA0] hover:text-[#EA5B0C] transition-colors duration-150 cursor-pointer text-left py-1.5"
                     >
                       {link.label}
                     </button>
@@ -227,8 +229,8 @@ export function Footer({
             </div>
 
             {/* Column 4: Visit us */}
-            <div className="lg:col-span-4">
-              <h3 className="font-geo text-[11px] font-medium tracking-[0.24em] uppercase text-[#F4EFE5] mb-5">
+            <div className="col-span-2 lg:col-span-4">
+              <h3 className="font-geo text-[11px] font-medium tracking-[0.24em] uppercase text-[#F4EFE5] mb-4 sm:mb-5">
                 {t.footer.visitHeading}
               </h3>
               <ul className="flex flex-col gap-3.5 font-geo text-sm text-[#B5ACA0]">
@@ -241,15 +243,15 @@ export function Footer({
                   <div className="flex flex-col gap-2">
                     <p>
                       <span className="text-[#F4EFE5] font-medium mr-1.5">
-                        {s.hqLabel}:
+                        {lang === 'am' ? t.footer.hqLabel : s.hqLabel}:
                       </span>
-                      {s.hqAddress}
+                      {lang === 'am' ? t.footer.hqAddress : s.hqAddress}
                     </p>
                     <p>
                       <span className="text-[#F4EFE5] font-medium mr-1.5">
-                        {s.workshopLabel}:
+                        {lang === 'am' ? t.footer.workshopLabel : s.workshopLabel}:
                       </span>
-                      {s.workshopAddress}
+                      {lang === 'am' ? t.footer.workshopAddress : s.workshopAddress}
                     </p>
                   </div>
                 </li>
@@ -265,7 +267,7 @@ export function Footer({
                       <a
                         key={phone.id}
                         href={phone.href}
-                        className="tabular-nums text-[#B5ACA0] hover:text-[#EA5B0C] transition-colors duration-150 py-0.5 w-fit"
+                        className="inline-flex min-h-[34px] sm:min-h-0 items-center tabular-nums text-[#B5ACA0] hover:text-[#EA5B0C] transition-colors duration-150 py-0.5 w-fit"
                       >
                         {phone.display}
                       </a>
@@ -297,7 +299,7 @@ export function Footer({
                     strokeWidth={1.6}
                     aria-hidden="true"
                   />
-                  <span>{s.footerHoursValue}</span>
+                  <span>{lang === 'am' ? t.footer.hoursValue : s.footerHoursValue}</span>
                 </li>
               </ul>
 
@@ -315,22 +317,22 @@ export function Footer({
 
           {/* Bottom Strip */}
           <div className="mt-10 sm:mt-14 pt-6 sm:pt-8 border-t border-[#F4EFE5]/12 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-5 font-geo text-xs tracking-[0.06em] sm:tracking-[0.08em] text-[#9E958A]">
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-              <p>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+              <p className="w-full sm:w-auto py-1">
                 © {new Date().getFullYear()} BOLD Furniture ·{' '}
                 {t.footer.rightsCountry}
               </p>
               <button
                 type="button"
                 onClick={() => setLegalModal('privacy')}
-                className="hover:text-[#EA5B0C] transition-colors duration-150 cursor-pointer"
+                className="inline-flex min-h-[38px] sm:min-h-0 items-center hover:text-[#EA5B0C] transition-colors duration-150 cursor-pointer"
               >
                 {t.footer.privacy}
               </button>
               <button
                 type="button"
                 onClick={() => setLegalModal('terms')}
-                className="hover:text-[#EA5B0C] transition-colors duration-150 cursor-pointer"
+                className="inline-flex min-h-[38px] sm:min-h-0 items-center hover:text-[#EA5B0C] transition-colors duration-150 cursor-pointer"
               >
                 {t.footer.terms}
               </button>
@@ -340,18 +342,18 @@ export function Footer({
                   e.preventDefault();
                   onOpenAdmin();
                 }}
-                className="hover:text-[#EA5B0C] transition-colors duration-150 cursor-pointer"
+                className="inline-flex min-h-[38px] sm:min-h-0 items-center hover:text-[#EA5B0C] transition-colors duration-150 cursor-pointer"
               >
                 Admin
               </a>
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5">
               <button
                 type="button"
                 onClick={() => onNavigate('hero')}
                 aria-label={t.footer.backToTopAria}
-                className="inline-flex items-center gap-1.5 text-[#F4EFE5] hover:text-[#EA5B0C] transition-colors duration-150 cursor-pointer"
+                className="inline-flex min-h-[40px] sm:min-h-0 items-center gap-1.5 text-[#F4EFE5] hover:text-[#EA5B0C] transition-colors duration-150 cursor-pointer"
               >
                 <span>{t.footer.backToTop}</span>
                 <ArrowUp className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
@@ -378,17 +380,18 @@ export function Footer({
       {/* Lightweight Privacy / Terms modal */}
       {legalModal && (
         <div
-          className="fixed inset-0 z-[80] flex items-center justify-center p-5"
+          className="fixed inset-0 z-[80] flex items-end sm:items-center justify-center p-0 sm:p-5"
           role="dialog"
           aria-modal="true"
           aria-labelledby="footer-legal-title"
         >
           <div
-            className="absolute inset-0 bg-[#0A0908]/75 backdrop-blur-[2px]"
+            className="bold-overlay-in absolute inset-0 bg-[#0A0908]/75 backdrop-blur-[2px]"
             onClick={() => setLegalModal(null)}
             aria-hidden="true"
           />
-          <div className="relative z-10 w-full max-w-md border border-[#F4EFE5]/18 bg-[#1A1A1A] text-[#F4EFE5] p-6 sm:p-8 shadow-2xl">
+          <div className="bold-sheet-in relative z-10 w-full max-w-md rounded-t-[20px] sm:rounded-none border border-[#F4EFE5]/18 bg-[#1A1A1A] text-[#F4EFE5] p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-8 shadow-2xl">
+            <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-[#F4EFE5]/22 sm:hidden" aria-hidden="true" />
             <div className="flex items-center justify-between gap-4 border-b border-[#F4EFE5]/12 pb-4">
               <h3
                 id="footer-legal-title"
@@ -406,7 +409,13 @@ export function Footer({
               </button>
             </div>
             <p className="mt-5 font-geo text-sm leading-relaxed text-[#B5ACA0]">
-              {legalModal === 'privacy' ? s.privacyBody : s.termsBody}
+              {legalModal === 'privacy'
+                ? lang === 'am'
+                  ? t.footer.privacyBody
+                  : s.privacyBody
+                : lang === 'am'
+                ? t.footer.termsBody
+                : s.termsBody}
             </p>
             <button
               type="button"

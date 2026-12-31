@@ -1,9 +1,7 @@
 import {
   createContext,
-  useCallback,
   useContext,
   useEffect,
-  useState,
   type ReactNode,
 } from 'react';
 
@@ -528,21 +526,21 @@ interface LanguageContextValue {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
+const NOOP_SET_LANG = () => {};
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang] = useState<Language>('en');
-
-  const setLang = useCallback((_next: Language) => {
-    // English-only site
-  }, []);
-
   useEffect(() => {
     document.documentElement.lang = 'en';
     document.title = TRANSLATIONS.en.pageTitle;
-    window.localStorage.removeItem(LANG_STORAGE_KEY);
+    try {
+      window.localStorage.removeItem(LANG_STORAGE_KEY);
+    } catch {
+      // Ignore storage access errors
+    }
   }, []);
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang, t: TRANSLATIONS.en }}>
+    <LanguageContext.Provider value={{ lang: 'en', setLang: NOOP_SET_LANG, t: TRANSLATIONS.en }}>
       {children}
     </LanguageContext.Provider>
   );

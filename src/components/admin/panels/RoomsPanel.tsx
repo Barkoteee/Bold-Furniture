@@ -36,7 +36,7 @@ export function RoomsPanel() {
       </div>
 
       {/* Section Heading */}
-      <div className="border border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 bg-[#FFFFFF] dark:bg-[#181614] p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="border border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 bg-[#FFFFFF] dark:bg-[#181614] p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="block font-geo text-[10px] uppercase tracking-[0.2em] text-[#6B2208] dark:text-[#F2813C] mb-1">
             Section Eyebrow
@@ -45,7 +45,7 @@ export function RoomsPanel() {
             type="text"
             value={data.settings.roomsEyebrow}
             onChange={(e) => updateSettings({ roomsEyebrow: e.target.value })}
-            className="w-full h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-sm focus:outline-none focus:border-[#EA5B0C]"
+            className="w-full h-11 sm:h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-base sm:text-sm focus:outline-none focus:border-[#EA5B0C]"
           />
         </div>
         <div>
@@ -56,7 +56,7 @@ export function RoomsPanel() {
             type="text"
             value={data.settings.roomsTitle}
             onChange={(e) => updateSettings({ roomsTitle: e.target.value })}
-            className="w-full h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-sm focus:outline-none focus:border-[#EA5B0C]"
+            className="w-full h-11 sm:h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-base sm:text-sm focus:outline-none focus:border-[#EA5B0C]"
           />
         </div>
       </div>
@@ -66,7 +66,7 @@ export function RoomsPanel() {
         {sortedRooms.map((room, idx) => (
           <div
             key={room.id}
-            className="border border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 bg-[#FFFFFF] dark:bg-[#181614] p-5 sm:p-6 space-y-4"
+            className="border border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 bg-[#FFFFFF] dark:bg-[#181614] p-4 sm:p-6 space-y-4"
           >
             <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#1A1A1A]/10 dark:border-[#F4EFE5]/10">
               <div className="flex items-center gap-3">
@@ -86,19 +86,21 @@ export function RoomsPanel() {
                   type="button"
                   disabled={idx === 0}
                   onClick={() => moveRoom(room.id, 'up')}
-                  className="inline-flex h-8 w-8 items-center justify-center border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 disabled:opacity-35 hover:border-[#EA5B0C] hover:text-[#EA5B0C] cursor-pointer"
+                  aria-label={`Move ${room.title} earlier`}
+                  className="inline-flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 disabled:opacity-35 hover:border-[#EA5B0C] hover:text-[#EA5B0C] cursor-pointer"
                   title="Move earlier"
                 >
-                  <ArrowUp className="w-3.5 h-3.5" strokeWidth={1.75} />
+                  <ArrowUp className="w-4 h-4 sm:w-3.5 sm:h-3.5" strokeWidth={1.75} />
                 </button>
                 <button
                   type="button"
                   disabled={idx === sortedRooms.length - 1}
                   onClick={() => moveRoom(room.id, 'down')}
-                  className="inline-flex h-8 w-8 items-center justify-center border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 disabled:opacity-35 hover:border-[#EA5B0C] hover:text-[#EA5B0C] cursor-pointer"
+                  aria-label={`Move ${room.title} later`}
+                  className="inline-flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 disabled:opacity-35 hover:border-[#EA5B0C] hover:text-[#EA5B0C] cursor-pointer"
                   title="Move later"
                 >
-                  <ArrowDown className="w-3.5 h-3.5" strokeWidth={1.75} />
+                  <ArrowDown className="w-4 h-4 sm:w-3.5 sm:h-3.5" strokeWidth={1.75} />
                 </button>
               </div>
             </div>
@@ -124,7 +126,7 @@ export function RoomsPanel() {
                   onClick={() =>
                     setPickerRoomId((prev) => (prev === room.id ? null : room.id))
                   }
-                  className="w-full h-9 inline-flex items-center justify-center gap-2 border border-[#1A1A1A]/18 dark:border-[#F4EFE5]/18 font-geo text-[11px] font-medium tracking-[0.14em] uppercase hover:border-[#EA5B0C] hover:text-[#EA5B0C] cursor-pointer"
+                  className="w-full min-h-[44px] sm:h-9 inline-flex items-center justify-center gap-2 border border-[#1A1A1A]/18 dark:border-[#F4EFE5]/18 font-geo text-[11px] font-medium tracking-[0.14em] uppercase hover:border-[#EA5B0C] hover:text-[#EA5B0C] cursor-pointer"
                 >
                   <ImageIcon className="w-3.5 h-3.5" strokeWidth={1.75} />
                   <span>{pickerRoomId === room.id ? 'Close Picker' : 'Choose Image'}</span>
@@ -145,7 +147,7 @@ export function RoomsPanel() {
                         updateRoom(room.id, { title: e.target.value });
                         markSaved(room.id);
                       }}
-                      className="w-full h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-sm focus:outline-none focus:border-[#EA5B0C]"
+                      className="w-full h-11 sm:h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-base sm:text-sm focus:outline-none focus:border-[#EA5B0C]"
                     />
                   </div>
                   <div>
@@ -158,7 +160,7 @@ export function RoomsPanel() {
                         updateRoom(room.id, { group: e.target.value as CollectionGroup });
                         markSaved(room.id);
                       }}
-                      className="w-full h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-sm focus:outline-none focus:border-[#EA5B0C]"
+                      className="w-full h-11 sm:h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-base sm:text-sm focus:outline-none focus:border-[#EA5B0C]"
                     >
                       {sortedCategories.map((cat) => (
                         <option key={cat.id} value={cat.id}>
@@ -180,7 +182,7 @@ export function RoomsPanel() {
                       updateRoom(room.id, { note: e.target.value });
                       markSaved(room.id);
                     }}
-                    className="w-full h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-sm focus:outline-none focus:border-[#EA5B0C]"
+                    className="w-full h-11 sm:h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-base sm:text-sm focus:outline-none focus:border-[#EA5B0C]"
                   />
                 </div>
 
@@ -196,7 +198,7 @@ export function RoomsPanel() {
                         updateRoom(room.id, { image: e.target.value });
                         markSaved(room.id);
                       }}
-                      className="w-full h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-mono text-xs focus:outline-none focus:border-[#EA5B0C]"
+                      className="w-full h-11 sm:h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-mono text-base sm:text-xs focus:outline-none focus:border-[#EA5B0C]"
                     />
                   </div>
                   <div>
@@ -211,7 +213,7 @@ export function RoomsPanel() {
                         });
                         markSaved(room.id);
                       }}
-                      className="w-full h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-sm focus:outline-none focus:border-[#EA5B0C]"
+                      className="w-full h-11 sm:h-10 px-3 bg-[#F4EFE5] dark:bg-[#121110] border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 font-geo text-base sm:text-sm focus:outline-none focus:border-[#EA5B0C]"
                     >
                       <option value="cover">Cover</option>
                       <option value="contain">Contain</option>
@@ -222,7 +224,7 @@ export function RoomsPanel() {
             </div>
 
             {pickerRoomId === room.id && (
-              <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2 pt-3 border-t border-[#1A1A1A]/10 dark:border-[#F4EFE5]/10">
+              <div className="grid grid-cols-3 sm:grid-cols-6 md:grid-cols-8 gap-2 pt-3 border-t border-[#1A1A1A]/10 dark:border-[#F4EFE5]/10">
                 {imageAssets.map((asset) => (
                   <button
                     key={asset.id}

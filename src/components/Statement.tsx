@@ -47,7 +47,7 @@ export function Statement() {
     <section
       id="statement"
       ref={sectionRef}
-      className="relative overflow-x-clip overflow-y-hidden bg-[#F4EFE5] dark:bg-[#121110] py-16 sm:py-32 lg:py-48 border-b border-[#1A1A1A]/10 dark:border-[#F4EFE5]/10 transition-colors duration-300"
+      className="relative overflow-x-clip overflow-y-hidden bg-[#F4EFE5] dark:bg-[#121110] py-14 sm:py-32 lg:py-48 border-b border-[#1A1A1A]/10 dark:border-[#F4EFE5]/10 transition-colors duration-300"
     >
       {/* Subtle diagonal morning shadow sweep across wall */}
       <div
@@ -66,7 +66,7 @@ export function Statement() {
             {t.statement.eyebrow}
           </p>
 
-          <h2 className="font-display text-[clamp(2rem,5.8vw,4.9rem)] font-light leading-[1.1] sm:leading-[1.08] tracking-[-0.02em] text-[#1A1A1A] dark:text-[#F4EFE5]">
+          <h2 className="font-display text-[clamp(1.7rem,6.8vw,4.9rem)] font-light leading-[1.12] sm:leading-[1.08] tracking-[-0.02em] text-[#1A1A1A] dark:text-[#F4EFE5]">
             {t.statement.words.map((word, idx) => (
               <span
                 key={`${lang}-${idx}`}

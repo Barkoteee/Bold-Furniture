@@ -227,9 +227,10 @@ export function HeroChair3D({ controllerRef, ready }: HeroChair3DProps) {
 
       // Lift chair into upper-middle gallery band on mobile so lower-third copy stays completely clear
       const isNarrowPhone = viewAspect < 0.62;
-      const baseY = isDesktop ? -0.08 : isNarrowPhone ? 0.72 : 0.52;
+      const isTallPhone = viewAspect < 0.52;
+      const baseY = isDesktop ? -0.08 : isTallPhone ? 0.8 : isNarrowPhone ? 0.68 : 0.52;
       const entranceY = (1 - currentReveal) * -0.16;
-      const mobileScale = isDesktop ? 1.18 : isNarrowPhone ? 0.94 : 0.98;
+      const mobileScale = isDesktop ? 1.18 : isNarrowPhone ? 0.92 : 0.98;
       const centerScale = 1 + archBell * (isDesktop ? 0.08 : 0.05);
       const finalScale = mobileScale * centerScale * (0.94 + currentReveal * 0.06);
 

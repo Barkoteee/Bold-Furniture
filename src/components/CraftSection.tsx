@@ -37,7 +37,7 @@ export function CraftSection() {
     <section
       id="craft"
       ref={sectionRef}
-      className="relative bg-[#1A1A1A] dark:bg-[#0D0B0A] text-[#F4EFE5] border-b border-[#F4EFE5]/10 transition-colors duration-300"
+      className="relative scroll-mt-14 bg-[#1A1A1A] dark:bg-[#0D0B0A] text-[#F4EFE5] border-b border-[#F4EFE5]/10 transition-colors duration-300"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-16 sm:py-32 lg:py-36">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-14 lg:gap-20 items-start">
@@ -49,6 +49,41 @@ export function CraftSection() {
             <h2 className="font-display text-[clamp(1.85rem,4.5vw,3.6rem)] font-normal leading-[1.08] sm:leading-[1.06] text-[#F4EFE5]">
               {t.craft.title}
             </h2>
+
+            {/* Mobile quick-jump chapter stepper */}
+            <div
+              className="mt-6 lg:hidden flex items-center gap-2 border-t border-[#F4EFE5]/14 pt-4"
+              role="tablist"
+              aria-label="Story chapters"
+            >
+              {chapters.map((item, idx) => {
+                const isSelected = idx === activeIdx;
+                return (
+                  <button
+                    key={item.id}
+                    role="tab"
+                    type="button"
+                    aria-selected={isSelected}
+                    onClick={() => {
+                      setActiveIdx(idx);
+                      document
+                        .getElementById(`craft-step-${item.id}`)
+                        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }}
+                    className={`relative flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 border-b-2 px-2 font-geo text-[11px] tracking-[0.18em] uppercase transition-colors cursor-pointer ${
+                      isSelected
+                        ? 'border-[#EA5B0C] text-[#F4EFE5]'
+                        : 'border-[#F4EFE5]/16 text-[#F4EFE5]/55 hover:text-[#F4EFE5]/85'
+                    }`}
+                  >
+                    <span className={`tabular-nums ${isSelected ? 'text-[#EA5B0C]' : ''}`}>
+                      {item.index}
+                    </span>
+                    <span className="truncate">{item.eyebrow}</span>
+                  </button>
+                );
+              })}
+            </div>
 
             <div className="mt-10 hidden lg:block border-t border-[#F4EFE5]/14 pt-8">
               <div className="flex items-baseline gap-4">
@@ -89,8 +124,9 @@ export function CraftSection() {
               const isActive = idx === activeIdx;
               return (
                 <div
+                  id={`craft-step-${chapter.id}`}
                   key={chapter.id}
-                  className="craft-step py-8 sm:py-12 lg:py-16"
+                  className="craft-step scroll-mt-20 py-8 sm:py-12 lg:py-16"
                 >
                   <button
                     type="button"

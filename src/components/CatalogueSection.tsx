@@ -4,7 +4,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { useSiteStore } from '../store/siteStore';
 
 export function CatalogueSection() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const { data, trackCatalogueDownload, trackCataloguePreview } = useSiteStore();
   const catalogue = data.mainCatalogue;
   const bookRef = useRef<HTMLDivElement>(null);
@@ -72,7 +72,7 @@ export function CatalogueSection() {
   return (
     <section
       id="catalogue"
-      className="relative overflow-x-clip overflow-y-hidden bg-[#ECE5D8] dark:bg-[#1A1816] py-16 sm:py-32 lg:py-40 border-b border-[#1A1A1A]/10 dark:border-[#F4EFE5]/10 transition-colors duration-300"
+      className="relative scroll-mt-14 overflow-x-clip overflow-y-hidden bg-[#ECE5D8] dark:bg-[#1A1816] py-16 sm:py-32 lg:py-40 border-b border-[#1A1A1A]/10 dark:border-[#F4EFE5]/10 transition-colors duration-300"
     >
       {/* Quiet diagonal sunlight wash */}
       <div
@@ -157,31 +157,37 @@ export function CatalogueSection() {
           </div>
 
           {/* Right: Editorial copy + Real PDF download & view buttons */}
-          <div className="lg:col-span-6 lg:pl-8 max-w-xl">
+          <div className="lg:col-span-6 lg:pl-8 max-w-xl mx-auto lg:mx-0 text-center lg:text-left">
             <p className="font-geo text-[11px] font-medium tracking-[0.28em] sm:tracking-[0.32em] uppercase text-[#6B2208] dark:text-[#F2813C] mb-3 sm:mb-4">
-              {catalogue.eyebrow}
+              {lang === 'am' ? t.catalogue.eyebrow : catalogue.eyebrow}
             </p>
             <h2 className="font-display text-[clamp(1.85rem,4.6vw,3.8rem)] font-normal leading-[1.08] sm:leading-[1.06] text-[#1A1A1A] dark:text-[#F4EFE5]">
-              {catalogue.title}
+              {lang === 'am' ? t.catalogue.title : catalogue.title}
             </h2>
             <p className="mt-4 sm:mt-6 font-geo text-[15px] sm:text-lg leading-relaxed text-[#544B43] dark:text-[#C5BAA8]">
-              {catalogue.body}
+              {lang === 'am' ? t.catalogue.body : catalogue.body}
             </p>
 
-            <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
+            <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center lg:justify-start gap-3 sm:gap-4">
               <a
                 href={catalogue.pdfUrl}
                 download={catalogue.downloadFileName}
                 onClick={handleDownload}
                 aria-busy={downloading}
-                className="group inline-flex w-full sm:w-auto items-center justify-center gap-3 bg-[#1A1A1A] dark:bg-[#EA5B0C] px-6 sm:px-8 py-4 font-geo text-xs font-medium tracking-[0.2em] sm:tracking-[0.22em] uppercase text-[#F4EFE5] transition-colors duration-300 ease-out hover:bg-[#EA5B0C] dark:hover:bg-[#6B2208] whitespace-nowrap min-h-[50px]"
+                className="group inline-flex w-full sm:w-auto items-center justify-center gap-3 bg-[#1A1A1A] dark:bg-[#EA5B0C] px-6 sm:px-8 py-4 font-geo text-xs font-medium tracking-[0.2em] sm:tracking-[0.22em] uppercase text-[#F4EFE5] transition-all duration-300 ease-out hover:bg-[#EA5B0C] dark:hover:bg-[#6B2208] active:scale-[0.99] whitespace-nowrap min-h-[50px]"
               >
                 {downloading ? (
                   <Loader2 className="w-4 h-4 shrink-0 animate-spin" strokeWidth={1.75} />
                 ) : (
                   <ArrowDownToLine className="w-4 h-4 shrink-0" strokeWidth={1.75} />
                 )}
-                <span>{downloading ? 'Downloading...' : catalogue.downloadLabel}</span>
+                <span>
+                  {downloading
+                    ? 'Downloading...'
+                    : lang === 'am'
+                    ? t.catalogue.downloadBtn
+                    : catalogue.downloadLabel}
+                </span>
               </a>
 
               <a
@@ -191,7 +197,7 @@ export function CatalogueSection() {
                 onClick={() => trackCataloguePreview('main')}
                 className="inline-flex w-full sm:w-auto items-center justify-center gap-2 border border-[#1A1A1A]/25 dark:border-[#F4EFE5]/25 px-6 py-4 font-geo text-xs font-medium tracking-[0.2em] uppercase text-[#1A1A1A] dark:text-[#F4EFE5] transition-colors duration-200 hover:border-[#EA5B0C] hover:text-[#EA5B0C] whitespace-nowrap min-h-[50px]"
               >
-                <span>{catalogue.previewLabel}</span>
+                <span>{lang === 'am' ? t.catalogue.previewBtn : catalogue.previewLabel}</span>
                 <ExternalLink className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
               </a>
             </div>

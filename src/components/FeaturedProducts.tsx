@@ -34,12 +34,12 @@ const THUMB_SHAPES = [
 ] as const;
 
 const MOBILE_CARD_SHAPES = [
-  'rounded-[36px_6px_36px_6px]',
-  'rounded-[48px_48px_6px_6px]',
-  'rounded-[6px_38px_6px_38px]',
-  'rounded-[48px_10px_10px_48px]',
-  'rounded-[6px_44px_6px_6px]',
-  'rounded-[38px_38px_38px_8px]',
+  'rounded-[22px_4px_22px_4px] sm:rounded-[36px_6px_36px_6px]',
+  'rounded-[28px_28px_4px_4px] sm:rounded-[48px_48px_6px_6px]',
+  'rounded-[4px_24px_4px_24px] sm:rounded-[6px_38px_6px_38px]',
+  'rounded-[28px_8px_8px_28px] sm:rounded-[48px_10px_10px_48px]',
+  'rounded-[4px_26px_4px_4px] sm:rounded-[6px_44px_6px_6px]',
+  'rounded-[24px_24px_24px_6px] sm:rounded-[38px_38px_38px_8px]',
 ] as const;
 
 export function FeaturedProducts({
@@ -48,7 +48,7 @@ export function FeaturedProducts({
   activeGroup,
   onGroupChange,
 }: FeaturedProductsProps) {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const {
     visibleCategories,
     visibleProducts: allVisibleProducts,
@@ -56,8 +56,26 @@ export function FeaturedProducts({
     trackProductView,
     trackCatalogueDownload,
   } = useSiteStore();
+  const getCatLabel = (cat: { label: string; labelAm?: string }) =>
+    lang === 'am' && cat.labelAm?.trim() ? cat.labelAm : cat.label;
+  const getProductCopy = (p: {
+    name: string;
+    series: string;
+    category: string;
+    summary: string;
+    nameAm?: string;
+    seriesAm?: string;
+    categoryAm?: string;
+    summaryAm?: string;
+  }) => ({
+    name: lang === 'am' && p.nameAm?.trim() ? p.nameAm : p.name,
+    series: lang === 'am' && p.seriesAm?.trim() ? p.seriesAm : p.series,
+    category: lang === 'am' && p.categoryAm?.trim() ? p.categoryAm : p.category,
+    summary: lang === 'am' && p.summaryAm?.trim() ? p.summaryAm : p.summary,
+  });
   const sectionRef = useRef<HTMLElement>(null);
   const stageImageRef = useRef<HTMLImageElement>(null);
+  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const [activeIndex, setActiveIndex] = useState(0);
   const [selected, setSelected] = useState<ProductItem | null>(null);
 
@@ -78,9 +96,13 @@ export function FeaturedProducts({
     trackProductView(product.id);
   };
 
-  // Reset highlighted index when collection category changes
+  // Reset highlighted index and gently center the active category tab on mobile
   useEffect(() => {
     setActiveIndex(0);
+    const activeTab = tabRefs.current[activeGroup];
+    if (activeTab && window.innerWidth < 768) {
+      activeTab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
   }, [activeGroup]);
 
   const activeProduct = visibleProducts[activeIndex] ?? visibleProducts[0];
@@ -151,21 +173,21 @@ export function FeaturedProducts({
     <section
       id="featured"
       ref={sectionRef}
-      className="relative bg-[#F4EFE5] dark:bg-[#121110] py-14 sm:py-24 lg:py-28 border-b border-[#1A1A1A]/10 dark:border-[#F4EFE5]/10 transition-colors duration-300"
+      className="relative scroll-mt-14 bg-[#F4EFE5] dark:bg-[#121110] py-14 sm:py-24 lg:py-28 border-b border-[#1A1A1A]/10 dark:border-[#F4EFE5]/10 transition-colors duration-300"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Compact editorial header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-5 mb-6 sm:mb-9">
           <div className="max-w-xl">
             <p className="font-geo text-[11px] font-medium tracking-[0.28em] sm:tracking-[0.32em] uppercase text-[#6B2208] dark:text-[#F2813C] mb-2.5 sm:mb-3">
-              {data.settings.featuredEyebrow}
+              {lang === 'am' ? t.featured.eyebrow : data.settings.featuredEyebrow}
             </p>
             <h2 className="font-display text-[clamp(1.8rem,4vw,3.4rem)] font-normal leading-[1.08] sm:leading-[1.06] text-[#1A1A1A] dark:text-[#F4EFE5]">
-              {data.settings.featuredTitle}
+              {lang === 'am' ? t.featured.title : data.settings.featuredTitle}
             </h2>
           </div>
           <p className="font-geo text-[13.5px] sm:text-sm text-[#544B43] dark:text-[#C5BAA8] max-w-xs md:text-right">
-            {data.settings.featuredSubtitle}
+            {lang === 'am' ? t.featured.subtitle : data.settings.featuredSubtitle}
           </p>
         </div>
 
@@ -173,7 +195,7 @@ export function FeaturedProducts({
         <div
           role="tablist"
           aria-label="Furniture collection categories"
-          className="no-scrollbar flex items-center gap-6 sm:gap-10 overflow-x-auto border-b border-[#1A1A1A]/14 dark:border-[#F4EFE5]/14 mb-8 sm:mb-12"
+          className="no-scrollbar tabs-scroll-fade flex items-center gap-6 sm:gap-10 overflow-x-auto pr-8 md:pr-0 border-b border-[#1A1A1A]/14 dark:border-[#F4EFE5]/14 mb-8 sm:mb-12"
         >
           {visibleCategories.map((group) => {
             const isSelected = group.id === activeGroup;
@@ -183,6 +205,9 @@ export function FeaturedProducts({
             return (
               <button
                 key={group.id}
+                ref={(el) => {
+                  tabRefs.current[group.id] = el;
+                }}
                 role="tab"
                 type="button"
                 aria-selected={isSelected}
@@ -194,7 +219,7 @@ export function FeaturedProducts({
                     : 'text-[#544B43] dark:text-[#C5BAA8] hover:text-[#1A1A1A] dark:hover:text-[#F4EFE5]'
                 }`}
               >
-                <span>{group.label}</span>
+                <span>{getCatLabel(group)}</span>
                 <span
                   className={`text-[10px] tabular-nums tracking-[0.12em] ${
                     isSelected
@@ -260,10 +285,10 @@ export function FeaturedProducts({
                 <div className="min-w-0">
                   <p className="font-geo text-[11px] tracking-[0.24em] uppercase text-[#6B2208] dark:text-[#F2813C]">
                     {activeProduct.modelCode ? `${activeProduct.modelCode} · ` : ''}
-                    {activeProduct.series} · {activeProduct.category}
+                    {getProductCopy(activeProduct).series} · {getProductCopy(activeProduct).category}
                   </p>
                   <h3 className="mt-1.5 font-display text-2xl xl:text-[26px] font-normal text-[#1A1A1A] dark:text-[#F4EFE5] group-hover:text-[#EA5B0C] transition-colors">
-                    {activeProduct.name}
+                    {getProductCopy(activeProduct).name}
                   </h3>
                 </div>
 
@@ -274,7 +299,7 @@ export function FeaturedProducts({
               </div>
 
               <p className="mt-2.5 font-geo text-sm leading-relaxed text-[#544B43] dark:text-[#C5BAA8] max-w-xl">
-                {activeProduct.summary}
+                {getProductCopy(activeProduct).summary}
               </p>
             </button>
           </div>
@@ -346,7 +371,7 @@ export function FeaturedProducts({
                         {product.modelCode
                           ? `${product.modelCode} · `
                           : ''}
-                        {product.category}
+                        {getProductCopy(product).category}
                       </p>
                       <h3
                         className={`mt-0.5 font-display text-xl xl:text-[22px] font-normal truncate transition-colors ${
@@ -355,7 +380,7 @@ export function FeaturedProducts({
                             : 'text-[#1A1A1A] dark:text-[#F4EFE5] group-hover:text-[#EA5B0C]'
                         }`}
                       >
-                        {product.name}
+                        {getProductCopy(product).name}
                       </h3>
                     </div>
 
@@ -396,9 +421,10 @@ export function FeaturedProducts({
 
         {/* Mobile & Tablet: Compact 2-column editorial grid */}
         <div className="lg:hidden">
-          <div className="grid grid-cols-2 gap-x-3.5 gap-y-6 sm:gap-x-6 sm:gap-y-8">
+          <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-6 sm:gap-y-8">
             {visibleProducts.map((product, idx) => {
               const isCardContain = product.imageFit === 'contain';
+              const copy = getProductCopy(product);
               return (
                 <button
                   key={product.id}
@@ -407,10 +433,10 @@ export function FeaturedProducts({
                     setActiveIndex(idx);
                     openProductDrawer(product);
                   }}
-                  className="group block w-full text-left cursor-pointer"
+                  className="group flex flex-col h-full w-full text-left cursor-pointer active:scale-[0.985] transition-transform duration-150"
                 >
                   <div
-                    className={`relative w-full aspect-[4/3] sm:aspect-[16/11] overflow-hidden ${
+                    className={`relative w-full aspect-[4/3] sm:aspect-[16/11] overflow-hidden shrink-0 ${
                       isCardContain
                         ? 'bg-[#FFFFFF]'
                         : 'bg-[#E3DAC9] dark:bg-[#221F1C]'
@@ -422,21 +448,21 @@ export function FeaturedProducts({
                       loading="lazy"
                       decoding="async"
                       className={`w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.04] ${
-                        isCardContain ? 'object-contain p-3' : 'object-cover'
+                        isCardContain ? 'object-contain p-2 sm:p-3' : 'object-cover'
                       }`}
                     />
                   </div>
 
-                  <div className="mt-2.5 sm:mt-3 flex items-start justify-between gap-2 sm:gap-3 border-t border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 pt-2.5 sm:pt-3">
+                  <div className="mt-2.5 sm:mt-3 flex-1 flex items-start justify-between gap-1.5 sm:gap-3 border-t border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 pt-2.5 sm:pt-3">
                     <div className="min-w-0">
-                      <p className="font-geo text-[9px] sm:text-[10px] tracking-[0.12em] sm:tracking-[0.22em] uppercase text-[#6B2208] dark:text-[#F2813C] line-clamp-1">
+                      <p className="font-geo text-[10px] tracking-[0.12em] sm:tracking-[0.22em] uppercase text-[#6B2208] dark:text-[#F2813C] line-clamp-1">
                         <span className="tabular-nums mr-1.5 sm:mr-2 text-[#EA5B0C]">
                           {String(idx + 1).padStart(2, '0')}
                         </span>
-                        {product.modelCode ? product.modelCode : product.category}
+                        {product.modelCode ? product.modelCode : copy.category}
                       </p>
-                      <h3 className="mt-1 font-display text-[15px] leading-snug sm:text-lg font-normal text-[#1A1A1A] dark:text-[#F4EFE5] group-hover:text-[#EA5B0C] transition-colors">
-                        {product.name}
+                      <h3 className="mt-1 font-display text-[14px] leading-snug sm:text-lg font-normal text-[#1A1A1A] dark:text-[#F4EFE5] group-hover:text-[#EA5B0C] transition-colors line-clamp-2">
+                        {copy.name}
                       </h3>
                     </div>
                     <ArrowUpRight
@@ -476,16 +502,16 @@ export function FeaturedProducts({
           aria-labelledby="drawer-product-title"
         >
           <div
-            className="absolute inset-0 bg-[#1A1A1A]/60 backdrop-blur-[2px]"
+            className="bold-overlay-in absolute inset-0 bg-[#1A1A1A]/60 backdrop-blur-[2px]"
             onClick={() => setSelected(null)}
             aria-hidden="true"
           />
 
-          <div className="relative z-10 flex h-[100dvh] w-full max-w-lg flex-col bg-[#F4EFE5] dark:bg-[#171513] text-[#1A1A1A] dark:text-[#F4EFE5] shadow-2xl overflow-y-auto overscroll-contain">
+          <div className="bold-drawer-in relative z-10 flex h-[100dvh] w-full max-w-lg flex-col bg-[#F4EFE5] dark:bg-[#171513] text-[#1A1A1A] dark:text-[#F4EFE5] shadow-2xl overflow-y-auto overscroll-contain">
             <div className="sticky top-0 z-10 flex items-center justify-between px-5 sm:px-8 min-h-[56px] pt-[env(safe-area-inset-top)] bg-[#F4EFE5]/95 dark:bg-[#171513]/95 backdrop-blur-sm border-b border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 shrink-0">
               <span className="font-geo text-[11px] tracking-[0.22em] sm:tracking-[0.26em] uppercase text-[#6B2208] dark:text-[#F2813C] truncate pr-3">
                 {selected.modelCode ? `${selected.modelCode} · ` : ''}
-                {selected.category}
+                {getProductCopy(selected).category}
               </span>
               <button
                 type="button"
@@ -518,16 +544,16 @@ export function FeaturedProducts({
             <div className="flex-1 flex flex-col justify-between px-5 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-8 gap-6 sm:gap-8">
               <div>
                 <p className="font-geo text-[11px] tracking-[0.22em] sm:tracking-[0.24em] uppercase text-[#6B2208] dark:text-[#F2813C] mb-2">
-                  {selected.series}
+                  {getProductCopy(selected).series}
                 </p>
                 <h3
                   id="drawer-product-title"
                   className="font-display text-2xl sm:text-4xl font-normal leading-tight text-[#1A1A1A] dark:text-[#F4EFE5]"
                 >
-                  {selected.name}
+                  {getProductCopy(selected).name}
                 </h3>
                 <p className="mt-4 sm:mt-5 font-geo text-[15px] sm:text-base leading-relaxed text-[#544B43] dark:text-[#C5BAA8]">
-                  {selected.summary}
+                  {getProductCopy(selected).summary}
                 </p>
 
                 {selected.specs && (

@@ -42,6 +42,7 @@ html {
   color: var(--ink);
   font-family: var(--font-sans);
   scroll-behavior: auto;
+  scroll-padding-top: 64px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -52,6 +53,12 @@ body {
   overflow-x: clip;
   min-height: 100svh;
   transition: background-color 280ms ease, color 280ms ease;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 /* Heavy architectural display font — reserved strictly for the Hero section */
@@ -196,13 +203,117 @@ body {
   outline-offset: 2px;
 }
 
+/* Mobile tabs right-edge fade hint */
+.tabs-scroll-fade {
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+}
+@media (min-width: 768px) {
+  .tabs-scroll-fade {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* Smooth compositor-only mobile sheet, drawer, and overlay motion */
+@keyframes boldFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes boldSheetUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes boldDrawerIn {
+  from {
+    opacity: 0.4;
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes boldScrollCue {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(0, 6px, 0);
+    opacity: 0.38;
+  }
+}
+
+.bold-overlay-in {
+  animation: boldFadeIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.bold-sheet-in {
+  animation: boldSheetUp 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes boldDrawerInLeft {
+  from {
+    opacity: 0.4;
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.bold-drawer-in-left {
+  animation: boldDrawerInLeft 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.bold-drawer-in {
+  animation: boldSheetUp 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (min-width: 640px) {
+  .bold-drawer-in {
+    animation: boldDrawerIn 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+.bold-scroll-cue {
+  animation: boldScrollCue 2.2s ease-in-out infinite;
+}
+
 /* Respect reduced motion preferences globally */
 @media (prefers-reduced-motion: reduce) {
   .sunlight-band,
-  .sunlight-band-secondary {
+  .sunlight-band-secondary,
+  .bold-scroll-cue {
     animation: none !important;
+  }
+
+  .sunlight-band,
+  .sunlight-band-secondary {
     opacity: 0.22 !important;
     transform: translate3d(0, 0, 0) rotate(-18deg) !important;
+  }
+
+  .bold-overlay-in,
+  .bold-sheet-in,
+  .bold-drawer-in,
+  .bold-drawer-in-left {
+    animation: none !important;
   }
 
   .bold-nav-link::after,
