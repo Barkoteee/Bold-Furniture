@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { CATEGORIES, type CollectionGroup } from '../data/collection';
+import { type CollectionGroup } from '../data/collection';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useSiteStore } from '../store/siteStore';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -13,6 +14,7 @@ interface CategoriesProps {
 
 export function Categories({ onSelectCollection }: CategoriesProps) {
   const { t } = useLanguage();
+  const { sortedRooms, data } = useSiteStore();
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
@@ -82,7 +84,7 @@ export function Categories({ onSelectCollection }: CategoriesProps) {
   const scrollMobileTo = (index: number) => {
     const scroller = mobileScrollerRef.current;
     if (!scroller) return;
-    const clamped = Math.max(0, Math.min(CATEGORIES.length - 1, index));
+    const clamped = Math.max(0, Math.min(sortedRooms.length - 1, index));
     const child = scroller.children[clamped] as HTMLElement | undefined;
     if (child) {
       const padLeft = parseFloat(window.getComputedStyle(scroller).paddingLeft) || 20;
@@ -120,10 +122,10 @@ export function Categories({ onSelectCollection }: CategoriesProps) {
         <div className="mx-auto w-full max-w-[1440px] px-12 flex items-end justify-between gap-8">
           <div>
             <p className="font-geo text-[11px] font-medium tracking-[0.32em] uppercase text-[#6B2208] dark:text-[#F2813C] mb-3">
-              {t.categoriesSection.eyebrow}
+              {data.settings.roomsEyebrow}
             </p>
             <h2 className="font-display text-[clamp(2.1rem,3.6vw,3.1rem)] font-normal leading-[1.08] text-[#1A1A1A] dark:text-[#F4EFE5]">
-              {t.categoriesSection.title}
+              {data.settings.roomsTitle}
             </h2>
           </div>
           <p className="font-geo text-xs tracking-[0.22em] uppercase text-[#544B43] dark:text-[#C5BAA8]">
@@ -137,12 +139,7 @@ export function Categories({ onSelectCollection }: CategoriesProps) {
             ref={trackRef}
             className="flex items-stretch gap-10 pl-12 pr-20 will-change-transform"
           >
-            {CATEGORIES.map((category) => {
-              const copy =
-                t.categoriesSection.items[
-                  category.id as keyof typeof t.categoriesSection.items
-                ];
-              return (
+            {sortedRooms.map((category) => (
                 <article
                   key={category.id}
                   onClick={() => onSelectCollection?.(category.group)}
@@ -158,7 +155,7 @@ export function Categories({ onSelectCollection }: CategoriesProps) {
                     <div className="category-art w-full h-full transition-transform duration-700 ease-out group-hover:scale-[1.04]">
                       <img
                         src={category.image}
-                        alt={copy ? copy.alt : category.imageAlt}
+                        alt={category.imageAlt}
                         loading="lazy"
                         decoding="async"
                         className={`w-full h-full ${
@@ -179,16 +176,15 @@ export function Categories({ onSelectCollection }: CategoriesProps) {
                         {category.index}
                       </span>
                       <h3 className="font-display text-2xl xl:text-[28px] font-normal text-[#1A1A1A] dark:text-[#F4EFE5] group-hover:text-[#EA5B0C] transition-colors whitespace-nowrap">
-                        {copy ? copy.title : category.title}
+                        {category.title}
                       </h3>
                     </div>
                     <p className="font-geo text-sm text-[#544B43] dark:text-[#C5BAA8] text-right max-w-[240px]">
-                      {copy ? copy.note : category.note}
+                      {category.note}
                     </p>
                   </div>
                 </article>
-              );
-            })}
+            ))}
           </div>
         </div>
 
@@ -205,7 +201,7 @@ export function Categories({ onSelectCollection }: CategoriesProps) {
             />
           </div>
           <span className="font-geo text-[11px] tracking-[0.24em] text-[#544B43] dark:text-[#C5BAA8] tabular-nums">
-            {String(CATEGORIES.length).padStart(2, '0')}
+            {String(sortedRooms.length).padStart(2, '0')}
           </span>
         </div>
       </div>
@@ -215,10 +211,10 @@ export function Categories({ onSelectCollection }: CategoriesProps) {
         <div className="px-5 sm:px-8 flex flex-wrap sm:flex-nowrap items-end justify-between gap-4 mb-6 sm:mb-8">
           <div className="min-w-0 flex-1">
             <p className="font-geo text-[11px] font-medium tracking-[0.26em] sm:tracking-[0.3em] uppercase text-[#6B2208] dark:text-[#F2813C] mb-2">
-              {t.categoriesSection.eyebrow}
+              {data.settings.roomsEyebrow}
             </p>
             <h2 className="font-display text-[clamp(1.65rem,5.5vw,2.75rem)] font-normal leading-[1.1] text-[#1A1A1A] dark:text-[#F4EFE5]">
-              {t.categoriesSection.title}
+              {data.settings.roomsTitle}
             </h2>
           </div>
 
@@ -235,7 +231,7 @@ export function Categories({ onSelectCollection }: CategoriesProps) {
             <button
               type="button"
               onClick={() => scrollMobileTo(activeMobileIdx + 1)}
-              disabled={activeMobileIdx === CATEGORIES.length - 1}
+              disabled={activeMobileIdx === sortedRooms.length - 1}
               aria-label={t.categoriesSection.nextAria}
               className="inline-flex h-11 w-11 items-center justify-center border border-[#1A1A1A]/20 dark:border-[#F4EFE5]/22 text-[#1A1A1A] dark:text-[#F4EFE5] disabled:opacity-35 transition-colors hover:border-[#EA5B0C] hover:text-[#EA5B0C] cursor-pointer"
             >
@@ -249,12 +245,7 @@ export function Categories({ onSelectCollection }: CategoriesProps) {
           onScroll={handleMobileScroll}
           className="no-scrollbar flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory scroll-px-5 sm:scroll-px-8 px-5 sm:px-8 pb-2"
         >
-          {CATEGORIES.map((category) => {
-            const copy =
-              t.categoriesSection.items[
-                category.id as keyof typeof t.categoriesSection.items
-              ];
-            return (
+          {sortedRooms.map((category) => (
               <article
                 key={category.id}
                 onClick={() => onSelectCollection?.(category.group)}
@@ -269,7 +260,7 @@ export function Categories({ onSelectCollection }: CategoriesProps) {
                 >
                   <img
                     src={category.image}
-                    alt={copy ? copy.alt : category.imageAlt}
+                    alt={category.imageAlt}
                     loading="lazy"
                     decoding="async"
                     className={`w-full h-full ${
@@ -288,31 +279,25 @@ export function Categories({ onSelectCollection }: CategoriesProps) {
                       {category.index}
                     </span>
                     <h3 className="font-display text-xl sm:text-2xl font-normal leading-snug text-[#1A1A1A] dark:text-[#F4EFE5]">
-                      {copy ? copy.title : category.title}
+                      {category.title}
                     </h3>
                   </div>
                   <p className="mt-1.5 font-geo text-[13.5px] sm:text-sm leading-relaxed text-[#544B43] dark:text-[#C5BAA8]">
-                    {copy ? copy.note : category.note}
+                    {category.note}
                   </p>
                 </div>
               </article>
-            );
-          })}
+          ))}
         </div>
 
         {/* Clean index selector dots with generous tap height */}
         <div className="px-5 sm:px-8 mt-3 flex items-center gap-1">
-          {CATEGORIES.map((category, idx) => {
-            const copy =
-              t.categoriesSection.items[
-                category.id as keyof typeof t.categoriesSection.items
-              ];
-            return (
+          {sortedRooms.map((category, idx) => (
               <button
                 key={category.id}
                 type="button"
                 onClick={() => scrollMobileTo(idx)}
-                aria-label={`${t.categoriesSection.viewAriaPrefix} ${copy ? copy.title : category.title}`}
+                aria-label={`${t.categoriesSection.viewAriaPrefix} ${category.title}`}
                 className="inline-flex h-10 items-center px-1 cursor-pointer"
               >
                 <span
@@ -323,8 +308,7 @@ export function Categories({ onSelectCollection }: CategoriesProps) {
                   }`}
                 />
               </button>
-            );
-          })}
+          ))}
         </div>
       </div>
     </section>

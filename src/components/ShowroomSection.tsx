@@ -16,7 +16,8 @@ import {
   Search,
 } from 'lucide-react';
 import { BrandMark } from './BrandMark';
-import { PHONE_LINES, useLanguage } from '../i18n/LanguageContext';
+import { useLanguage } from '../i18n/LanguageContext';
+import { useSiteStore } from '../store/siteStore';
 
 interface ShowroomSectionProps {
   theme: 'light' | 'dark';
@@ -193,21 +194,23 @@ function ShowroomMapCanvas({
   );
 }
 
-const HQ_MAP_QUERY = 'German Square, St. Gebriel Church, Addis Ababa, Ethiopia';
-const WORKSHOP_MAP_QUERY =
-  'Akaki Kality, Wereda 02, Aba Samuel, Addis Ababa, Ethiopia';
-
 export function ShowroomSection({ theme }: ShowroomSectionProps) {
   const { t } = useLanguage();
+  const { data } = useSiteStore();
+  const s = data.settings;
   const [searchInput, setSearchInput] = useState('');
   const [selectedSite, setSelectedSite] = useState<'hq' | 'workshop'>('hq');
-  const [activeQuery, setActiveQuery] = useState(HQ_MAP_QUERY);
+  const [activeQuery, setActiveQuery] = useState(s.hqMapQuery);
   const [locatedPlace, setLocatedPlace] = useState<LocatedPlace | null>(null);
   const [searchStatus, setSearchStatus] = useState<string | null>(null);
 
+  useEffect(() => {
+    setActiveQuery(selectedSite === 'hq' ? s.hqMapQuery : s.workshopMapQuery);
+  }, [selectedSite, s.hqMapQuery, s.workshopMapQuery]);
+
   const handleSelectSite = (site: 'hq' | 'workshop') => {
     setSelectedSite(site);
-    setActiveQuery(site === 'hq' ? HQ_MAP_QUERY : WORKSHOP_MAP_QUERY);
+    setActiveQuery(site === 'hq' ? s.hqMapQuery : s.workshopMapQuery);
   };
 
   const handleSearchSubmit = (e: FormEvent) => {
@@ -257,15 +260,15 @@ export function ShowroomSection({ theme }: ShowroomSectionProps) {
                     <dd className="mt-2 flex flex-col gap-3 font-geo text-sm sm:text-base text-[#1A1A1A] dark:text-[#F4EFE5]">
                       <div>
                         <span className="font-semibold text-[#6B2208] dark:text-[#F2813C] mr-2">
-                          {t.showroom.hqLabel}:
+                          {s.hqLabel}:
                         </span>
-                        <span>{t.showroom.hqAddress}</span>
+                        <span>{s.hqAddress}</span>
                       </div>
                       <div>
                         <span className="font-semibold text-[#6B2208] dark:text-[#F2813C] mr-2">
-                          {t.showroom.workshopLabel}:
+                          {s.workshopLabel}:
                         </span>
-                        <span>{t.showroom.workshopAddress}</span>
+                        <span>{s.workshopAddress}</span>
                       </div>
                     </dd>
                   </div>
@@ -278,10 +281,10 @@ export function ShowroomSection({ theme }: ShowroomSectionProps) {
                   />
                   <div>
                     <dt className="font-geo text-[11px] tracking-[0.24em] uppercase text-[#6B2208] dark:text-[#F2813C]">
-                      {t.showroom.hoursLabel}
+                      {s.hoursLabel}
                     </dt>
                     <dd className="mt-1.5 font-geo text-sm sm:text-base text-[#1A1A1A] dark:text-[#F4EFE5]">
-                      {t.showroom.hoursValue}
+                      {s.hoursValue}
                     </dd>
                   </div>
                 </div>
@@ -296,9 +299,9 @@ export function ShowroomSection({ theme }: ShowroomSectionProps) {
                       {t.showroom.phoneLabel}
                     </dt>
                     <dd className="mt-1.5 flex flex-col gap-1">
-                      {PHONE_LINES.map((phone) => (
+                      {s.phoneLines.map((phone) => (
                         <a
-                          key={phone.href}
+                          key={phone.id}
                           href={phone.href}
                           className="font-geo text-sm sm:text-base text-[#1A1A1A] dark:text-[#F4EFE5] tabular-nums hover:text-[#EA5B0C] transition-colors w-fit"
                         >
@@ -320,10 +323,10 @@ export function ShowroomSection({ theme }: ShowroomSectionProps) {
                     </dt>
                     <dd className="mt-1.5">
                       <a
-                        href="mailto:Info@boldfurniture.et"
+                        href={`mailto:${s.email}`}
                         className="font-geo text-sm sm:text-base text-[#1A1A1A] dark:text-[#F4EFE5] hover:text-[#EA5B0C] transition-colors w-fit"
                       >
-                        Info@boldfurniture.et
+                        {s.email}
                       </a>
                     </dd>
                   </div>

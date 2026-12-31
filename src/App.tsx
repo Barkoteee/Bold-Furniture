@@ -17,7 +17,10 @@ import { CraftSection } from './components/CraftSection';
 import { CatalogueSection } from './components/CatalogueSection';
 import { ShowroomSection } from './components/ShowroomSection';
 import { Footer } from './components/Footer';
+import { QuoteModal } from './components/QuoteModal';
+import { AdminDashboard } from './components/admin/AdminDashboard';
 import { LanguageProvider } from './i18n/LanguageContext';
+import { SiteStoreProvider, useSiteStore } from './store/siteStore';
 import type { CollectionGroup } from './data/collection';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -26,31 +29,49 @@ type Theme = 'light' | 'dark';
 
 const THEME_STORAGE_KEY = 'bold_furniture_theme';
 
-export default function App() {
+function isAdminPath(): boolean {
+  if (typeof window === 'undefined') return false;
+  return window.location.pathname.replace(/\/+$/, '') === '/admin';
+}
+
+function PublicSite({
+  theme,
+  onToggleTheme,
+  onOpenAdmin,
+}: {
+  theme: Theme;
+  onToggleTheme: () => void;
+  onOpenAdmin: () => void;
+}) {
+  const { visibleCategories, trackPageVisit, trackCategoryView } = useSiteStore();
   const [loaderDone, setLoaderDone] = useState(false);
   const [gmpQuotaExceeded, setGmpQuotaExceeded] = useState(false);
   const [activeCollection, setActiveCollection] =
-    useState<CollectionGroup>('office');
-  const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window === 'undefined') return 'light';
-    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
-    return saved === 'dark' || saved === 'light' ? saved : 'light';
-  });
+    useState<CollectionGroup>(() => visibleCategories[0]?.id ?? 'office');
+  const [quoteModalState, setQuoteModalState] = useState<{
+    open: boolean;
+    productId?: string;
+    productName?: string;
+  }>({ open: false });
   const lenisRef = useRef<Lenis | null>(null);
+  const visitedRef = useRef(false);
 
+  // Track one real page visit per mount of the public homepage
   useEffect(() => {
-    const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    window.localStorage.setItem(THEME_STORAGE_KEY, theme);
-  }, [theme]);
+    if (visitedRef.current) return;
+    visitedRef.current = true;
+    trackPageVisit();
+  }, [trackPageVisit]);
 
-  const handleToggleTheme = useCallback(() => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  }, []);
+  // Ensure active collection stays valid if admin hides a category
+  useEffect(() => {
+    if (
+      visibleCategories.length > 0 &&
+      !visibleCategories.some((c) => c.id === activeCollection)
+    ) {
+      setActiveCollection(visibleCategories[0].id);
+    }
+  }, [visibleCategories, activeCollection]);
 
   const handleLoaderComplete = useCallback(() => {
     setLoaderDone(true);
@@ -123,14 +144,22 @@ export default function App() {
   const handleSelectCollection = useCallback(
     (group: CollectionGroup) => {
       setActiveCollection(group);
+      trackCategoryView(group);
       handleNavigate('featured', { immediate: true });
     },
-    [handleNavigate]
+    [handleNavigate, trackCategoryView]
   );
 
+  const handleOpenQuote = useCallback((product?: { id?: string; name?: string }) => {
+    setQuoteModalState({
+      open: true,
+      productId: product?.id,
+      productName: product?.name,
+    });
+  }, []);
+
   return (
-    <LanguageProvider>
-      <div className="min-h-screen overflow-x-clip bg-[#F4EFE5] dark:bg-[#121110] text-[#1A1A1A] dark:text-[#F4EFE5] selection:bg-[#EA5B0C] selection:text-[#F4EFE5] transition-colors duration-300">
+    <div className="min-h-screen overflow-x-clip bg-[#F4EFE5] dark:bg-[#121110] text-[#1A1A1A] dark:text-[#F4EFE5] selection:bg-[#EA5B0C] selection:text-[#F4EFE5] transition-colors duration-300">
       {gmpQuotaExceeded && (
         <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
           <span>
@@ -148,35 +177,104 @@ export default function App() {
         </div>
       )}
       <Loader onComplete={handleLoaderComplete} />
-        <Header
-          theme={theme}
-          onToggleTheme={handleToggleTheme}
-          onNavigate={handleNavigate}
-          onSelectCollection={handleSelectCollection}
-        />
+      <Header
+        theme={theme}
+        onToggleTheme={onToggleTheme}
+        onNavigate={handleNavigate}
+        onSelectCollection={handleSelectCollection}
+      />
 
-        <main>
-          <Hero
-            ready={loaderDone}
-            onExplore={() => handleNavigate('categories')}
-          />
-          <Statement />
-          <Categories onSelectCollection={handleSelectCollection} />
-          <FeaturedProducts
-            onInquire={() => handleNavigate('showroom')}
-            activeGroup={activeCollection}
-            onGroupChange={setActiveCollection}
-          />
+      <main>
+        <Hero
+          ready={loaderDone}
+          onExplore={() => handleNavigate('categories')}
+        />
+        <Statement />
+        <Categories onSelectCollection={handleSelectCollection} />
+        <FeaturedProducts
+          onInquire={() => handleNavigate('showroom')}
+          onRequestQuote={handleOpenQuote}
+          activeGroup={activeCollection}
+          onGroupChange={(group) => {
+            setActiveCollection(group);
+            trackCategoryView(group);
+          }}
+        />
         <CraftSection />
         <CatalogueSection />
         <ShowroomSection theme={theme} />
       </main>
 
-        <Footer
-          onNavigate={handleNavigate}
-          onSelectCollection={handleSelectCollection}
-        />
-      </div>
+      <Footer
+        onNavigate={handleNavigate}
+        onSelectCollection={handleSelectCollection}
+        onRequestQuote={() => handleOpenQuote()}
+        onOpenAdmin={onOpenAdmin}
+      />
+
+      <QuoteModal
+        open={quoteModalState.open}
+        onClose={() => setQuoteModalState({ open: false })}
+        initialProductId={quoteModalState.productId}
+        initialProductName={quoteModalState.productName}
+      />
+    </div>
+  );
+}
+
+export default function App() {
+  const [routeIsAdmin, setRouteIsAdmin] = useState<boolean>(() => isAdminPath());
+  const [theme, setTheme] = useState<Theme>(() => {
+    if (typeof window === 'undefined') return 'light';
+    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+    return saved === 'dark' || saved === 'light' ? saved : 'light';
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+  }, [theme]);
+
+  useEffect(() => {
+    const onPopState = () => setRouteIsAdmin(isAdminPath());
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const handleToggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
+
+  const navigateTo = useCallback((path: string) => {
+    if (window.location.pathname !== path) {
+      window.history.pushState({}, '', path);
+    }
+    setRouteIsAdmin(path === '/admin');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
+  return (
+    <LanguageProvider>
+      <SiteStoreProvider>
+        {routeIsAdmin ? (
+          <AdminDashboard
+            theme={theme}
+            onToggleTheme={handleToggleTheme}
+            onBackToSite={() => navigateTo('/')}
+          />
+        ) : (
+          <PublicSite
+            theme={theme}
+            onToggleTheme={handleToggleTheme}
+            onOpenAdmin={() => navigateTo('/admin')}
+          />
+        )}
+      </SiteStoreProvider>
     </LanguageProvider>
   );
 }

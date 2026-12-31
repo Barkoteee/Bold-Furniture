@@ -1,10 +1,12 @@
 import { type MouseEvent, type PointerEvent, useRef, useState } from 'react';
 import { ArrowDownToLine, ExternalLink, Loader2 } from 'lucide-react';
-import { BRAND_ASSETS } from '../data/collection';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useSiteStore } from '../store/siteStore';
 
 export function CatalogueSection() {
   const { t } = useLanguage();
+  const { data, trackCatalogueDownload, trackCataloguePreview } = useSiteStore();
+  const catalogue = data.mainCatalogue;
   const bookRef = useRef<HTMLDivElement>(null);
   const [tilt, setTilt] = useState({ rx: -4, ry: -10, sheenX: 35, sheenY: 25 });
   const [downloading, setDownloading] = useState(false);
@@ -12,9 +14,10 @@ export function CatalogueSection() {
   const handleDownload = async (e: MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     if (downloading) return;
+    trackCatalogueDownload('main');
     setDownloading(true);
     try {
-      const response = await fetch(BRAND_ASSETS.cataloguePdf);
+      const response = await fetch(catalogue.pdfUrl);
       if (!response.ok) throw new Error('Download failed');
       const contentType = response.headers.get('content-type') || '';
       if (!contentType.includes('pdf')) throw new Error('Invalid PDF response');
@@ -22,14 +25,14 @@ export function CatalogueSection() {
       const blobUrl = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = blobUrl;
-      link.download = 'BOLD-Furniture-Catalogue-2027.pdf';
+      link.download = catalogue.downloadFileName || 'BOLD-Furniture-Catalogue-2027.pdf';
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
       window.setTimeout(() => URL.revokeObjectURL(blobUrl), 10_000);
     } catch {
       const fallback = document.createElement('a');
-      fallback.href = BRAND_ASSETS.cataloguePdf;
+      fallback.href = catalogue.pdfUrl;
       fallback.target = '_blank';
       fallback.rel = 'noopener noreferrer';
       document.body.appendChild(fallback);
@@ -132,7 +135,7 @@ export function CatalogueSection() {
                   }}
                 >
                   <img
-                    src={BRAND_ASSETS.catalogueCover}
+                    src={catalogue.coverImage}
                     alt={t.catalogue.coverAlt}
                     loading="lazy"
                     decoding="async"
@@ -156,19 +159,19 @@ export function CatalogueSection() {
           {/* Right: Editorial copy + Real PDF download & view buttons */}
           <div className="lg:col-span-6 lg:pl-8 max-w-xl">
             <p className="font-geo text-[11px] font-medium tracking-[0.28em] sm:tracking-[0.32em] uppercase text-[#6B2208] dark:text-[#F2813C] mb-3 sm:mb-4">
-              {t.catalogue.eyebrow}
+              {catalogue.eyebrow}
             </p>
             <h2 className="font-display text-[clamp(1.85rem,4.6vw,3.8rem)] font-normal leading-[1.08] sm:leading-[1.06] text-[#1A1A1A] dark:text-[#F4EFE5]">
-              {t.catalogue.title}
+              {catalogue.title}
             </h2>
             <p className="mt-4 sm:mt-6 font-geo text-[15px] sm:text-lg leading-relaxed text-[#544B43] dark:text-[#C5BAA8]">
-              {t.catalogue.body}
+              {catalogue.body}
             </p>
 
             <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
               <a
-                href={BRAND_ASSETS.cataloguePdf}
-                download="BOLD-Furniture-Catalogue-2027.pdf"
+                href={catalogue.pdfUrl}
+                download={catalogue.downloadFileName}
                 onClick={handleDownload}
                 aria-busy={downloading}
                 className="group inline-flex w-full sm:w-auto items-center justify-center gap-3 bg-[#1A1A1A] dark:bg-[#EA5B0C] px-6 sm:px-8 py-4 font-geo text-xs font-medium tracking-[0.2em] sm:tracking-[0.22em] uppercase text-[#F4EFE5] transition-colors duration-300 ease-out hover:bg-[#EA5B0C] dark:hover:bg-[#6B2208] whitespace-nowrap min-h-[50px]"
@@ -178,16 +181,17 @@ export function CatalogueSection() {
                 ) : (
                   <ArrowDownToLine className="w-4 h-4 shrink-0" strokeWidth={1.75} />
                 )}
-                <span>{downloading ? 'Downloading...' : t.catalogue.downloadBtn}</span>
+                <span>{downloading ? 'Downloading...' : catalogue.downloadLabel}</span>
               </a>
 
               <a
-                href={BRAND_ASSETS.cataloguePdf}
+                href={catalogue.pdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackCataloguePreview('main')}
                 className="inline-flex w-full sm:w-auto items-center justify-center gap-2 border border-[#1A1A1A]/25 dark:border-[#F4EFE5]/25 px-6 py-4 font-geo text-xs font-medium tracking-[0.2em] uppercase text-[#1A1A1A] dark:text-[#F4EFE5] transition-colors duration-200 hover:border-[#EA5B0C] hover:text-[#EA5B0C] whitespace-nowrap min-h-[50px]"
               >
-                <span>{t.catalogue.previewBtn}</span>
+                <span>{catalogue.previewLabel}</span>
                 <ExternalLink className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
               </a>
             </div>

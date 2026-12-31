@@ -8,12 +8,9 @@ import {
 } from 'react';
 import { ChevronDown, Menu, Moon, Phone, Sun, X } from 'lucide-react';
 import { BrandMark } from './BrandMark';
-import {
-  COLLECTION_GROUPS,
-  FEATURED_PRODUCTS,
-  type CollectionGroup,
-} from '../data/collection';
-import { PHONE_LINES, useLanguage } from '../i18n/LanguageContext';
+import { type CollectionGroup } from '../data/collection';
+import { useLanguage } from '../i18n/LanguageContext';
+import { useSiteStore } from '../store/siteStore';
 
 interface HeaderProps {
   theme: 'light' | 'dark';
@@ -31,6 +28,8 @@ export function Header({
   onSelectCollection,
 }: HeaderProps) {
   const { t } = useLanguage();
+  const { visibleCategories, visibleProducts, data } = useSiteStore();
+  const phoneLines = data.settings.phoneLines;
   const [scrolled, setScrolled] = useState(false);
   const [activeNav, setActiveNav] = useState<NavKey | null>(null);
 
@@ -248,7 +247,7 @@ export function Header({
     event: ReactKeyboardEvent<HTMLAnchorElement>,
     index: number
   ) => {
-    const count = COLLECTION_GROUPS.length;
+    const count = visibleCategories.length;
     if (event.key === 'ArrowDown') {
       event.preventDefault();
       dropdownItemsRef.current[(index + 1) % count]?.focus();
@@ -274,11 +273,11 @@ export function Header({
   ) => {
     if (event.key === 'ArrowDown') {
       event.preventDefault();
-      callItemsRef.current[(index + 1) % PHONE_LINES.length]?.focus();
+      callItemsRef.current[(index + 1) % phoneLines.length]?.focus();
     } else if (event.key === 'ArrowUp') {
       event.preventDefault();
       callItemsRef.current[
-        (index - 1 + PHONE_LINES.length) % PHONE_LINES.length
+        (index - 1 + phoneLines.length) % phoneLines.length
       ]?.focus();
     }
   };
@@ -361,8 +360,8 @@ export function Header({
                 className="bold-nav-dropdown absolute left-0 top-full pt-3 min-w-[320px]"
               >
                 <div className="border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 bg-[#F4EFE5] dark:bg-[#141210] shadow-xl py-2 divide-y divide-[#1A1A1A]/8 dark:divide-[#F4EFE5]/8">
-                  {COLLECTION_GROUPS.map((group, idx) => {
-                    const count = FEATURED_PRODUCTS.filter(
+                  {visibleCategories.map((group, idx) => {
+                    const count = visibleProducts.filter(
                       (p) => p.group === group.id
                     ).length;
                     return (
@@ -475,7 +474,7 @@ export function Header({
                 className="bold-nav-dropdown absolute right-0 top-full pt-3 min-w-[236px]"
               >
                 <div className="border border-[#1A1A1A]/15 dark:border-[#F4EFE5]/15 bg-[#F4EFE5] dark:bg-[#141210] shadow-xl py-1.5 divide-y divide-[#1A1A1A]/10 dark:divide-[#F4EFE5]/10">
-                  {PHONE_LINES.map((line, idx) => (
+                  {phoneLines.map((line, idx) => (
                     <a
                       key={line.id}
                       ref={(el) => {
@@ -602,8 +601,8 @@ export function Header({
                   id="mobile-collection-sublinks"
                   className="mt-1 mb-3 pl-4 border-l border-[#EA5B0C]/60 flex flex-col"
                 >
-                  {COLLECTION_GROUPS.map((group) => {
-                    const count = FEATURED_PRODUCTS.filter(
+                  {visibleCategories.map((group) => {
+                    const count = visibleProducts.filter(
                       (p) => p.group === group.id
                     ).length;
                     return (
@@ -683,7 +682,7 @@ export function Header({
           aria-label={t.nav.quickContactAria}
         >
           <a
-            href={PHONE_LINES[0].href}
+            href={phoneLines[0]?.href ?? 'tel:+251930036202'}
             className="bold-nav-focus flex min-h-[58px] flex-col items-center justify-center bg-[#EA5B0C] text-[#FFFFFF] active:bg-[#6B2208] transition-colors duration-150 px-2"
           >
             <span className="inline-flex items-center gap-1.5 font-geo text-[10px] font-semibold tracking-[0.18em] uppercase">
@@ -691,11 +690,11 @@ export function Header({
               {t.nav.line1}
             </span>
             <span className="font-geo text-[11px] font-medium tabular-nums tracking-[0.04em]">
-              {PHONE_LINES[0].display}
+              {phoneLines[0]?.display ?? '+251 93 003 6202'}
             </span>
           </a>
           <a
-            href={PHONE_LINES[1].href}
+            href={phoneLines[1]?.href ?? 'tel:+251942636835'}
             className="bold-nav-focus flex min-h-[58px] flex-col items-center justify-center bg-[#121110] text-[#F4EFE5] active:bg-[#1E1A17] transition-colors duration-150 px-2"
           >
             <span className="inline-flex items-center gap-1.5 font-geo text-[10px] font-semibold tracking-[0.18em] uppercase text-[#EA5B0C]">
@@ -703,7 +702,7 @@ export function Header({
               {t.nav.line2}
             </span>
             <span className="font-geo text-[11px] font-medium tabular-nums tracking-[0.04em]">
-              {PHONE_LINES[1].display}
+              {phoneLines[1]?.display ?? '+251 94 263 6835'}
             </span>
           </a>
         </div>

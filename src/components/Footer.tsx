@@ -10,22 +10,30 @@ import {
   X,
 } from 'lucide-react';
 import { BrandMark } from './BrandMark';
-import { COLLECTION_GROUPS, type CollectionGroup } from '../data/collection';
-import { PHONE_LINES, useLanguage } from '../i18n/LanguageContext';
-
-const EMAIL_ADDRESS = 'Info@boldfurniture.et';
-const DIRECTIONS_URL =
-  'https://www.google.com/maps/search/?api=1&query=German+Square+St.+Gebriel+Church+Addis+Ababa+Ethiopia';
+import { type CollectionGroup } from '../data/collection';
+import { useLanguage } from '../i18n/LanguageContext';
+import { useSiteStore } from '../store/siteStore';
 
 interface FooterProps {
   onNavigate: (sectionId: string) => void;
   onSelectCollection: (group: CollectionGroup) => void;
+  onRequestQuote: () => void;
+  onOpenAdmin: () => void;
 }
 
 type LegalModal = 'privacy' | 'terms' | null;
 
-export function Footer({ onNavigate, onSelectCollection }: FooterProps) {
+export function Footer({
+  onNavigate,
+  onSelectCollection,
+  onRequestQuote,
+  onOpenAdmin,
+}: FooterProps) {
   const { t } = useLanguage();
+  const { visibleCategories, data } = useSiteStore();
+  const s = data.settings;
+  const emailAddress = s.email;
+  const directionsUrl = s.directionsUrl;
   const [callMenuOpen, setCallMenuOpen] = useState(false);
   const [legalModal, setLegalModal] = useState<LegalModal>(null);
   const callWrapperRef = useRef<HTMLDivElement>(null);
@@ -67,7 +75,7 @@ export function Footer({ onNavigate, onSelectCollection }: FooterProps) {
     { label: t.footer.contact, target: 'showroom' },
   ];
 
-  const isEmailPlaceholder = EMAIL_ADDRESS.startsWith('[');
+  const isEmailPlaceholder = emailAddress.startsWith('[');
 
   return (
     <>
@@ -85,6 +93,14 @@ export function Footer({ onNavigate, onSelectCollection }: FooterProps) {
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center gap-3.5 shrink-0">
+              <button
+                type="button"
+                onClick={onRequestQuote}
+                className="inline-flex w-full sm:w-auto min-h-[50px] items-center justify-center border border-[#FFFFFF]/55 px-7 font-geo text-xs font-semibold tracking-[0.2em] uppercase text-[#FFFFFF] transition-colors duration-200 hover:bg-[#FFFFFF] hover:text-[#EA5B0C] cursor-pointer whitespace-nowrap"
+              >
+                Request a Quote
+              </button>
+
               {/* Inverted dark Call us button with two real lines */}
               <div ref={callWrapperRef} className="relative">
                 <button
@@ -112,7 +128,7 @@ export function Footer({ onNavigate, onSelectCollection }: FooterProps) {
                     role="menu"
                     className="absolute left-0 sm:left-auto sm:right-0 bottom-full mb-2.5 min-w-[240px] w-full sm:w-auto border border-[#F4EFE5]/18 bg-[#121110] shadow-2xl divide-y divide-[#F4EFE5]/12 z-20"
                   >
-                    {PHONE_LINES.map((line, idx) => (
+                    {s.phoneLines.map((line, idx) => (
                       <a
                         key={line.id}
                         href={line.href}
@@ -176,7 +192,7 @@ export function Footer({ onNavigate, onSelectCollection }: FooterProps) {
                 {t.footer.shopHeading}
               </h3>
               <ul className="flex flex-col gap-3">
-                {COLLECTION_GROUPS.map((group) => (
+                {visibleCategories.map((group) => (
                   <li key={group.id}>
                     <button
                       type="button"
@@ -225,15 +241,15 @@ export function Footer({ onNavigate, onSelectCollection }: FooterProps) {
                   <div className="flex flex-col gap-2">
                     <p>
                       <span className="text-[#F4EFE5] font-medium mr-1.5">
-                        {t.footer.hqLabel}:
+                        {s.hqLabel}:
                       </span>
-                      {t.footer.hqAddress}
+                      {s.hqAddress}
                     </p>
                     <p>
                       <span className="text-[#F4EFE5] font-medium mr-1.5">
-                        {t.footer.workshopLabel}:
+                        {s.workshopLabel}:
                       </span>
-                      {t.footer.workshopAddress}
+                      {s.workshopAddress}
                     </p>
                   </div>
                 </li>
@@ -245,7 +261,7 @@ export function Footer({ onNavigate, onSelectCollection }: FooterProps) {
                     aria-hidden="true"
                   />
                   <div className="flex flex-col gap-1.5">
-                    {PHONE_LINES.map((phone) => (
+                    {s.phoneLines.map((phone) => (
                       <a
                         key={phone.id}
                         href={phone.href}
@@ -264,13 +280,13 @@ export function Footer({ onNavigate, onSelectCollection }: FooterProps) {
                     aria-hidden="true"
                   />
                   {isEmailPlaceholder ? (
-                    <span>{EMAIL_ADDRESS}</span>
+                    <span>{emailAddress}</span>
                   ) : (
                     <a
-                      href={`mailto:${EMAIL_ADDRESS}`}
+                      href={`mailto:${emailAddress}`}
                       className="text-[#B5ACA0] hover:text-[#EA5B0C] transition-colors duration-150"
                     >
-                      {EMAIL_ADDRESS}
+                      {emailAddress}
                     </a>
                   )}
                 </li>
@@ -281,12 +297,12 @@ export function Footer({ onNavigate, onSelectCollection }: FooterProps) {
                     strokeWidth={1.6}
                     aria-hidden="true"
                   />
-                  <span>{t.footer.hoursValue}</span>
+                  <span>{s.footerHoursValue}</span>
                 </li>
               </ul>
 
               <a
-                href={DIRECTIONS_URL}
+                href={directionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-5 inline-flex items-center gap-1.5 font-geo text-xs font-medium tracking-[0.18em] uppercase text-[#F4EFE5] hover:text-[#EA5B0C] transition-colors duration-150 py-1"
@@ -318,6 +334,16 @@ export function Footer({ onNavigate, onSelectCollection }: FooterProps) {
               >
                 {t.footer.terms}
               </button>
+              <a
+                href="/admin"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpenAdmin();
+                }}
+                className="hover:text-[#EA5B0C] transition-colors duration-150 cursor-pointer"
+              >
+                Admin
+              </a>
             </div>
 
             <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
@@ -380,9 +406,7 @@ export function Footer({ onNavigate, onSelectCollection }: FooterProps) {
               </button>
             </div>
             <p className="mt-5 font-geo text-sm leading-relaxed text-[#B5ACA0]">
-              {legalModal === 'privacy'
-                ? t.footer.privacyBody
-                : t.footer.termsBody}
+              {legalModal === 'privacy' ? s.privacyBody : s.termsBody}
             </p>
             <button
               type="button"

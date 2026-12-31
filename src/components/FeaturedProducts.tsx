@@ -2,18 +2,15 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight, FileText, X } from 'lucide-react';
-import {
-  COLLECTION_GROUPS,
-  FEATURED_PRODUCTS,
-  type CollectionGroup,
-  type ProductItem,
-} from '../data/collection';
+import { type CollectionGroup, type ProductItem } from '../data/collection';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useSiteStore } from '../store/siteStore';
 
 gsap.registerPlugin(ScrollTrigger);
 
 interface FeaturedProductsProps {
   onInquire: () => void;
+  onRequestQuote: (product?: { id?: string; name?: string }) => void;
   activeGroup: CollectionGroup;
   onGroupChange: (group: CollectionGroup) => void;
 }
@@ -47,26 +44,39 @@ const MOBILE_CARD_SHAPES = [
 
 export function FeaturedProducts({
   onInquire,
+  onRequestQuote,
   activeGroup,
   onGroupChange,
 }: FeaturedProductsProps) {
   const { t } = useLanguage();
+  const {
+    visibleCategories,
+    visibleProducts: allVisibleProducts,
+    data,
+    trackProductView,
+    trackCatalogueDownload,
+  } = useSiteStore();
   const sectionRef = useRef<HTMLElement>(null);
   const stageImageRef = useRef<HTMLImageElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [selected, setSelected] = useState<ProductItem | null>(null);
 
   const visibleProducts = useMemo(
-    () => FEATURED_PRODUCTS.filter((p) => p.group === activeGroup),
-    [activeGroup]
+    () => allVisibleProducts.filter((p) => p.group === activeGroup),
+    [allVisibleProducts, activeGroup]
   );
 
   const activeGroupMeta = useMemo(
     () =>
-      COLLECTION_GROUPS.find((g) => g.id === activeGroup) ??
-      COLLECTION_GROUPS[0],
-    [activeGroup]
+      visibleCategories.find((g) => g.id === activeGroup) ??
+      visibleCategories[0],
+    [visibleCategories, activeGroup]
   );
+
+  const openProductDrawer = (product: ProductItem) => {
+    setSelected(product);
+    trackProductView(product.id);
+  };
 
   // Reset highlighted index when collection category changes
   useEffect(() => {
@@ -74,12 +84,6 @@ export function FeaturedProducts({
   }, [activeGroup]);
 
   const activeProduct = visibleProducts[activeIndex] ?? visibleProducts[0];
-  const activeCopy = activeProduct
-    ? t.featured.items[activeProduct.id as keyof typeof t.featured.items]
-    : undefined;
-  const selectedCopy = selected
-    ? t.featured.items[selected.id as keyof typeof t.featured.items]
-    : null;
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -154,26 +158,26 @@ export function FeaturedProducts({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-5 mb-6 sm:mb-9">
           <div className="max-w-xl">
             <p className="font-geo text-[11px] font-medium tracking-[0.28em] sm:tracking-[0.32em] uppercase text-[#6B2208] dark:text-[#F2813C] mb-2.5 sm:mb-3">
-              {t.featured.eyebrow}
+              {data.settings.featuredEyebrow}
             </p>
             <h2 className="font-display text-[clamp(1.8rem,4vw,3.4rem)] font-normal leading-[1.08] sm:leading-[1.06] text-[#1A1A1A] dark:text-[#F4EFE5]">
-              {t.featured.title}
+              {data.settings.featuredTitle}
             </h2>
           </div>
           <p className="font-geo text-[13.5px] sm:text-sm text-[#544B43] dark:text-[#C5BAA8] max-w-xs md:text-right">
-            {t.featured.subtitle}
+            {data.settings.featuredSubtitle}
           </p>
         </div>
 
-        {/* Hairline Category Tabs: Office · Public · School · Lab */}
+        {/* Hairline Category Tabs */}
         <div
           role="tablist"
           aria-label="Furniture collection categories"
           className="no-scrollbar flex items-center gap-6 sm:gap-10 overflow-x-auto border-b border-[#1A1A1A]/14 dark:border-[#F4EFE5]/14 mb-8 sm:mb-12"
         >
-          {COLLECTION_GROUPS.map((group) => {
+          {visibleCategories.map((group) => {
             const isSelected = group.id === activeGroup;
-            const count = FEATURED_PRODUCTS.filter(
+            const count = allVisibleProducts.filter(
               (p) => p.group === group.id
             ).length;
             return (
@@ -221,7 +225,7 @@ export function FeaturedProducts({
           <div className="lg:col-span-6 xl:col-span-6 sticky top-24">
             <button
               type="button"
-              onClick={() => setSelected(activeProduct)}
+              onClick={() => openProductDrawer(activeProduct)}
               className="group block w-full text-left cursor-pointer focus-visible:outline-offset-4"
             >
               <div className="relative pb-3 pr-3">
@@ -243,7 +247,7 @@ export function FeaturedProducts({
                   <img
                     ref={stageImageRef}
                     src={activeProduct.image}
-                    alt={activeCopy ? activeCopy.alt : activeProduct.imageAlt}
+                    alt={activeProduct.imageAlt}
                     decoding="async"
                     className={`w-full h-full transition-transform duration-700 ease-out group-hover:scale-[1.035] will-change-transform ${
                       isStageContain ? 'object-contain p-6' : 'object-cover'
@@ -256,11 +260,10 @@ export function FeaturedProducts({
                 <div className="min-w-0">
                   <p className="font-geo text-[11px] tracking-[0.24em] uppercase text-[#6B2208] dark:text-[#F2813C]">
                     {activeProduct.modelCode ? `${activeProduct.modelCode} · ` : ''}
-                    {activeCopy ? activeCopy.series : activeProduct.series} ·{' '}
-                    {activeCopy ? activeCopy.category : activeProduct.category}
+                    {activeProduct.series} · {activeProduct.category}
                   </p>
                   <h3 className="mt-1.5 font-display text-2xl xl:text-[26px] font-normal text-[#1A1A1A] dark:text-[#F4EFE5] group-hover:text-[#EA5B0C] transition-colors">
-                    {activeCopy ? activeCopy.name : activeProduct.name}
+                    {activeProduct.name}
                   </h3>
                 </div>
 
@@ -271,7 +274,7 @@ export function FeaturedProducts({
               </div>
 
               <p className="mt-2.5 font-geo text-sm leading-relaxed text-[#544B43] dark:text-[#C5BAA8] max-w-xl">
-                {activeCopy ? activeCopy.summary : activeProduct.summary}
+                {activeProduct.summary}
               </p>
             </button>
           </div>
@@ -281,8 +284,6 @@ export function FeaturedProducts({
             <div className="border-t border-[#1A1A1A]/14 dark:border-[#F4EFE5]/14">
               {visibleProducts.map((product, idx) => {
                 const isActive = idx === activeIndex;
-                const copy =
-                  t.featured.items[product.id as keyof typeof t.featured.items];
                 const isThumbContain = product.imageFit === 'contain';
                 return (
                   <button
@@ -292,7 +293,7 @@ export function FeaturedProducts({
                     onFocus={() => setActiveIndex(idx)}
                     onClick={() => {
                       setActiveIndex(idx);
-                      setSelected(product);
+                      openProductDrawer(product);
                     }}
                     className={`group relative w-full py-4 sm:py-4.5 border-b border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 flex items-center gap-5 text-left transition-colors duration-200 cursor-pointer ${
                       isActive
@@ -345,7 +346,7 @@ export function FeaturedProducts({
                         {product.modelCode
                           ? `${product.modelCode} · `
                           : ''}
-                        {copy ? copy.category : product.category}
+                        {product.category}
                       </p>
                       <h3
                         className={`mt-0.5 font-display text-xl xl:text-[22px] font-normal truncate transition-colors ${
@@ -354,7 +355,7 @@ export function FeaturedProducts({
                             : 'text-[#1A1A1A] dark:text-[#F4EFE5] group-hover:text-[#EA5B0C]'
                         }`}
                       >
-                        {copy ? copy.name : product.name}
+                        {product.name}
                       </h3>
                     </div>
 
@@ -372,21 +373,24 @@ export function FeaturedProducts({
             </div>
 
             {/* Source PDF catalogue link for the active category */}
-            <div className="mt-6 flex items-center justify-between gap-4">
-              <span className="font-geo text-[11px] tracking-[0.14em] text-[#544B43] dark:text-[#C5BAA8]">
-                {activeGroupMeta.note}
-              </span>
-              <a
-                href={activeGroupMeta.cataloguePdf}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 font-geo text-[11px] font-medium tracking-[0.2em] uppercase text-[#6B2208] dark:text-[#F2813C] hover:text-[#EA5B0C] transition-colors whitespace-nowrap shrink-0"
-              >
-                <FileText className="w-3.5 h-3.5" strokeWidth={1.75} />
-                <span>{activeGroupMeta.catalogueLabel}</span>
-                <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} />
-              </a>
-            </div>
+            {activeGroupMeta && (
+              <div className="mt-6 flex items-center justify-between gap-4">
+                <span className="font-geo text-[11px] tracking-[0.14em] text-[#544B43] dark:text-[#C5BAA8]">
+                  {activeGroupMeta.note}
+                </span>
+                <a
+                  href={activeGroupMeta.cataloguePdf}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackCatalogueDownload(activeGroupMeta.id)}
+                  className="inline-flex items-center gap-2 font-geo text-[11px] font-medium tracking-[0.2em] uppercase text-[#6B2208] dark:text-[#F2813C] hover:text-[#EA5B0C] transition-colors whitespace-nowrap shrink-0"
+                >
+                  <FileText className="w-3.5 h-3.5" strokeWidth={1.75} />
+                  <span>{activeGroupMeta.catalogueLabel}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+                </a>
+              </div>
+            )}
           </div>
         </div>
 
@@ -394,8 +398,6 @@ export function FeaturedProducts({
         <div className="lg:hidden">
           <div className="grid grid-cols-2 gap-x-3.5 gap-y-6 sm:gap-x-6 sm:gap-y-8">
             {visibleProducts.map((product, idx) => {
-              const copy =
-                t.featured.items[product.id as keyof typeof t.featured.items];
               const isCardContain = product.imageFit === 'contain';
               return (
                 <button
@@ -403,7 +405,7 @@ export function FeaturedProducts({
                   type="button"
                   onClick={() => {
                     setActiveIndex(idx);
-                    setSelected(product);
+                    openProductDrawer(product);
                   }}
                   className="group block w-full text-left cursor-pointer"
                 >
@@ -416,7 +418,7 @@ export function FeaturedProducts({
                   >
                     <img
                       src={product.image}
-                      alt={copy ? copy.alt : product.imageAlt}
+                      alt={product.imageAlt}
                       loading="lazy"
                       decoding="async"
                       className={`w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.04] ${
@@ -431,14 +433,10 @@ export function FeaturedProducts({
                         <span className="tabular-nums mr-1.5 sm:mr-2 text-[#EA5B0C]">
                           {String(idx + 1).padStart(2, '0')}
                         </span>
-                        {product.modelCode
-                          ? product.modelCode
-                          : copy
-                          ? copy.category
-                          : product.category}
+                        {product.modelCode ? product.modelCode : product.category}
                       </p>
                       <h3 className="mt-1 font-display text-[15px] leading-snug sm:text-lg font-normal text-[#1A1A1A] dark:text-[#F4EFE5] group-hover:text-[#EA5B0C] transition-colors">
-                        {copy ? copy.name : product.name}
+                        {product.name}
                       </h3>
                     </div>
                     <ArrowUpRight
@@ -451,18 +449,21 @@ export function FeaturedProducts({
             })}
           </div>
 
-          <div className="mt-8 pt-4 border-t border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 flex items-center justify-between gap-4">
-            <a
-              href={activeGroupMeta.cataloguePdf}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 font-geo text-[11px] font-medium tracking-[0.18em] uppercase text-[#6B2208] dark:text-[#F2813C] hover:text-[#EA5B0C] transition-colors min-h-[44px]"
-            >
-              <FileText className="w-4 h-4 shrink-0" strokeWidth={1.75} />
-              <span>{activeGroupMeta.catalogueLabel}</span>
-              <ArrowUpRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
-            </a>
-          </div>
+          {activeGroupMeta && (
+            <div className="mt-8 pt-4 border-t border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 flex items-center justify-between gap-4">
+              <a
+                href={activeGroupMeta.cataloguePdf}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackCatalogueDownload(activeGroupMeta.id)}
+                className="inline-flex items-center gap-2 font-geo text-[11px] font-medium tracking-[0.18em] uppercase text-[#6B2208] dark:text-[#F2813C] hover:text-[#EA5B0C] transition-colors min-h-[44px]"
+              >
+                <FileText className="w-4 h-4 shrink-0" strokeWidth={1.75} />
+                <span>{activeGroupMeta.catalogueLabel}</span>
+                <ArrowUpRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
+              </a>
+            </div>
+          )}
         </div>
       </div>
 
@@ -484,7 +485,7 @@ export function FeaturedProducts({
             <div className="sticky top-0 z-10 flex items-center justify-between px-5 sm:px-8 min-h-[56px] pt-[env(safe-area-inset-top)] bg-[#F4EFE5]/95 dark:bg-[#171513]/95 backdrop-blur-sm border-b border-[#1A1A1A]/12 dark:border-[#F4EFE5]/12 shrink-0">
               <span className="font-geo text-[11px] tracking-[0.22em] sm:tracking-[0.26em] uppercase text-[#6B2208] dark:text-[#F2813C] truncate pr-3">
                 {selected.modelCode ? `${selected.modelCode} · ` : ''}
-                {selectedCopy ? selectedCopy.category : selected.category}
+                {selected.category}
               </span>
               <button
                 type="button"
@@ -505,7 +506,7 @@ export function FeaturedProducts({
             >
               <img
                 src={selected.image}
-                alt={selectedCopy ? selectedCopy.alt : selected.imageAlt}
+                alt={selected.imageAlt}
                 className={`w-full h-full ${
                   selected.imageFit === 'contain'
                     ? 'object-contain p-5'
@@ -517,16 +518,16 @@ export function FeaturedProducts({
             <div className="flex-1 flex flex-col justify-between px-5 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-8 gap-6 sm:gap-8">
               <div>
                 <p className="font-geo text-[11px] tracking-[0.22em] sm:tracking-[0.24em] uppercase text-[#6B2208] dark:text-[#F2813C] mb-2">
-                  {selectedCopy ? selectedCopy.series : selected.series}
+                  {selected.series}
                 </p>
                 <h3
                   id="drawer-product-title"
                   className="font-display text-2xl sm:text-4xl font-normal leading-tight text-[#1A1A1A] dark:text-[#F4EFE5]"
                 >
-                  {selectedCopy ? selectedCopy.name : selected.name}
+                  {selected.name}
                 </h3>
                 <p className="mt-4 sm:mt-5 font-geo text-[15px] sm:text-base leading-relaxed text-[#544B43] dark:text-[#C5BAA8]">
-                  {selectedCopy ? selectedCopy.summary : selected.summary}
+                  {selected.summary}
                 </p>
 
                 {selected.specs && (
@@ -550,16 +551,29 @@ export function FeaturedProducts({
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={() => {
-                  setSelected(null);
-                  onInquire();
-                }}
-                className="w-full bg-[#1A1A1A] dark:bg-[#EA5B0C] px-6 py-4 font-geo text-xs font-medium tracking-[0.2em] uppercase text-[#F4EFE5] transition-colors duration-200 hover:bg-[#EA5B0C] dark:hover:bg-[#6B2208] cursor-pointer min-h-[50px]"
-              >
-                {t.featured.inquireBtn}
-              </button>
+              <div className="flex flex-col gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const chosen = selected;
+                    setSelected(null);
+                    onRequestQuote({ id: chosen.id, name: chosen.name });
+                  }}
+                  className="w-full bg-[#EA5B0C] px-6 py-4 font-geo text-xs font-semibold tracking-[0.2em] uppercase text-[#FFFFFF] transition-colors duration-200 hover:bg-[#6B2208] cursor-pointer min-h-[50px]"
+                >
+                  Request a Quote
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelected(null);
+                    onInquire();
+                  }}
+                  className="w-full border border-[#1A1A1A]/20 dark:border-[#F4EFE5]/20 px-6 py-3.5 font-geo text-xs font-medium tracking-[0.2em] uppercase text-[#1A1A1A] dark:text-[#F4EFE5] transition-colors duration-200 hover:border-[#EA5B0C] hover:text-[#EA5B0C] cursor-pointer min-h-[46px]"
+                >
+                  {t.featured.inquireBtn}
+                </button>
+              </div>
             </div>
           </div>
         </div>
